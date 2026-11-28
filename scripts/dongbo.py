@@ -82,17 +82,19 @@ def check(folder: Path, final: Path = None) -> dict:
         m = 0.4  # bỏ mép đoạn (vuốt tiếng, chuyển cảnh)
         L = min(d - 2 * m, 12.0)
         oc = o0 + m
-        pad = 0.5
+        # đoạn bắt đầu sát giây 0: không lấy được phần đệm phía trước -> đệm ngắn lại (trước đây vẫn tính đủ 0,5s
+        # nên đoạn đầu video luôn bị báo nhầm "tiếng trễ +100 ms")
+        pad = min(0.5, a + m)
         # tiếng
         ref = _audio(src, a + m - pad, L + 2 * pad)
         sig = _audio(final, oc, L)
-        al, ac = _lag(ref, sig, int(pad * 1000 / 5), 100)
+        al, ac = _lag(ref, sig, int(round(pad * 1000 / 5)), min(100, int(round(pad * 1000 / 5))))
         # hình (bỏ nếu bị ảnh trám che)
         vl, vc = None, 0.0
         if not any(s < oc + L and e > oc for s, e in cover):
             refv = _motion(src, a + m - pad, L + 2 * pad)
             sigv = _motion(final, oc, L)
-            vl, vc = _lag(refv, sigv, int(pad * 30), 12)
+            vl, vc = _lag(refv, sigv, int(round(pad * 30)), min(12, int(round(pad * 30))))
         item = {"doan": [round(a, 2), round(b, 2)], "giayXuat": round(o0, 2),
                 "treTieng_ms": None if al is None else al * 5, "tinCayTieng": round(ac, 2),
                 "treHinh_ms": None if vl is None else round(vl * 1000 / 30), "tinCayHinh": round(vc, 2)}
