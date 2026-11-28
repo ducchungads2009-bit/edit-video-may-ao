@@ -120,15 +120,24 @@ def hf_env() -> dict:
 
 
 def workers() -> int:
+    """số luồng dựng: HF_WORKERS > settings "renderConcurrency" > tự tính (mỗi luồng 1 Chrome + 1 ffmpeg giải mã video —
+    nhiều quá máy ảo bị nghẽn: máy ảo ChatGPT 9 nhân chạy 8 luồng thì treo, 1 luồng lại xong ngon)"""
     if os.environ.get("HF_WORKERS"):
         return max(1, int(os.environ["HF_WORKERS"]))
     try:
+        st = json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
+        if int(st.get("renderConcurrency") or 0) > 0:
+            return int(st["renderConcurrency"])
+    except Exception:  # noqa
+        pass
+    try:
         from hw import mem_gb
-        mem = mem_gb()
+        mem = mem_gb() or 8
     except Exception:  # noqa
         mem = 8
     cpu = os.cpu_count() or 2
-    return max(1, min(cpu, int(mem // 1.5), 8))
+    want = min(cpu, 2) if cpu <= 4 else min(4, cpu // 3)
+    return max(1, min(want, int(mem // 2.5)))
 
 
 # ---------------------------------------------------------------- máy chủ khung + tệp tĩnh
@@ -548,6 +557,58 @@ def _parse(args):
     return pos, opt
 
 
+def _hf_render(bundle: Path, page: Path, vid: Path, nw: int, opt: dict, env: dict, tien, a: float, b: float):
+    """chạy hyperframes render; tự dừng nếu 150 giây không nhích khung nào (để dựng lại ít luồng hơn)"""
+    hcmd = [*hf_bin(), "render", str(bundle), "-c", page.name, "-o", str(vid), "--workers", str(nw), "--fps", str(FPS), "--crf",
+            str(opt.get("crf") or 18), "--no-wait"]
+    p = subprocess.Popen(hcmd, cwd=bundle, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                         errors="replace", bufsize=1)
+    last = {"t": time.time(), "k": None}
+    stuck = {"v": False}
+
+    def watch():
+        while p.poll() is None:
+            time.sleep(5)
+            if time.time() - last["t"] > float(os.environ.get("HF_STALL", "150")):
+                stuck["v"] = True
+                print(f"[!] {int(time.time() - last['t'])} giây không dựng thêm khung nào — dừng lượt này.", flush=True)
+                try:
+                    p.kill()
+                except Exception:  # noqa
+                    pass
+                return
+    threading.Thread(target=watch, daemon=True).start()
+    tail = []
+    for line in p.stdout:
+        line = line.rstrip()
+        m = _PROG.search(line)
+        if m:
+            try:
+                j = json.loads(m.group(1))
+                k = (j.get("code"), j.get("done"))
+                if k != last["k"]:
+                    last.update(t=time.time(), k=k)
+                pct = float(j.get("pct", 0)) / 100
+                if tien:
+                    done, tot = j.get("done"), j.get("total")
+                    c = str(j.get("code") or "")
+                    msg = "Đang mã hóa" if c in ("encode", "assemble", "mux") else "Chuẩn bị" if c in ("compile", "setup", "probe", "extract") \
+                        else "Đang dựng khung"
+                    tien.update(a + (b - a) * min(0.98, pct), msg=f"{msg} {done}/{tot}" if tot else msg)
+            except Exception:  # noqa
+                pass
+            continue
+        if line.startswith(("[INFO]", "  █", "  ░")) or "█" in line:
+            continue
+        tail.append(line)
+        tail = tail[-40:]
+        if re.search(r"error|lỗi|failed|warn", line, re.I) and not re.search(r"Lint:|lint issues|non-blocking|favicon|No index\.html", line):
+            print("   [hf] " + line[:300], flush=True)
+    p.wait()
+    rc = p.returncode or (1 if stuck["v"] or not vid.exists() else 0)
+    return rc, tail
+
+
 def run(args, tien=None, span=(0.0, 1.0)):
     pos, opt = _parse(args)
     cmd, bundle, comp, out = pos[0], Path(pos[1]), pos[2], Path(pos[3])
@@ -594,39 +655,17 @@ def run(args, tien=None, span=(0.0, 1.0)):
         page = write_page(bundle, comp, props, "video", srv.url, scale)
         vid = out.with_name("_hf_video.mp4")
         vid.unlink(missing_ok=True)
-        nw = int(opt.get("concurrency") or 0) or workers()
-        nw = max(1, min(nw, max(1, n // 15)))
-        hcmd = [*hf_bin(), "render", str(bundle), "-c", page.name, "-o", str(vid), "--workers", str(nw), "--fps", str(FPS), "--crf",
-                str(opt.get("crf") or 18), "--no-wait"]
+        nw = max(1, min(workers(), max(1, n // 15)))  # (bỏ --concurrency của Remotion: số đó tính cho Remotion)
         if os.environ.get("HF_LOW_MEM") == "0":
             env["PRODUCER_LOW_MEMORY_MODE"] = "false"
         t0 = time.time()
-        p = subprocess.Popen(hcmd, cwd=bundle, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
-                             errors="replace", bufsize=1)
-        tail = []
-        for line in p.stdout:
-            line = line.rstrip()
-            m = _PROG.search(line)
-            if m:
-                try:
-                    j = json.loads(m.group(1))
-                    pct = float(j.get("pct", 0)) / 100
-                    if tien:
-                        done, tot = j.get("done"), j.get("total")
-                        c = str(j.get("code") or "")
-                        msg = "Đang mã hóa" if c in ("encode", "assemble", "mux") else "Chuẩn bị" if c in ("compile", "setup", "probe", "extract") \
-                            else "Đang dựng khung"
-                        tien.update(a + (b - a) * min(0.98, pct), msg=f"{msg} {done}/{tot}" if tot else msg)
-                except Exception:  # noqa
-                    pass
-                continue
-            if line.startswith(("[INFO]", "  █", "  ░")) or "█" in line:
-                continue
-            tail.append(line)
-            tail = tail[-40:]
-            if re.search(r"error|lỗi|failed|warn", line, re.I) and not re.search(r"Lint:|lint issues|non-blocking|favicon|No index\.html", line):
-                print("   [hf] " + line[:300], flush=True)
-        p.wait()
+        rc, tail = _hf_render(bundle, page, vid, nw, opt, env, tien, a, b)
+        if rc and nw > 1 and "Lỗi khi dựng" not in "\n".join(tail):  # nhiều luồng bị nghẽn / lỗi -> dựng lại 1 luồng (chậm hơn nhưng chắc)
+            print(f"[!] Dựng {nw} luồng không xong — dựng lại 1 luồng...", flush=True)
+            vid.unlink(missing_ok=True)
+            nw = 1
+            rc, tail = _hf_render(bundle, page, vid, nw, opt, env, tien, a, b)
+        p = type("R", (), {"returncode": rc})()
         page.unlink(missing_ok=True)
         if p.returncode or not vid.exists():
             print("\n".join(x for x in tail[-30:] if not re.match(r"^\s*(at\s|\S+ \(https?://)", x))[-3000:], flush=True)

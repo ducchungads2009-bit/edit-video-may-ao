@@ -37,8 +37,8 @@ tim() { B=""
            $(ls -d ${PLAYWRIGHT_BROWSERS_PATH:-/nonexist}/chromium*/chrome-linux*/{chrome,headless_shell} /opt/pw-browsers/chromium*/chrome-linux*/{chrome,headless_shell} \
        ~/.cache/ms-playwright/chromium*/chrome-linux*/{chrome,headless_shell} ~/.cache/puppeteer/chrome*/linux-*/chrome-*/{chrome,chrome-headless-shell} \
        ~/.cache/chs/*/chrome-headless-shell-linux64/chrome-headless-shell /usr/lib/chromium/chromium /opt/google/chrome/chrome 2>/dev/null); do
-    chay_duoc "$c" && { B="$c"; return; }
-  done; }
+    chay_duoc "$c" && { B="$c"; return 0; }
+  done; return 0; }   # luôn trả 0: "set -e" không được dừng script khi chưa thấy trình duyệt nào
 # tải thẳng Chrome Headless Shell (Chrome for Testing) bằng curl — đi được qua proxy của máy ảo khi trình cài Puppeteer bị timeout
 tai_chs() { v=131.0.6778.204; d=~/.cache/chs/$v; [ -x $d/chrome-headless-shell-linux64/chrome-headless-shell ] && return
   mkdir -p $d && curl -sSL --retry 2 -m 240 -o /tmp/chs.zip "https://storage.googleapis.com/chrome-for-testing-public/$v/linux64/chrome-headless-shell-linux64.zip" \
