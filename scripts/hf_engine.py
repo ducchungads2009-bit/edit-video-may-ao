@@ -559,8 +559,14 @@ def _parse(args):
 
 def _hf_render(bundle: Path, page: Path, vid: Path, nw: int, opt: dict, env: dict, tien, a: float, b: float):
     """chạy hyperframes render; tự dừng nếu 150 giây không nhích khung nào (để dựng lại ít luồng hơn)"""
-    hcmd = [*hf_bin(), "render", str(bundle), "-c", page.name, "-o", str(vid), "--workers", str(nw), "--fps", str(FPS), "--crf",
-            str(opt.get("crf") or 18), "--no-wait"]
+    hcmd = [*hf_bin(), "render", str(bundle), "-c", page.name, "-o", str(vid), "--workers", str(nw), "--fps", str(FPS), "--no-wait"]
+    gpu = sys.platform == "darwin" and bool(opt.get("hardware-acceleration")) and os.environ.get("HF_GPU") != "0"
+    if gpu:  # Mac: mã hóa bằng chip Apple (VideoToolbox) như bản Remotion
+        hcmd += ["--gpu", "--video-bitrate", str(opt.get("video-bitrate") or "16M")]
+    elif opt.get("video-bitrate") and not opt.get("crf"):
+        hcmd += ["--crf", "16"]
+    else:
+        hcmd += ["--crf", str(opt.get("crf") or 18)]
     p = subprocess.Popen(hcmd, cwd=bundle, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                          errors="replace", bufsize=1)
     last = {"t": time.time(), "k": None}
@@ -602,7 +608,7 @@ def _hf_render(bundle: Path, page: Path, vid: Path, nw: int, opt: dict, env: dic
             continue
         tail.append(line)
         tail = tail[-40:]
-        if re.search(r"error|lỗi|failed|warn", line, re.I) and not re.search(r"Lint:|lint issues|non-blocking|favicon|No index\.html", line):
+        if re.search(r"error|lỗi|failed|warn", line, re.I) and not re.search(r"Lint:|lint issues|non-blocking|favicon|No index\.html|Browser:WARN", line):
             print("   [hf] " + line[:300], flush=True)
     p.wait()
     rc = p.returncode or (1 if stuck["v"] or not vid.exists() else 0)
