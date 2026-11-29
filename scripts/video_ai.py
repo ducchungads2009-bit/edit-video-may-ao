@@ -32,6 +32,14 @@ def _opt(a, k, d=None):
     return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
 
 
+def _read_kb(ks: str, folder: Path) -> str:
+    """--kich-ban: file (ở thư mục chạy lệnh hoặc trong dự án) hoặc chính nội dung kịch bản"""
+    kp = next((c for c in (Path(ks), folder / ks) if len(ks) < 260 and c.is_file()), None)
+    if kp is None and len(ks) < 80 and re.search(r"\.(txt|md)$", ks.strip(), re.I):
+        sys.exit(f"Không thấy file kịch bản: {ks} (đặt trong thư mục dự án hoặc ghi đường dẫn đầy đủ)")
+    return kp.read_text(encoding="utf-8") if kp else ks
+
+
 def split_script(text: str) -> list:
     """mỗi dòng = 1 câu; dòng dài (> 160 ký tự) tách tiếp theo dấu . ! ? …"""
     out = []
@@ -107,7 +115,7 @@ def main():
     voice = folder / "voice.wav"
     cau = []
     if ks and giong != "khong":
-        text = Path(ks).read_text(encoding="utf-8") if Path(ks).exists() else ks
+        text = _read_kb(ks, folder)
         lines = split_script(text)
         if not lines:
             sys.exit("Kịch bản trống")
@@ -147,7 +155,7 @@ def main():
             sys.exit("Cần --kich-ban (có giọng) hoặc --giay <số giây> (không lời)")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{giay:.3f}", str(voice)], check=True)
         if ks:  # kịch bản nhưng không đọc: chia đều thời lượng cho các câu (làm chữ)
-            text = Path(ks).read_text(encoding="utf-8") if Path(ks).exists() else ks
+            text = _read_kb(ks, folder)
             lines = split_script(text)
             st = giay / max(1, len(lines))
             cau = [{"i": i + 1, "text": ln, "start": round(i * st, 2), "end": round((i + 1) * st - 0.2, 2)} for i, ln in enumerate(lines)]
