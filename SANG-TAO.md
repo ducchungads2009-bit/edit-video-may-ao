@@ -51,6 +51,11 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
   phong cách. Xem thử bằng `canh_ai.py thu` trước khi đưa vào plan. Cảnh ≤ 6s, không thay ảnh thật của dự án.
 - Không cần mọi thứ đều lạ: một ý tưởng rõ + làm kỹ tốt hơn nhồi nhiều kiểu.
 
+## 4b. Có mạng / không có mạng
+Xem `.mang.json` (cai-may-ao.sh ghi). Phong cách tự sáng tạo KHÔNG cần mạng: font, chữ, thẻ, cảnh AI, chữ 3D, lớp phủ, nhạc trong kho đều có sẵn.
+Mạng "co" → được thêm ảnh địa danh / ảnh dự án / bản đồ nếu hợp ý tưởng. Mạng "khong" → dựng hoàn toàn bằng clip + đồ hoạ tự vẽ (cảnh AI
+vẽ minh hoạ thay ảnh stock, nhãn chữ thay bản đồ); không dừng hỏi, ghi vào báo cáo những gì đã thay.
+
 ## 5. Luật cứng vẫn giữ nguyên (không được “sáng tạo” phá)
 Chữ nổi rõ trên nền (tuong_phan.py) · không đè mặt người nói (tranh_mat.py) · không đè phụ đề / logo / vùng TikTok che (y > 1550) ·
 chính tả & số liệu đúng brief · che biển số / QR · hook 3s đầu + kêu gọi cuối · âm thanh không dồn dập · soat.py và kiem_tra_xong.py sạch.

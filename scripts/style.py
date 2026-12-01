@@ -562,6 +562,14 @@ def main(folder: Path):
         (out / "bao-cao-mau.md").write_text(report_md(stats), encoding="utf-8")
     except Exception as e:  # noqa
         print("[!] báo cáo:", e)
+    # HỌC CHUYỂN ĐỘNG của video mẫu (scripts/hoc_mau_chuyen_dong.py): chữ / đồ họa hiện thế nào, zoom, chuyển cảnh -> chuyen-dong.md + goiY
+    try:
+        import hoc_mau_chuyen_dong
+        hoc_mau_chuyen_dong.main(folder)
+    except SystemExit as e:  # noqa
+        print("[!] học chuyển động:", e)
+    except Exception as e:  # noqa
+        print("[!] Không học được chuyển động:", e)
     if src != ref:
         src.unlink(missing_ok=True)
     print(f"Xong: {len(shots)} cảnh (trung bình {stats['doDaiCanhTrungBinh']}s/cảnh), {len(words)} chữ, "

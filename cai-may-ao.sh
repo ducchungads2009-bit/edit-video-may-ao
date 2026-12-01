@@ -66,10 +66,13 @@ echo "$B" > .trinh-duyet
 command -v ffmpeg >/dev/null || { echo "LỖI: máy ảo thiếu ffmpeg"; exit 1; }
 echo "== Kiểm tra mạng cho các tính năng cần Internet"
 chk() { c=$(curl -s -o /dev/null -m 8 -w "%{http_code}" "$1"); [ "$c" != "000" ] && [ "$c" != "403" ] && echo co || echo khong; }
+# Thử "không mạng": KHONG_MANG=1 ./cai-may-ao.sh -> coi như mọi tính năng cần Internet đều bị chặn (để test cách thay thế)
+[ -n "$KHONG_MANG" ] && chk() { echo khong; }
 BD=$(chk https://tiles.openfreemap.org/styles/liberty); TD=$(chk https://nominatim.openstreetmap.org/search?q=Hanoi\&format=json)
-VT=$(chk https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml); PX=$(chk https://pixabay.com/api/); OV=$(chk https://api.openverse.org/v1/images/?q=hanoi); DR=$(chk https://drive.usercontent.google.com/)
-printf '{"banDo": "%s", "timToaDo": "%s", "veTinh": "%s", "stockPixabay": "%s", "anhDiaDanh": "%s", "linkDrive": "%s"}\n' $BD $TD $VT $PX $OV $DR > .mang.json
-echo "   bản đồ: $BD · tìm toạ độ: $TD · bản đồ vệ tinh: $VT · ảnh/video stock: $PX · ảnh địa danh: $OV · tải link Drive: $DR"
+VT=$(chk https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml); ES=$(chk "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer?f=json"); PX=$(chk https://pixabay.com/api/); OV=$(chk https://api.openverse.org/v1/images/?q=hanoi); DR=$(chk https://drive.usercontent.google.com/)
+printf '{"banDo": "%s", "timToaDo": "%s", "veTinh": "%s", "stockPixabay": "%s", "anhDiaDanh": "%s", "linkDrive": "%s", "veTinhEsri": "%s"}\n' $BD $TD $VT $PX $OV $DR $ES > .mang.json
+[ -n "$KHONG_MANG" ] && echo "   (CHẾ ĐỘ THỬ KHÔNG MẠNG — KHONG_MANG=1)"
+echo "   bản đồ: $BD · tìm toạ độ: $TD · bản đồ vệ tinh: $VT · ảnh/video stock: $PX · ảnh địa danh: $OV · tải link Drive: $DR · vệ tinh nét cao (bản đồ BĐS): $ES"
 [ "$BD$TD" = "coco" ] || echo "   (Muốn dùng khối bản đồ: thêm các tên miền ở mục KHỐI CẦN MẠNG vào danh sách được phép trong cài đặt Claude)"
 mkdir -p cho-edit
 echo "SẴN SÀNG — trình duyệt: $B"

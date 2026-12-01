@@ -279,7 +279,7 @@ export const StyledText: React.FC<TextProps> = (p) => {
     : P.fillSrc
       ? ({backgroundImage: `url(${/^(https?:|\/|blob:|data:)/.test(P.fillSrc) ? P.fillSrc : staticFile(P.fillSrc)})`, backgroundSize: 'cover', backgroundPosition: `${50 + Math.sin(f / 40) * 20}% 50%`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent'} as any)
       : null;
-  const a = animStyle(anim, out, f, p.dur, fps, (p as any).inDur ? (p as any).inDur * fps : undefined, (p as any).outDur ? (p as any).outDur * fps : undefined, {ease, mblur: (p as any).mblur ?? d.mblur});
+  const a = animStyle(anim, out, f, p.dur, fps, ((p as any).inDur ?? (d as any).inDur) ? ((p as any).inDur ?? (d as any).inDur) * fps : undefined, ((p as any).outDur ?? (d as any).outDur) ? ((p as any).outDur ?? (d as any).outDur) * fps : undefined, {ease, mblur: (p as any).mblur ?? d.mblur});
   const w = p.width ?? 960;
   const al = p.align || S.style.layout?.align || 'center';
   const mx = al === 'center' ? 60 : Math.max(24, Math.min(240, S.style.layout?.marginX ?? 60));
