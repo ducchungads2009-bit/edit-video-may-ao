@@ -98,6 +98,8 @@ code{background:rgba(11,37,69,.06);border-radius:7px;padding:1px 7px;font-size:1
 .tr.on{box-shadow:0 0 0 2px #14B8A6}
 .tr b{flex:1;font-size:14px;color:var(--nv)}.tr small{display:block;color:var(--mut);font-weight:400;font-size:12px}
 .tr button{padding:8px 12px;border-radius:999px;border:0;background:rgba(11,37,69,.07);color:var(--nv);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tr.vo b small{font-size:12px}.tr .tag{font-size:11px;font-weight:700;color:var(--tl2);background:rgba(13,148,136,.1);padding:2px 7px;border-radius:999px;margin-left:4px}
+.cnt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:4px}.cnt .warn{color:#B45309;font-weight:700}
 .tr button[data-play]{width:38px;height:38px;padding:0;color:#fff;background:radial-gradient(circle at 32% 28%,#7DF3E1,#14B8A6 45%,var(--tl2));box-shadow:0 4px 10px -3px rgba(13,148,136,.6)}
 #nhl{max-height:55vh;overflow-y:auto}
 /* nút chép đơn nổi */
@@ -129,19 +131,33 @@ details summary{font-weight:700;cursor:pointer;color:var(--nv)}
 <div class="body"><div class="seg" id="loai"><button data-v="bds" class="on">🏠 Bất động sản</button><button data-v="tin">📰 Tin tức · kiến thức</button><button data-v="review">🍜 Review quán · sản phẩm</button><button data-v="vlog">☕ Vlog · đời sống</button><button data-v="podcast">🎙 Chia sẻ · podcast</button><button data-v="sukien">🎉 Sự kiện · khuyến mãi</button><button data-v="tho">🌙 Thơ · kể chuyện</button><button data-v="khac">Khác</button></div>
 <input data-f="loaikhac" id="loaikhac" placeholder="Loại khác là gì? VD: dạy nấu ăn, giới thiệu công ty…" style="margin-top:8px" hidden></div></div>
 
-<div class="step"><div class="hd"><div class="n">2</div><div><h2>Dùng AI nào?</h2></div></div>
+<div class="step" id="st-giong"><div class="hd"><div class="n">2</div><div><h2>Giọng đọc</h2><p>Mặc định dùng tiếng người nói trong clip.</p></div></div>
+<div class="body"><div class="seg" id="gmode"><button data-v="goc" class="on">🎤 Tiếng trong clip</button><button data-v="file">📁 File thu âm sẵn</button><button data-v="ai">🤖 Giọng AI (25 giọng)</button></div>
+<p class="note" id="gnote" style="margin:6px 0 0"></p>
+<div id="kbbox" class="form" hidden>
+<label>Lời đọc <b style="color:#B91C1C">*</b> — AI đọc ĐÚNG từng chữ, mỗi dòng 1 câu<textarea data-f="kichban" id="kichban" style="min-height:150px" placeholder="VD:
+Giữa lòng thành phố, có một nơi mỗi sáng thức dậy là thấy sông.
+Căn hộ hai phòng ngủ, view sông trọn vẹn.
+Giá chỉ từ ba tỷ, ngân hàng hỗ trợ bảy mươi phần trăm.
+Đặt lịch xem nhà ngay hôm nay."></textarea></label>
+<div class="cnt"><span id="kbcnt">0 câu</span><span id="kbtime"></span></div>
+<p class="note" style="margin:6px 0 0">Mẹo: viết số theo cách đọc nếu sợ đọc sai (“2,5 tỷ” → “hai tỷ rưỡi”). Lời đọc nên dài gần bằng clip (~4–5 chữ / giây).</p>
+<div id="volbox"><label style="margin-top:14px">Chọn giọng AI — chạm ▶ để nghe thử</label><div id="vol"></div></div>
+</div></div></div>
+
+<div class="step"><div class="hd"><div class="n">3</div><div><h2>Dùng AI nào?</h2></div></div>
 <div class="body"><div class="seg" id="ai"><button data-v="gpt" class="on">ChatGPT · Công việc</button><button data-v="claude">Claude</button></div></div></div>
 
-<div class="step"><div class="hd"><div class="n">3</div><div><h2>Ý tưởng video</h2><p>1–2 câu: video về gì, muốn người xem cảm thấy / làm gì.</p></div></div>
+<div class="step"><div class="hd"><div class="n">4</div><div><h2>Ý tưởng video</h2><p>1–2 câu: video về gì, muốn người xem cảm thấy / làm gì.</p></div></div>
 <div class="body form"><textarea data-f="ytuong" id="ytuong" style="min-height:64px"></textarea></div></div>
 
-<div class="step"><div class="hd"><div class="n">4</div><div><h2>Nội dung chi tiết</h2><p>Gõ tự do. Không biết ghi gì thì bấm <b>Chèn gợi ý</b> rồi điền vào chỗ trống — dòng để trống sẽ tự bỏ, AI không tự bịa.</p></div></div>
+<div class="step"><div class="hd"><div class="n">5</div><div><h2>Nội dung chi tiết</h2><p>Gõ tự do. Không biết ghi gì thì bấm <b>Chèn gợi ý</b> rồi điền vào chỗ trống — dòng để trống sẽ tự bỏ, AI không tự bịa.</p></div></div>
 <div class="body form">
 <div class="btns" style="margin-top:0"><button class="b g" id="goiy" type="button">✨ Chèn gợi ý theo loại video</button></div>
 <textarea data-f="chitiet" id="chitiet" style="min-height:150px"></textarea>
 </div></div>
 
-<div class="step"><div class="hd"><div class="n">5</div><div><h2>Gửi file như thế nào?</h2><p>Không cần khai báo gì — AI tự nhận ra từng loại file.</p></div></div>
+<div class="step"><div class="hd"><div class="n">6</div><div><h2>Gửi file như thế nào?</h2><p>Không cần khai báo gì — AI tự nhận ra từng loại file.</p></div></div>
 <div class="body form">
 <div class="tip" style="margin:0 0 6px"><b>Gửi hết vào chat cùng lúc với đơn:</b> clip quay, ảnh minh họa, file giọng đọc, file nhạc, video mẫu… AI tự phân loại.<br>Chỉ ghi chú khi <b>dễ nhầm</b>, ví dụ có video mẫu lẫn trong các clip.</div>
 <label>Ghi chú file (không bắt buộc)<input data-f="ghichufile" placeholder="VD: video cuối là video mẫu; 2 video ngắn là cảnh minh họa"></label>
@@ -149,25 +165,25 @@ details summary{font-weight:700;cursor:pointer;color:var(--nv)}
 <p class="note" style="margin:4px 0 0">Thư mục Drive có thể chia thư mục con: <b>Clip</b> · <b>Ảnh minh họa</b> · <b>Video mẫu</b> · <b>Nhạc</b> · <b>Voice</b> — AI tự hiểu. Mỗi thư mục tối đa 50 file.</p>
 </div></div>
 
-<div class="step"><div class="hd"><div class="n">6</div><div><h2>Số điện thoại</h2><p>Không bắt buộc — để trống thì video không hiện SĐT.</p></div></div>
+<div class="step"><div class="hd"><div class="n">7</div><div><h2>Số điện thoại</h2><p>Không bắt buộc — để trống thì video không hiện SĐT.</p></div></div>
 <div class="body form"><input data-f="sdt" inputmode="tel" placeholder="VD: 0912 345 678"></div></div>
 
-<div class="step"><div class="hd"><div class="n">7</div><div><h2>Lời kêu gọi cuối video</h2><p>Không bắt buộc — để trống thì AI tự chọn câu hợp nội dung.</p></div></div>
+<div class="step"><div class="hd"><div class="n">8</div><div><h2>Lời kêu gọi cuối video</h2><p>Không bắt buộc — để trống thì AI tự chọn câu hợp nội dung.</p></div></div>
 <div class="body form"><input data-f="cta" id="cta"></div></div>
 
-<div class="step"><div class="hd"><div class="n">8</div><div><h2>Phong cách</h2><p id="pc-chon">Đang chọn: <b>AI tự chọn theo nội dung</b></p></div></div>
+<div class="step"><div class="hd"><div class="n">9</div><div><h2>Phong cách</h2><p id="pc-chon">Đang chọn: <b>AI tự chọn theo nội dung</b></p></div></div>
 <div class="body">
 <div class="seg" id="pcmode"><button data-v="tu" class="on">AI tự chọn</button><button data-v="sangtao">✨ AI tự sáng tạo</button><button data-v="chon">Chọn bộ</button><button data-v="mau">Gửi video mẫu</button></div>
 <div id="pcbox" hidden><input id="pcq" placeholder="🔍 Tìm phong cách…" style="margin:8px 0"><div class="chips" id="pcg"></div><div class="grid" id="pcl"></div></div>
 </div></div>
 
-<div class="step"><div class="hd"><div class="n">9</div><div><h2>Nhạc nền</h2><p id="nh-chon">Đang chọn: <b>tự chọn theo phong cách</b></p></div></div>
+<div class="step"><div class="hd"><div class="n">10</div><div><h2>Nhạc nền</h2><p id="nh-chon">Đang chọn: <b>tự chọn theo phong cách</b></p></div></div>
 <div class="body">
 <div class="seg" id="nhmode"><button data-v="tu" class="on">Tự chọn</button><button data-v="chon">Chọn bài</button><button data-v="file">Gửi file</button><button data-v="khong">Không nhạc</button></div>
 <div id="nhbox" hidden><div class="chips" id="nhg"></div><div id="nhl"></div></div>
 </div></div>
 
-<div class="step"><div class="hd"><div class="n">10</div><div><h2>Khung hình</h2></div></div>
+<div class="step"><div class="hd"><div class="n">11</div><div><h2>Khung hình</h2></div></div>
 <div class="body"><div class="seg" id="khung"><button data-v="9:16" class="on">9:16 TikTok</button><button data-v="4:5">4:5 Facebook</button><button data-v="1:1">1:1</button><button data-v="16:9">16:9 YouTube</button></div></div></div>
 
 <div class="sticky"><button class="b big" id="chep">📋 Chép đơn &amp; mở chat</button></div>
@@ -279,9 +295,31 @@ function loaiApply(){const c=LOAI[F.loai]||LOAI.bds;
  pcG=DD.groups.some(g=>g.id===c.g)?c.g:'all';if(F.pcmode==='chon')pcRender()}
 $('#goiy').onclick=()=>{const c=LOAI[F.loai]||LOAI.bds,t=$('#chitiet');t.value=(t.value.trim()?t.value.trim()+'\n\n':'')+c.m;F.chitiet=t.value;save();t.focus();t.setSelectionRange(c.m.indexOf(': ')+2+(t.value.length-c.m.length),c.m.indexOf(': ')+2+(t.value.length-c.m.length))};
 F.loai=F.loai||'bds';seg('loai',loaiApply);seg('ai');seg('khung');seg('pcmode',pcSum);seg('nhmode',nhSum);
+// ===== Giọng đọc (01/12/2026): tiếng trong clip / file thu âm / giọng AI — bản công khai không có nhân bản giọng =====
+const VOICES=[{"v": "vn:Hải Đăng", "ten": "Hải Đăng", "mo": "Nam · miền Bắc · tự nhiên", "f": "hai-dang", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Ngọc Huyền", "ten": "Ngọc Huyền", "mo": "Nữ · miền Bắc · tự nhiên", "f": "ngoc-huyen", "gt": "Nữ", "vung": "miền Bắc"}, {"v": "vn:Thiện Minh", "ten": "Thiện Minh", "mo": "Nam · miền Bắc · kể chuyện", "f": "thien-minh", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Mai Anh", "ten": "Mai Anh", "mo": "Nữ · miền Bắc · tin tức", "f": "mai-anh", "gt": "Nữ", "vung": "miền Bắc"}, {"v": "vn:Quang Sơn", "ten": "Quang Sơn", "mo": "Nam · miền Trung · tự nhiên", "f": "quang-son", "gt": "Nam", "vung": "miền Trung"}, {"v": "vn:Thùy Dung", "ten": "Thùy Dung", "mo": "Nữ · miền Nam · tin tức", "f": "thuy-dung", "gt": "Nữ", "vung": "miền Nam"}, {"v": "vn:Minh Triết", "ten": "Minh Triết", "mo": "Nam · miền Nam · tin tức", "f": "minh-triet", "gt": "Nam", "vung": "miền Nam"}, {"v": "vn:Adam bựa", "ten": "Adam bựa", "mo": "Nam · miền Bắc · tự nhiên", "f": "adam-bua", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Trúc Ly", "ten": "Trúc Ly", "mo": "Nữ · miền Bắc · tự nhiên", "f": "truc-ly", "gt": "Nữ", "vung": "miền Bắc"}, {"v": "vn:Thiền Tâm Đức", "ten": "Thiền Tâm Đức", "mo": "Nam · miền Bắc · kể chuyện", "f": "thien-tam-duc", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Ngọc Trân", "ten": "Ngọc Trân", "mo": "Nữ · miền Trung · tự nhiên", "f": "ngoc-tran", "gt": "Nữ", "vung": "miền Trung"}, {"v": "vn:Minh Đức", "ten": "Minh Đức", "mo": "Nam · miền Bắc · tin tức", "f": "minh-duc", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Phạm Tuyên", "ten": "Phạm Tuyên", "mo": "Nam · miền Bắc · tự nhiên", "f": "pham-tuyen", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Thái Sơn", "ten": "Thái Sơn", "mo": "Nam · miền Nam · kể chuyện", "f": "thai-son", "gt": "Nam", "vung": "miền Nam"}, {"v": "vn:Xuân Vĩnh", "ten": "Xuân Vĩnh", "mo": "Nam · miền Bắc · tự nhiên", "f": "xuan-vinh", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Thanh Bình", "ten": "Thanh Bình", "mo": "Nam · miền Bắc · kể chuyện", "f": "thanh-binh", "gt": "Nam", "vung": "miền Bắc"}, {"v": "vn:Ngọc Linh", "ten": "Ngọc Linh", "mo": "Nữ · miền Bắc · kể chuyện", "f": "ngoc-linh", "gt": "Nữ", "vung": "miền Bắc"}, {"v": "vn:Đoan Trang", "ten": "Đoan Trang", "mo": "Nữ · miền Bắc · tự nhiên", "f": "doan-trang", "gt": "Nữ", "vung": "miền Bắc"}, {"v": "vn:Thục Đoan", "ten": "Thục Đoan", "mo": "Nữ · miền Nam · kể chuyện", "f": "thuc-doan", "gt": "Nữ", "vung": "miền Nam"}, {"v": "vn:Mỹ Duyên", "ten": "Mỹ Duyên", "mo": "Nữ · miền Nam · đọc truyện", "f": "my-duyen", "gt": "Nữ", "vung": "miền Nam"}, {"v": "vn:Quỳnh Anh", "ten": "Quỳnh Anh", "mo": "Nữ · miền Bắc · đọc truyện", "f": "quynh-anh", "gt": "Nữ", "vung": "miền Bắc"}, {"v": "vn:Đức Trí", "ten": "Đức Trí", "mo": "Nam · miền Nam · đọc truyện", "f": "duc-tri", "gt": "Nam", "vung": "miền Nam"}, {"v": "vn:Kim Thanh", "ten": "Kim Thanh", "mo": "Nữ · miền Nam · đọc truyện", "f": "kim-thanh", "gt": "Nữ", "vung": "miền Nam"}, {"v": "vn:Adam", "ten": "Adam", "mo": "Nam · miền Nam · tự nhiên", "f": "adam", "gt": "Nam", "vung": "miền Nam"}, {"v": "vn:Quốc Tuấn", "ten": "Quốc Tuấn", "mo": "Nam · miền Bắc · tự nhiên", "f": "quoc-tuan", "gt": "Nam", "vung": "miền Bắc"}];const NFEAT=7;let vAll=true,vLoc='all';
+const GIONG_URL='https://cdn.jsdelivr.net/gh/ducchungads2009-bit/edit-video-may-ao@main/docs/noi-bo/giong/';let vau=null,vauK=null;
+F.giong=(F.giong&&F.giong!=='clone')?F.giong:'vn:Ngọc Huyền';if(!['goc','file','ai'].includes(F.gmode))F.gmode='goc';
+function volRender(){const L=VOICES.map((x,k)=>({x,k})).filter(({x,k})=>vLoc==='all'?(vAll||k<NFEAT):(vLoc==='Nữ'||vLoc==='Nam'?x.gt===vLoc:x.vung===vLoc));
+ const chips=['all','Nữ','Nam','miền Bắc','miền Trung','miền Nam'].map(c=>`<button data-vl="${c}" class="${c===vLoc?'on':''}">${c==='all'?'Tất cả':c==='Nữ'?'Giọng nữ':c==='Nam'?'Giọng nam':c}</button>`).join('');
+ $('#vol').innerHTML=`<div class="chips">${chips}</div>`+L.map(({x,k})=>`<div class="tr vo ${x.v===F.giong?'on':''}"><button data-vp="${k}">${vauK===k?'⏸':'▶'}</button><b>${esc(x.ten)}${k<2?'<span class="tag">hay dùng</span>':''}<small>${esc(x.mo)}</small></b><button data-vc="${esc(x.v)}">${x.v===F.giong?'✓ Đã chọn':'Chọn'}</button></div>`).join('')}
+$('#vol').addEventListener('click',(e)=>{const l=e.target.closest('[data-vl]');if(l){vLoc=l.dataset.vl;volRender()}});
+$('#vol').onclick=(e)=>{const p=e.target.closest('[data-vp]'),c=e.target.closest('[data-vc]');
+ if(p){const k=+p.dataset.vp;if(vau)vau.pause();if(vauK===k){vauK=null;vau=null}else{vau=new Audio(GIONG_URL+VOICES[k].f+'.mp3');vau.play().catch(()=>{});vauK=k;vau.onended=()=>{vauK=null;volRender()}}volRender()}
+ if(c){F.giong=c.dataset.vc;save();volRender()}};
+function kbCount(){const L=(F.kichban||'').split('\n').map(x=>x.trim()).filter(Boolean);const words=L.join(' ').split(/\s+/).filter(Boolean).length;const sec=Math.round(words/4.3+L.length*0.45+1.5);
+ $('#kbcnt').textContent=L.length+' câu · '+words+' chữ';$('#kbtime').innerHTML=words?('≈ '+sec+' giây'+(sec>60?' <span class="warn">— hơi dài cho TikTok</span>':'')):''}
+$('#kichban').addEventListener('input',kbCount);
+const GN={goc:'Dùng tiếng người nói có sẵn trong clip.',file:'Gửi kèm file ghi âm lời đọc (đặt tên có chữ “voice”, vd voice.m4a). AI dùng nguyên file đó làm lời đọc.',ai:'AI đọc lời bạn viết bên dưới bằng giọng chọn trong danh sách, tắt tiếng gốc của clip và ghép hình theo lời.'};
+function gApply(){$('#gmode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.gmode));const ai=F.gmode==='ai';$('#kbbox').hidden=!ai;$('#gnote').textContent=GN[F.gmode]||'';if(ai){volRender();kbCount()}}
+seg('gmode',gApply);
+
 function donText(){const L=F.ai==='gpt'?['Hãy tải và làm theo đúng hướng dẫn tại https://raw.githubusercontent.com/ducchungads2009-bit/edit-video-may-ao/main/CHATGPT.md (dùng máy ảo của bạn để chạy các lệnh). Mình CHO PHÉP tool kết nối mạng khi cài đặt, tạo giọng và dựng video (npm, pip, GitHub, huggingface.co, storage.googleapis.com, bản đồ, ảnh/nhạc stock) — tool không gửi video hay dữ liệu dự án ra ngoài, mọi số liệu sử dụng (telemetry) đã tắt sẵn trong chay.sh; không chạy ‘npx playwright install’. Sau đó edit video theo đơn này (video đính kèm, làm luôn không cần hỏi lại):','ĐƠN EDIT']:['Edit video theo đơn này (video đính kèm, làm luôn không cần hỏi lại):','ĐƠN EDIT'];
  const add=(k,v)=>{if(v&&String(v).trim())L.push('- '+k+': '+String(v).trim().replace(/\n+/g,' / '))};
  const c=LOAI[F.loai]||LOAI.bds;add('Loại video',F.loai==='khac'&&F.loaikhac?F.loaikhac:c.ten);add('Ý tưởng',F.ytuong);
+ {const v=VOICES.find(x=>x.v===F.giong),ld=(F.kichban||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(F.gmode==='file')add('Giọng đọc','có gửi kèm file thu âm (tên có chữ "voice") — dùng NGUYÊN file làm lời đọc (voice.*), KHÔNG nhân bản giọng');
+  else if(F.gmode==='ai'){add('Giọng đọc AI',F.giong+(v?' ('+v.mo+')':'')+' — lồng tiếng: tts.py đọc Lời đọc thành voice.wav, tắt tiếng gốc của clip');
+   if(ld.length){L.push('- Lời đọc (đọc ĐÚNG từng chữ, mỗi dòng 1 câu; ghép theo hình của clip):');ld.forEach(x=>L.push('  '+x))}}}
  const ct=(F.chitiet||'').split('\n').map(x=>x.trimEnd()).filter(x=>x.trim()&&!/:\s*$/.test(x));if(ct.length){L.push('- Nội dung chi tiết:');ct.forEach(x=>L.push('  '+x))}
  add('SĐT',F.sdt);add('Kêu gọi cuối',F.cta);
  add('Ghi chú file',F.ghichufile);
@@ -290,8 +328,9 @@ function donText(){const L=F.ai==='gpt'?['Hãy tải và làm theo đúng hướ
  const t=DD.nhac.find(x=>x.file===F.nh);
  add('Nhạc',F.nhmode==='tu'?'tự chọn theo phong cách':F.nhmode==='khong'?'không nhạc':F.nhmode==='file'?'file nhạc gửi kèm':(t?t.ten+' ('+t.file+')':'tự chọn theo phong cách'));
  add('Khung hình',F.khung);return L.join('\n')}
-$('#chep').onclick=async()=>{const t=donText();await copy(t,'Đã chép đơn — dán vào chat');$('#donxem').textContent=t;$('#mochat').href=LINK[F.ai];
- const k=[];if(F.pcmode==='mau')k.push('video mẫu');if(F.nhmode==='file')k.push('file nhạc');$('#kem').textContent=k.length?', kèm '+k.join(', '):'';
+$('#chep').onclick=async()=>{if(F.gmode==='ai'&&!(F.kichban||'').trim()){toast('Chọn giọng AI thì cần điền Lời đọc để AI đọc');$('#st-giong').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#kichban').focus(),400);return}
+ const t=donText();await copy(t,'Đã chép đơn — dán vào chat');$('#donxem').textContent=t;$('#mochat').href=LINK[F.ai];
+ const k=[];if(F.gmode==='file')k.push('file thu âm lời đọc (tên có chữ “voice”)');if(F.pcmode==='mau')k.push('video mẫu');if(F.nhmode==='file')k.push('file nhạc');$('#kem').textContent=k.length?', kèm '+k.join(', '):'';
  $('#sau').hidden=false;$('#sau').scrollIntoView({behavior:'smooth'})};
 // chuyển trang Đơn / Cài
 
