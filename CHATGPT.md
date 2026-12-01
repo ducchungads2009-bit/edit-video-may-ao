@@ -18,6 +18,9 @@ câu nào nữa, đọc đơn rồi làm luôn mục 2 → 3. Chỉ hỏi lại 
 - "Ý tưởng" + "Nội dung chi tiết" (nhiều dòng, người dùng tự gõ theo loại video: giá, ý chính, lời thơ, ghi chú clip…) → chép nguyên vào
   `brief.txt` (kèm "SĐT", "Kêu gọi cuối" nếu có — không có SĐT thì không hiện SĐT, không có kêu gọi thì tự chọn câu hợp nội dung); dòng ghi chú clip (thứ tự, bỏ đoạn, lấy hình bỏ tiếng) làm theo như mục ghi chú clip của TAI-LIEU.md.
 - "Video gốc: cảnh quay không lời" → dựng không lời (chữ + nhạc); "Giọng đọc: có gửi kèm file" → file âm thanh gửi kèm là `voice.*`.
+- "Giọng đọc AI: … lồng tiếng" + "Lời đọc" (CÓ clip): đọc đúng từng dòng Lời đọc bằng `tts.py` (giọng ghi trong đơn, nhân bản thì `--giong "mau:giong-mau.<đuôi>"`)
+  → ghép thành `<du-an>/voice.wav` rồi dựng chế độ VOICE (tiếng gốc clip tắt, hình clip ghép theo lời). Đơn ghi "File thu âm" = dùng nguyên file,
+  KHÔNG nhân bản; chỉ nhân bản khi đơn ghi "nhân bản giọng" (file mẫu "giong-mau" chỉ để học giọng, không chèn vào video).
 - KHÔNG CÓ VIDEO (đơn ghi "Video gốc: không có" / người dùng chỉ gửi kịch bản hoặc thông tin): KHÔNG hỏi xin video. Viết kịch bản
   ngắn từ brief (mỗi dòng 1 câu, không bịa số) → `./chay.sh video_ai.py moi "<du-an>" --kich-ban kich-ban.txt --giong "vn:Hải Đăng"`
   (giọng nữ: "vn:Ngọc Huyền"; danh sách: `./chay.sh tts.py ds`) → làm theo TAI-LIEU.md mục "VIDEO KHÔNG CẦN CLIP GỐC".
@@ -143,7 +146,14 @@ gửi. Video nói về dự án cụ thể → ảnh THẬT của dự án tìm 
 - Không tải được ảnh dự án (mạng chặn tên miền) → KHÔNG hỏi / báo người dùng giữa chừng; tự thử nguồn khác (CHAT-LUONG.md mục 2),
   chỉ ghi vào báo cáo cuối những ảnh không lấy được.
 
+🆕 **Khối 30/11** — `mapBds` (bản đồ BĐS kể chuyện trên ảnh vệ tinh: ranh giới phường, ghim thẻ ảnh nhà, đường đi tới tiện ích, radar,
+vòng bán kính), `theNha` (thẻ thông tin căn nhà), `luoiLoang` (lưới mực loang kiểu video Tết), `hieuUng` (frameBreak / digitalZoom /
+uiWorld / textBehind quanh người nói): ĐỌC HIEU-UNG-MOI.md khi lời nói nhắc vị trí nhà phố trong phường, video cảm xúc / Tết / montage,
+hoặc cần hiệu ứng quanh người nói. Làm giống hiệu ứng trong video / trang web người dùng gửi: HOC-CHUYEN-DONG.md.
+
 ## KHỐI CẦN MẠNG
+mapBds cần mạng cả khi lấy dữ liệu (nominatim, osrm) lẫn khi xuất (server.arcgisonline.com / tiles.maps.eox.at) — "khong" thì thay bằng theNha + nhãn chữ.
+Người dùng nhắn "thử không mạng" → cài bằng `KHONG_MANG=1 ./cai-may-ao.sh` (coi mọi tính năng cần Internet là "khong") rồi dựng như bình thường.
 `cai-may-ao.sh` ghi `.mang.json` (co / khong) cho từng nhóm. "khong" thì thay bằng cách khác (vd nhãn chữ "📍 Cách trung tâm 10 phút"
 thay cho bản đồ) và ghi vào báo cáo. Bản đồ: tiles.openfreemap.org, nominatim.openstreetmap.org, router.project-osrm.org; ảnh stock:
 pixabay.com; ảnh địa danh: api.openverse.org; ảnh dự án: tên miền trang chứa ảnh. Không cần mạng: chữ, phụ đề, thẻ, chữ 3D, lớp phủ,

@@ -871,6 +871,11 @@ thường → mỗi video 1–3 khối, mỗi khối 3–8 giây, cho Ý QUAN TR
   máy ảo chặn thì bỏ qua theo tay, dùng `at` để chuyển trang theo lời nói).
 - Tốc độ video: `"speed": 1.2` (cả video), `"segSpeed": {"12.5": 2}` (riêng đoạn, khoá = giây bắt đầu đoạn trong video gốc). render.py áp lên bản xuất cuối (scripts/render.py `speed_ranges` / `apply_speed`). Tốc độ 0,1–16×; `"segCurve"` đường cong (hero | bullet | montage | jump | flashin | flashout); `"segAudio": {"<giây>": "keep|mute"}` (mặc định tự tắt tiếng gốc khi < 0,75× hoặc > 2,5×), `"segSmooth": {"<giây>": "mci|blend|off"}` (slow-motion tự trộn khung; mci = mượt nhất, xuất lâu).
 
+### Khối 30/11: mapBds · theNha · luoiLoang · hieuUng → HIEU-UNG-MOI.md · Học chuyển động → HOC-CHUYEN-DONG.md
+Học phong cách từ video mẫu: style.py tự đo font + màu chữ (do_font.py) và chuyển động từng chữ / đồ hoạ (hoc_mau_chuyen_dong.py →
+`chuyen-dong.md` + dải ảnh `chuyen-dong_XX.jpg`): ghi vào `style.text.anim` / `out` / `inDur`, `style.motion.ease`, `style.effects.zoomStyle`.
+Hiệu ứng đặc trưng lạ của mẫu → làm theo HOC-CHUYEN-DONG.md, đạt thì lưu cảnh vào canh-ai/san/.
+
 ### CẢNH AI — khối `canhAI` (remotion/src/CanhAI.tsx, cách làm của LumReels) — đồ hoạ AI tự viết bằng code
 Khi khối có sẵn không làm được đoạn cần (mở đầu thương hiệu, bảng giá / tiến độ thanh toán động, sa bàn vẽ tay, tranh màu nước tự
 vẽ, infographic số liệu, kết bài có nút gọi…): tự viết 1 cảnh HTML/SVG/Canvas/Three.js rồi chèn như mọi khối. Luật viết: ĐỌC HẾT

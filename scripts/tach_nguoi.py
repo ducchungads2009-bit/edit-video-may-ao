@@ -41,6 +41,9 @@ CH = 150  # khúc 5 giây (khung video gốc): lớp người tách theo khúc c
 
 def behind_of(e) -> bool:
     """khối nằm sau người: lớp z < 0 (hoặc "behind": true khi chưa có z) — giống isBehind() trong EditPlan.tsx"""
+    # hieuUng (bước ra khỏi khung / thế giới giao diện / chữ sau người): cần lớp người
+    if e.get("type") == "hieuUng":
+        return (e.get("kind") or "frameBreak") in ("frameBreak", "uiWorld", "textBehind") and e.get("behind") is not False
     z = e.get("z")
     if e.get("type") == "screen3d":  # màn hình 3D: cần lớp người để bàn tay đè lên kính (khi đã dò tay)
         return bool(e.get("handPts")) and e.get("handOver") is not False

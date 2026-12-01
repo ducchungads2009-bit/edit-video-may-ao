@@ -367,6 +367,10 @@ if __name__ == "__main__":
     if len(sys.argv) < 2 or (len(sys.argv) < 3 and not (Path(sys.argv[1]) / "vi-tri.json").exists()):
         sys.exit(__doc__)
     f = Path(sys.argv[1]).resolve()
+    if "--bds" in sys.argv[2:]:  # bản đồ BĐS kể chuyện (khối mapBds) — scripts/ban_do_bds.py
+        import ban_do_bds
+        print("\n".join(ban_do_bds.main(f, sys.argv[2:])))
+        sys.exit(0)
     if "--vung" in sys.argv[2:]:
         print("\n".join(vung(f, [a for a in sys.argv[2:] if a != "--vung"])))
         sys.exit(0)

@@ -342,6 +342,23 @@ def build_plan(folder: Path) -> dict:
                     it = {**it, "src": p.relative_to(folder.resolve()).as_posix()}
                 its.append(it)
             e["items"] = its
+        # khối mới: mapBds / theNha / luoiLoang / hieuUng — ảnh, video trong khối
+        for _k, _lst in (("img", (e.get("places") or []) if e.get("type") == "mapBds" else []),
+                         ("src", (e.get("cells") or []) if e.get("type") == "luoiLoang" else []),
+                         ("src", (e.get("items") or []) if e.get("type") == "hieuUng" else [])):
+            for _it in _lst:
+                if isinstance(_it, dict) and _it.get(_k):
+                    _p = find(_it[_k])
+                    if _p:
+                        _it[_k] = _p.relative_to(folder.resolve()).as_posix()
+                    else:
+                        missing.append(_it.pop(_k))
+        if e.get("type") in ("theNha", "hieuUng") and e.get("img"):
+            _p = find(e["img"])
+            if _p:
+                e["img"] = _p.relative_to(folder.resolve()).as_posix()
+            else:
+                missing.append(e.pop("img"))
         for r in (e.get("regions") or []) if e.get("type") == "mapTour" else []:  # ảnh chân dung tròn trên bản đồ
             for b in r.get("badges") or []:
                 if b.get("img"):
@@ -423,6 +440,32 @@ def build_plan(folder: Path) -> dict:
         if mp.exists():
             m = json.loads(mp.read_text(encoding="utf-8"))
             plan["faces"] = {"step": m.get("step", 0.5), "faces": m.get("faces", [])}
+    # hieuUng: vị trí mặt người nói (_face) + khối zoom cho digitalZoom
+    _hu = [e for e in plan["elements"] if e and e.get("type") == "hieuUng"]
+    if _hu:
+        _fc = None
+        _mp = folder / "_work" / "mat.json"
+        if not _mp.exists():
+            try:
+                import mat
+                mat.run(folder)
+            except Exception as _x:  # noqa
+                print("[!] Không dò được mặt — hiệu ứng đặt theo giữa khung:", _x)
+        try:
+            _ff = [f for f in json.loads(_mp.read_text(encoding="utf-8")).get("faces", []) if f and len(f) >= 5]
+            if _ff:
+                _med = lambda j: sorted(f[j] for f in _ff)[len(_ff) // 2]
+                _fc = {"x": _med(1) + _med(3) / 2, "y": _med(2) + _med(4) / 2, "w": _med(3), "h": _med(4)}
+        except Exception:  # noqa
+            pass
+        for e in _hu:
+            if _fc and not e.get("_face"):
+                e["_face"] = _fc
+            if e.get("kind") == "digitalZoom" and e.get("zoom") is not False:
+                _W, _H = (info.get("width") or 1080), (info.get("height") or 1920)
+                _c = e.get("_face") or {"x": _W / 2, "y": _H * 0.36}
+                plan["elements"].append({"type": "zoom", "start": e["start"], "end": e["end"], "style": "smooth", "scale": e.get("scale", 1.9),
+                                         "x": round(_c["x"] / _W, 3), "y": round(_c["y"] / _H, 3)})
     # element đặt SAU người (lớp z < 0 / "behind": true) -> cần lớp người đã tách nền đè lên trên
     from tach_nguoi import behind_of
     if any(e and behind_of(e) for e in plan["elements"]):
@@ -589,6 +632,15 @@ def build_props(folder: Path) -> dict:
         for it in e.get("items") or [] if e.get("type") == "object3d" else []:
             if isinstance(it, dict) and it.get("src"):
                 it["src"] = stage(it["src"])
+        # khối mới: chép ảnh / video của mapBds, luoiLoang, theNha, hieuUng
+        for _k, _lst in (("img", (e.get("places") or []) if e.get("type") == "mapBds" else []),
+                         ("src", (e.get("cells") or []) if e.get("type") == "luoiLoang" else []),
+                         ("src", (e.get("items") or []) if e.get("type") == "hieuUng" else [])):
+            for _it in _lst:
+                if isinstance(_it, dict) and _it.get(_k):
+                    _it[_k] = stage(_it[_k])
+        if e.get("type") in ("theNha", "hieuUng") and e.get("img"):
+            e["img"] = stage(e["img"])
         for r in (e.get("regions") or []) if e.get("type") == "mapTour" else []:
             for b in r.get("badges") or []:
                 if b.get("img"):

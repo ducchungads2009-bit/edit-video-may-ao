@@ -27,6 +27,10 @@ import {Orbit} from './Orbit';
 import {Object3D, Photo3D, Screen3D, Text3DPro, handAt} from './Three3D';
 import {CanhAI} from './CanhAI';
 import {MapTour} from './MapTour';
+import {HieuUng} from './HieuUng';
+import {LuoiLoang} from './LuoiLoang';
+import {TheNha} from './TheNha';
+import {MapBds} from './MapBds';
 import {BrandLayer, BrandMark} from './Brand';
 import {FR, fy, DEFAULT_Y} from './frame';
 import {Bars, BeatCtx, BeatFrames, BeatStrips, Solid} from './Beat';
@@ -95,6 +99,7 @@ export type El =
   | (Base & {type: 'text3dPro' | 'photo3d' | 'object3d' | 'screen3d'; [k: string]: any})
   // CẢNH AI (CanhAI.tsx): cảnh HTML/SVG/WebGL AI tự viết theo canh-ai/HUONG-DAN.md — canh: thư mục cảnh trong dự án, data: dữ liệu cho cảnh
   | (Base & {type: 'canhAI'; canh: string; data?: any; from?: number; speed?: number; fit?: string; fadeIn?: number; fadeOut?: number; opacity?: number})
+  | (Base & {type: 'mapBds' | 'theNha' | 'luoiLoang' | 'hieuUng'; [k: string]: any})  // khối 30/11: bản đồ BĐS, thẻ nhà, lưới loang, hiệu ứng quanh người
   | (Base & {type: 'zoom'; style?: 'punch' | 'in' | 'out' | 'pulse' | 'shake' | 'smooth'; scale?: number; x?: number; y?: number});
 
 /** Chỉnh màu & ánh sáng (100 = giữ nguyên). all: áp cả cho ảnh/video trám */
@@ -170,7 +175,7 @@ export type PlanProps = {
 };
 
 /** lớp của khối (xem Base.z) */
-export const zOf = (e: any): number => (typeof e?.z === 'number' ? e.z : e?.behind ? -10 : e?.type === 'broll' || e?.type === 'beatFrames' || e?.type === 'beatStrips' || ((e?.type === 'map' || e?.type === 'mapTour') && e.frame !== 'card') ? 10 : e?.type === 'overlay' ? 18 : 30);
+export const zOf = (e: any): number => (typeof e?.z === 'number' ? e.z : e?.behind ? -10 : e?.type === 'broll' || e?.type === 'beatFrames' || e?.type === 'beatStrips' || ((e?.type === 'map' || e?.type === 'mapTour') && e.frame !== 'card') || e?.type === 'mapBds' || e?.type === 'luoiLoang' || (e?.type === 'theNha' && e.bg !== false) ? 10 : e?.type === 'overlay' ? 18 : 30);
 export const isBehind = (e: any) => zOf(e) < 0;
 export const CAP_Z = 20;
 
@@ -1158,6 +1163,10 @@ const renderEl = (e: El, dur: number, theme: Theme, filter?: string) => {
     case 'screen3d': return <Screen3DEl e={e} dur={dur} />;
     case 'canhAI': return e.canh ? <CanhAI e={e} dur={dur} /> : null;
     case 'mapTour': return <MapTour e={e as any} dur={dur} />;
+    case 'hieuUng': return <HieuUng e={e as any} dur={dur} />;
+    case 'luoiLoang': return <LuoiLoang e={e as any} dur={dur} />;
+    case 'theNha': return <TheNha e={e as any} dur={dur} />;
+    case 'mapBds': return <MapBds e={e as any} dur={dur} />;
     case 'phrase': return <Phrase e={e} dur={dur} theme={theme} />;
     case 'counter': return <Counter e={e} dur={dur} theme={theme} />;
     case 'stamp': return <Stamp e={e} dur={dur} />;
@@ -1338,7 +1347,7 @@ const ElSeq: React.FC<{e: El; p: PlanProps; filter?: string}> = ({e, p, filter})
   const bl = (e as any).blend || (e.type === 'overlay' ? OVERLAY_BLEND[(e as any).kind || 'lightleak'] : undefined);
   const blend = bl && bl !== 'normal' ? (bl === 'add' ? 'plus-lighter' : bl) : undefined;
   return (
-    <Sequence from={from} durationInFrames={dur} premountFor={'src' in e || e.type === 'orbit' || e.type === 'photo3d' || e.type === 'object3d' || e.type === 'text3dPro' || e.type === 'screen3d' ? FPS : e.type === 'map' || e.type === 'mapTour' ? FPS * 2 : 0} style={blend ? {mixBlendMode: blend as any} : undefined}>
+    <Sequence from={from} durationInFrames={dur} premountFor={'src' in e || e.type === 'orbit' || e.type === 'photo3d' || e.type === 'object3d' || e.type === 'text3dPro' || e.type === 'screen3d' ? FPS : e.type === 'map' || e.type === 'mapTour' || e.type === 'mapBds' ? FPS * 2 : e.type === 'luoiLoang' || e.type === 'theNha' || e.type === 'hieuUng' ? FPS : 0} style={blend ? {mixBlendMode: blend as any} : undefined}>
       {e.type === 'audio' || e.type === 'zoom' || e.type === 'sfx' || e.type === 'fx' ? (
         renderEl(e, dur, p.theme, filter)
       ) : (
@@ -1548,7 +1557,7 @@ export const EditPlan: React.FC<PlanProps> = (p) => {
     return {...e, cx: e.cx ?? x / FR.w, cy: e.cy ?? Math.min(FR.h * 0.67, y + h * 0.85), rx: e.rx ?? Math.max(330, Math.min(470, h * 2.6))};
   };
   // vòng quay quanh người: có lớp người -> tách 2 lớp (nửa sau nằm SAU người, nửa trước đè lên người)
-  const els1 = hasPerson0 ? els.map(orbAt).flatMap((e: any) => ((e.type === 'orbit' || e.type === 'photo3d') && e.behind !== false ? [{...e, _half: 'back', z: -10, behind: true}, {...e, _half: 'front', behind: false, z: typeof e.z === 'number' && e.z > 0 ? e.z : undefined}] : [e])) as El[] : (els.map(orbAt) as El[]);
+  const els1 = hasPerson0 ? els.map(orbAt).flatMap((e: any) => ((e.type === 'orbit' || e.type === 'photo3d' || (e.type === 'hieuUng' && ['frameBreak', 'uiWorld', 'textBehind'].includes(e.kind || 'frameBreak'))) && e.behind !== false ? [{...e, _half: 'back', z: -10, behind: true}, {...e, _half: 'front', behind: false, z: typeof e.z === 'number' && e.z > 0 ? e.z : undefined}] : [e])) as El[] : (els.map(orbAt) as El[]);
   const hasPerson = hasPerson0;
   // xếp theo LỚP (z), cùng lớp thì theo thứ tự khối; lớp âm nằm sau người (khi đã tách người)
   const byZ = (a: El, b: El) => zOf(a) - zOf(b) || (a._i ?? 0) - (b._i ?? 0);

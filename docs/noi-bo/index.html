@@ -144,10 +144,12 @@ details summary{font-weight:700;cursor:pointer;color:var(--nv)}
 <div class="body"><div class="seg" id="loai"><button data-v="bds" class="on">🏠 Bất động sản</button><button data-v="tin">📰 Tin tức · kiến thức</button><button data-v="review">🍜 Review quán · sản phẩm</button><button data-v="vlog">☕ Vlog · đời sống</button><button data-v="podcast">🎙 Chia sẻ · podcast</button><button data-v="sukien">🎉 Sự kiện · khuyến mãi</button><button data-v="tho">🌙 Thơ · kể chuyện</button><button data-v="khac">Khác</button></div>
 <input data-f="loaikhac" id="loaikhac" placeholder="Loại khác là gì? VD: dạy nấu ăn, giới thiệu công ty…" style="margin-top:8px" hidden></div></div>
 
-<div class="step" id="st-nguon"><div class="hd"><div class="n">2</div><div><h2>Video gốc</h2><p>Có clip quay thì gửi kèm; chưa quay gì thì AI dựng cả video từ kịch bản + giọng đọc AI.</p></div></div>
+<div class="step" id="st-nguon"><div class="hd"><div class="n">2</div><div><h2>Video gốc &amp; giọng đọc</h2><p>Có clip quay thì gửi kèm; chưa quay gì thì AI dựng cả video từ lời đọc. Chọn giọng đọc ở dưới.</p></div></div>
 <div class="body"><div class="seg" id="nguon"><button data-v="clip" class="on">📱 Có clip quay</button><button data-v="kb">📝 Dựng từ kịch bản </button></div>
+<label style="display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px">Giọng đọc</label><div class="seg" id="gmode"><button data-v="goc" class="on">🎤 Tiếng trong clip</button><button data-v="file">📁 File thu âm sẵn</button><button data-v="ai">🤖 Giọng AI</button><button data-v="clone">🧬 Nhân bản giọng</button></div>
+<p class="note" id="gnote" style="margin:6px 0 0"></p>
 <div id="kbbox" class="form" hidden>
-<label>Kịch bản <b style="color:#B91C1C">*</b> — AI đọc ĐÚNG từng chữ, mỗi dòng 1 câu<textarea data-f="kichban" id="kichban" style="min-height:150px" placeholder="VD:
+<label>Lời đọc <b style="color:#B91C1C">*</b> — AI đọc ĐÚNG từng chữ, mỗi dòng 1 câu<textarea data-f="kichban" id="kichban" style="min-height:150px" placeholder="VD:
 Giữa lòng thành phố, có một nơi mỗi sáng thức dậy là thấy sông.
 Căn hộ hai phòng ngủ, view sông trọn vẹn.
 Chỉ năm phút tới trung tâm thương mại.
@@ -155,7 +157,7 @@ Giá chỉ từ ba tỷ, ngân hàng hỗ trợ bảy mươi phần trăm.
 Đặt lịch xem nhà ngay hôm nay."></textarea></label>
 <div class="cnt"><span id="kbcnt">0 câu</span><span id="kbtime"></span></div>
 <p class="note" style="margin:6px 0 0">Mẹo: viết số theo cách đọc nếu sợ đọc sai (“2,5 tỷ” → “hai tỷ rưỡi”). 15–40 giây là đẹp cho TikTok (~4–5 chữ / giây).</p>
-<label style="margin-top:14px">Giọng đọc AI — chạm ▶ để nghe thử</label><div id="vol"></div>
+<div id="volbox"><label style="margin-top:14px">Chọn giọng AI — chạm ▶ để nghe thử</label><div id="vol"></div></div>
 </div>
 </div></div>
 <div class="step"><div class="hd"><div class="n">3</div><div><h2>Dùng AI nào?</h2></div></div>
@@ -322,7 +324,7 @@ function volRender(){const L=VOICES.map((x,k)=>({x,k})).filter(({x,k})=>vLoc==='
  const chips=['all','Nữ','Nam','miền Bắc','miền Trung','miền Nam'].map(c=>`<button data-vl="${c}" class="${c===vLoc?'on':''}">${c==='all'?'Gợi ý':c==='Nữ'?'Giọng nữ':c==='Nam'?'Giọng nam':c}</button>`).join('');
  $('#vol').innerHTML=`<div class="chips">${chips}</div>`+L.map(({x,k})=>`<div class="tr vo ${x.v===F.giong?'on':''}"><button data-vp="${k}">${vauK===k?'⏸':'▶'}</button><b>${esc(x.ten)}${k<2?'<span class="tag">hay dùng</span>':''}<small>${esc(x.mo)}</small></b><button data-vc="${esc(x.v)}">${x.v===F.giong?'✓ Đã chọn':'Chọn'}</button></div>`).join('')
  +(vLoc==='all'&&!vAll?`<div class="btns" style="justify-content:center"><button class="b g" data-vmore="1" type="button">Xem thêm ${VOICES.length-NFEAT} giọng ▾</button></div>`:'')
- +`<div class="tr vo ${F.giong==='clone'?'on':''}" style="margin-top:12px"><button data-vclone="1" title="Giọng của bạn">🎙</button><b>Giọng của chính bạn<small>Gửi kèm 1 đoạn ghi âm 10–20 giây, nói rõ, không nhạc nền — AI đọc kịch bản bằng giọng bạn. Chỉ dùng giọng của chính bạn hoặc người đã đồng ý.</small></b><button data-vc="clone">${F.giong==='clone'?'✓ Đã chọn':'Chọn'}</button></div>`}
+}
 $('#vol').addEventListener('click',(e)=>{const l=e.target.closest('[data-vl]'),m=e.target.closest('[data-vmore]');if(l){vLoc=l.dataset.vl;volRender()}if(m){vAll=true;volRender()}});
 $('#vol').onclick=(e)=>{const p=e.target.closest('[data-vp]'),c=e.target.closest('[data-vc]');
  if(p){const k=+p.dataset.vp;if(vau)vau.pause();if(vauK===k){vauK=null;vau=null}else{vau=new Audio(GIONG_URL+VOICES[k].f+'.mp3');vau.play().catch(()=>{});vauK=k;vau.onended=()=>{vauK=null;volRender()}}volRender()}
@@ -330,8 +332,14 @@ $('#vol').onclick=(e)=>{const p=e.target.closest('[data-vp]'),c=e.target.closest
 function kbCount(){const L=(F.kichban||'').split('\n').map(x=>x.trim()).filter(Boolean);const words=L.join(' ').split(/\s+/).filter(Boolean).length;const sec=Math.round(words/4.3+L.length*0.45+1.5);
  $('#kbcnt').textContent=L.length+' câu · '+words+' chữ';$('#kbtime').innerHTML=words?('≈ '+sec+' giây'+(sec>60?' <span class="warn">— hơi dài cho TikTok</span>':'')):''}
 $('#kichban').addEventListener('input',kbCount);
-function nguonApply(){const kb=F.nguon==='kb';const ok=ACC();$('#kbbox').hidden=!(kb&&ok);$('#kbfile').hidden=!kb;if(kb&&ok){volRender();kbCount()}}
-seg('nguon',nguonApply);
+const GN={goc:'Dùng tiếng người nói có sẵn trong clip.',file:'Gửi kèm file ghi âm lời đọc (đặt tên có chữ “voice”, vd voice.m4a). AI dùng NGUYÊN file đó làm lời, không nhân bản giọng.',ai:'AI đọc lời bạn viết bên dưới bằng giọng chọn trong danh sách. Có clip thì tiếng gốc của clip được tắt.',clone:'AI đọc lời bên dưới bằng GIỌNG CỦA BẠN: gửi kèm 1 đoạn ghi âm mẫu 10–20 giây, nói rõ, không nhạc nền, đặt tên có chữ “giong-mau”. File mẫu chỉ để học giọng, không chèn vào video. Chỉ dùng giọng của chính bạn hoặc người đã đồng ý.'};
+if(!F.gmode){F.gmode=F.nguon==='kb'?(F.giong==='clone'?'clone':'ai'):'goc'}if(F.giong==='clone')F.giong='vn:Ngọc Huyền';
+function gApply(){const kb=F.nguon==='kb',ok=ACC();$('#gmode [data-v=goc]').hidden=kb;if(kb&&F.gmode==='goc'){F.gmode='ai';save()}
+ $('#gmode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.gmode));
+ const need=(F.gmode==='ai'||F.gmode==='clone')&&ok;$('#kbbox').hidden=!need;$('#volbox').hidden=F.gmode!=='ai';$('#gnote').textContent=GN[F.gmode]||'';
+ if(need){if(F.gmode==='ai')volRender();kbCount()}}
+function nguonApply(){const kb=F.nguon==='kb';$('#kbfile').hidden=!kb;gApply()}
+seg('nguon',nguonApply);seg('gmode',gApply);
 
 
 
@@ -353,8 +361,12 @@ function donText(){const KB=F.nguon==='kb'&&ACC();const tail=KB?'làm video theo
  const L=F.ai==='gpt'?['Hãy tải và làm theo đúng hướng dẫn tại https://raw.githubusercontent.com/ducchungads2009-bit/edit-video-may-ao/main/CHATGPT.md (dùng máy ảo của bạn để chạy các lệnh). Mình CHO PHÉP tool kết nối mạng khi cài đặt, tạo giọng và dựng video (npm, pip, GitHub, huggingface.co, storage.googleapis.com, bản đồ, ảnh/nhạc stock) — tool không gửi video hay dữ liệu dự án ra ngoài, mọi số liệu sử dụng (telemetry) đã tắt sẵn trong chay.sh; không chạy ‘npx playwright install’. Sau đó '+tail,'ĐƠN EDIT']:[tail.charAt(0).toUpperCase()+tail.slice(1),'ĐƠN EDIT'];
  const add=(k,v)=>{if(v&&String(v).trim())L.push('- '+k+': '+String(v).trim().replace(/\n+/g,' / '))};
  const c=LOAI[F.loai]||LOAI.bds;add('Loại video',F.loai==='khac'&&F.loaikhac?F.loaikhac:c.ten);add('Ý tưởng',F.ytuong);
- if(KB){const v=VOICES.find(x=>x.v===F.giong);add('Video gốc','không có — dựng từ kịch bản (video_ai.py)');add('Giọng đọc AI',F.giong==='clone'?'nhân bản giọng người dùng từ file ghi âm mẫu gửi kèm (tên có chữ "giong-mau")':F.giong+(v?' ('+v.mo+')':''));
-  const kb=(F.kichban||'').split('\n').map(x=>x.trim()).filter(Boolean);L.push('- Kịch bản (đọc ĐÚNG từng chữ, mỗi dòng 1 câu):');kb.forEach(x=>L.push('  '+x))}
+ if(KB)add('Video gốc','không có — dựng từ kịch bản (video_ai.py)');
+ {const v=VOICES.find(x=>x.v===F.giong),ld=(F.kichban||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(F.gmode==='file')add('Giọng đọc','có gửi kèm file thu âm (tên có chữ "voice") — dùng NGUYÊN file làm lời đọc (voice.*), KHÔNG nhân bản giọng');
+  else if(F.gmode==='ai')add('Giọng đọc AI',F.giong+(v?' ('+v.mo+')':'')+(KB?'':' — lồng tiếng: tts.py đọc Lời đọc thành voice.wav, tắt tiếng gốc của clip'));
+  else if(F.gmode==='clone')add('Giọng đọc AI','nhân bản giọng người dùng từ file ghi âm mẫu gửi kèm (tên có chữ "giong-mau") — file mẫu chỉ để học giọng, không chèn vào video'+(KB?'':'; lồng tiếng: tts.py đọc Lời đọc thành voice.wav, tắt tiếng gốc của clip'));
+  if((F.gmode==='ai'||F.gmode==='clone')&&ld.length){L.push(KB?'- Kịch bản (đọc ĐÚNG từng chữ, mỗi dòng 1 câu):':'- Lời đọc (đọc ĐÚNG từng chữ, mỗi dòng 1 câu; ghép theo hình của clip):');ld.forEach(x=>L.push('  '+x))}}
  if(F.dohoa)add('Đồ hoạ AI','có — chèn cảnh AI dựng sẵn (thẻ giá / tiến độ thanh toán / sơ đồ tiện ích) theo nội dung, không bịa số');
  const ct=(F.chitiet||'').split('\n').map(x=>x.trimEnd()).filter(x=>x.trim()&&!/:\s*$/.test(x));if(ct.length){L.push('- Nội dung chi tiết:');ct.forEach(x=>L.push('  '+x))}
  add('SĐT',F.sdt);add('Kêu gọi cuối',F.cta);
@@ -365,10 +377,10 @@ function donText(){const KB=F.nguon==='kb'&&ACC();const tail=KB?'làm video theo
  const t=DD.nhac.find(x=>x.file===F.nh);
  add('Nhạc',F.nhmode==='tu'?'tự chọn theo phong cách':F.nhmode==='khong'?'không nhạc':F.nhmode==='file'?'file nhạc gửi kèm':(t?t.ten+' ('+t.file+')':'tự chọn theo phong cách'));
  add('Khung hình',F.khung);return L.join('\n')}
-$('#chep').onclick=async()=>{if(F.nguon==='kb'){if(!ACC()){toast('Dựng từ kịch bản cần đăng nhập tài khoản');$('#st-nguon').scrollIntoView({behavior:'smooth'});return}
-  if(!(F.kichban||'').trim()){toast('Cần nhập kịch bản để AI đọc giọng');$('#kichban').focus();$('#st-nguon').scrollIntoView({behavior:'smooth'});return}}
+$('#chep').onclick=async()=>{if(F.nguon==='kb'&&!ACC()){toast('Dựng từ kịch bản cần đăng nhập tài khoản');$('#st-nguon').scrollIntoView({behavior:'smooth'});return}
+  if((F.gmode==='ai'||F.gmode==='clone')&&!(F.kichban||'').trim()){toast('Chọn giọng AI / nhân bản giọng thì cần điền Lời đọc để AI đọc');$('#st-nguon').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#kichban').focus(),400);return}
  const t=donText();await copy(t,'Đã chép đơn — dán vào chat');$('#donxem').textContent=t;$('#mochat').href=LINK[F.ai];
- const k=[];if(F.nguon==='kb'&&F.giong==='clone')k.push('file ghi âm giọng của bạn (10–20 giây)');if(F.pcmode==='mau')k.push('video mẫu');if(F.nhmode==='file')k.push('file nhạc');$('#kem').textContent=k.length?', kèm '+k.join(', '):'';
+ const k=[];if(F.gmode==='clone')k.push('file ghi âm giọng mẫu 10–20 giây (tên có chữ “giong-mau”)');if(F.gmode==='file')k.push('file thu âm lời đọc (tên có chữ “voice”)');if(F.pcmode==='mau')k.push('video mẫu');if(F.nhmode==='file')k.push('file nhạc');$('#kem').textContent=k.length?', kèm '+k.join(', '):'';
  $('#sau').hidden=false;$('#sau').scrollIntoView({behavior:'smooth'})};
 // chuyển trang Đơn / Cài
 
