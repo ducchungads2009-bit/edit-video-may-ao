@@ -120,6 +120,8 @@ Mục tiêu: người dùng chỉ tải video + điền brief; Claude làm trọ
   trường render được, render ở đó rồi chép final.mp4 về đúng folder.
 
 ## Video mẫu & PHONG CÁCH — folder có `_mau/` chứa 1 video, hoặc dự án đã chọn bộ phong cách
+✨ **AI tự sáng tạo** (`phongcach.py chon "<du-an>" _sangtao`, đơn ghi "AI tự sáng tạo"): KHÔNG chọn 1 bộ — tự đặt phong cách riêng theo
+ý tưởng của người dùng, mượn từng mục từ các bộ khi hợp (`"lay"`), ghi `<du-an>/sang-tao/phong-cach.json` + `ghi-chu.md`. Làm theo SANG-TAO.md.
 Mục tiêu: dựng video của người dùng THEO PHONG CÁCH clip mẫu — font, cách chèn chữ, cách chữ hiện/ẩn, hiệu ứng, kiểu phụ đề,
 cách chèn minh họa, nhịp cắt, âm thanh — KHÔNG chép nội dung và KHÔNG ép vào mấy khối 3D xanh có sẵn nếu mẫu không như vậy.
 Phong cách được chia THÀNH PHẦN: chu (chữ & font) · phude (phụ đề) · chuyencanh (chuyển cảnh) · hieuung (zoom, chớp,
