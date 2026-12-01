@@ -7,6 +7,9 @@
 Dự án chọn phong cách: <folder>/phong-cach-tron.json = TỪNG THÀNH PHẦN lấy từ bộ nào, vd
   {"chu": "Kiến thức trắng xanh", "phude": "Chữ đỏ nền khối", "chuyencanh": "_mau"}   ("_mau" = video mẫu của dự án)
 (cũ: phong-cach.txt = 1 bộ cho mọi thành phần). render.py tự trộn vào plan.
+"_sangtao" = AI TỰ SÁNG TẠO: Claude tự đặt phong cách riêng cho dự án theo ý tưởng của người dùng, ghi ở
+  <folder>/sang-tao/phong-cach.json (+ghi-chu.md); mục nào muốn mượn bộ có sẵn thì ghi "lay": {"phude": "Năng động TikTok", ...}.
+  Cách làm: SANG-TAO.md.
 
 Dùng:
   python scripts/phongcach.py ds                          liệt kê
@@ -15,6 +18,8 @@ Dùng:
   python scripts/phongcach.py tron "<folder>"              in phong cách đã trộn của dự án (từng thành phần lấy từ đâu + mô tả)
   python scripts/phongcach.py luu "<folder>" "<tên>"      lưu <folder>/_mau/phong-cach.json (+ghi-chu.md) thành bộ phong cách
   python scripts/phongcach.py anh "<tên>"                 vẽ lại ảnh minh họa demo.jpg (sau khi sửa phong-cach.json)
+  python scripts/phongcach.py chon "<folder>" "_sangtao"  AI tự sáng tạo phong cách cho dự án (SANG-TAO.md)
+  python scripts/phongcach.py fonts                       font có trong bộ dựng (đủ dấu tiếng Việt) — dùng khi tự sáng tạo
 """
 import json
 import re
@@ -169,7 +174,24 @@ def mau_style(folder: Path):
     return out or None
 
 
+SANGTAO = "_sangtao"
+SANGTAO_TEN = "AI tự sáng tạo"
+
+
+def sangtao_style(folder: Path):
+    """phong cách Claude tự sáng tạo cho riêng dự án (<folder>/sang-tao/phong-cach.json). Chưa viết -> {} (vẫn là "đã chọn")."""
+    f = folder / "sang-tao" / "phong-cach.json"
+    try:
+        j = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        j = {}
+    j.setdefault("ten", SANGTAO_TEN)
+    return j
+
+
 def source(folder: Path, name: str):
+    if name == SANGTAO:
+        return sangtao_style(folder)
     return mau_style(folder) if name == "_mau" else load(name)
 
 
@@ -317,6 +339,17 @@ def project_style(folder: Path):
         ps = cache[src]
         if not ps:
             continue
+        if src == SANGTAO:  # tự sáng tạo: mục nào "lay" từ bộ có sẵn thì lấy phần đó của bộ, phần tự đặt ghi đè lên
+            ten_lay = (ps.get("lay") or {}).get(comp)
+            base = load(ten_lay) if ten_lay else None
+            if base:
+                xb = extract(base, comp)
+                out["style"].update(xb["style"])
+                out["plan"].update(xb["plan"])
+                if (base.get("thanhPhan") or {}).get(comp):
+                    out["thanhPhan"][comp] = f"(mượn “{base.get('ten') or ten_lay}”) " + base["thanhPhan"][comp]
+                if base.get("ten") and base["ten"] not in names:
+                    names.append(base["ten"])
         x = extract(ps, comp)
         out["style"].update(x["style"])
         out["plan"].update(x["plan"])
@@ -356,7 +389,33 @@ def apply(folder: Path, plan: dict) -> dict:
     return plan
 
 
+def save_sangtao(folder: Path, name: str) -> Path:
+    """lưu phong cách AI tự sáng tạo của dự án (đã gộp cả mục mượn từ bộ khác) thành bộ dùng lại"""
+    sj = sangtao_style(folder)
+    mix = mix_of(folder)
+    ps = project_style(folder) or {}
+    d = DIR / slug(name)
+    d.mkdir(parents=True, exist_ok=True)
+    j = {"ten": name, "mo_ta": sj.get("mo_ta") or sj.get("y_tuong") or "", "nguon": "AI tự sáng tạo", "y_tuong": sj.get("y_tuong", ""),
+         "style": ps.get("style") or {}, "plan": ps.get("plan") or {}, "thanhPhan": ps.get("thanhPhan") or {}}
+    if sj.get("nhom"):
+        j["nhom"] = sj["nhom"]
+    if isinstance((j["plan"].get("music") or {}).get("volume"), (int, float)):
+        j["plan"]["musicVolume"] = j["plan"].pop("music")["volume"]
+    (d / "phong-cach.json").write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")
+    notes = []
+    for src in [SANGTAO] + sorted({v for v in (sj.get("lay") or {}).values() if v}):
+        g = (folder / "sang-tao" / "ghi-chu.md") if src == SANGTAO else DIR / slug(src) / "ghi-chu.md"
+        if g.exists() and SANGTAO in mix.values():
+            notes.append(g.read_text(encoding="utf-8") if src == SANGTAO else f"\n## Mượn từ “{src}” ({', '.join(k for k, v in sj['lay'].items() if v == src)})\n" + g.read_text(encoding="utf-8"))
+    if notes:
+        (d / "ghi-chu.md").write_text("\n".join(notes), encoding="utf-8")
+    return d
+
+
 def save_from_project(folder: Path, name: str) -> Path:
+    if not (folder / "_mau").is_dir() and (folder / "sang-tao" / "phong-cach.json").exists():
+        return save_sangtao(folder, name)
     src = folder / "_mau" / "phong-cach.json"
     if not src.exists() and not mau_style(folder):
         raise FileNotFoundError("Chưa có _mau/phong-cach.json (Claude chưa phân tích video mẫu của dự án này)")
@@ -697,7 +756,9 @@ if __name__ == "__main__":
         print(g.read_text(encoding="utf-8") if g.exists() else "(không có ghi-chu.md)")
     elif a[:1] == ["chon"] and len(a) > 2:
         set_mix(Path(a[1]).resolve(), {c: a[2] for c in COMP_IDS} if a[2] else {})
-        print("Đã chọn:", a[2] or "(không)")
+        print("Đã chọn:", (SANGTAO_TEN if a[2] == SANGTAO else a[2]) or "(không)")
+        if a[2] == SANGTAO:
+            print("-> Làm theo SANG-TAO.md: viết <folder>/sang-tao/phong-cach.json + ghi-chu.md rồi chạy `phongcach.py tron`.")
         ca = (load(a[2]) or {}).get("canhAI") if a[2] else None
         if ca:  # bộ có cảnh AI dựng sẵn đi kèm (canh-ai/san)
             print("Bộ này có CẢNH AI đi kèm (đọc ghi-chu.md của bộ: phongcach.py xem): "
@@ -710,7 +771,7 @@ if __name__ == "__main__":
         d = save_from_project(Path(a[1]).resolve(), a[2])
         f = Path(a[1]).resolve()
         mix = mix_of(f)
-        set_mix(f, {c: (d.name if v == "_mau" else v) for c, v in mix.items()} or {c: d.name for c in COMP_IDS})
+        set_mix(f, {c: (d.name if v in ("_mau", SANGTAO) else v) for c, v in mix.items()} or {c: d.name for c in COMP_IDS})
         print("Đã lưu:", d)
         print("Ảnh minh họa:", render_preview(d.name))
     elif a[:1] == ["tron"] and len(a) > 1:
@@ -732,17 +793,42 @@ if __name__ == "__main__":
                       " chọn 1 bộ hợp nội dung nhất (theo bảng chủ đề → bộ trong CLAUDE.md) rồi chạy"
                       f' `python scripts/phongcach.py chon "{f}" "<tên bộ>"`, ghi lý do vào bao-cao.md, rồi chạy lại lệnh này.')
             sys.exit(0)
+        if SANGTAO in mix.values():
+            st_f = f / "sang-tao" / "phong-cach.json"
+            if not st_f.exists():
+                print("Phong cách: AI TỰ SÁNG TẠO — chưa có phong cách riêng của dự án. ĐỌC SANG-TAO.md rồi: đọc ý tưởng (brief,"
+                      " ý tưởng video) + lời thoại + sheet.jpg, đặt ra phong cách riêng hợp nội dung (được mượn từng mục từ bộ có sẵn:"
+                      " `phongcach.py ds`, font: `phongcach.py fonts`), ghi"
+                      f' "{st_f}" + ghi-chu.md cùng thư mục, rồi chạy lại lệnh này.')
+                sys.exit(0)
+            sj = sangtao_style(f)
+            print(f"Phong cách: AI TỰ SÁNG TẠO — “{sj.get('ten')}”" + (f": {sj.get('y_tuong') or sj.get('mo_ta')}" if (sj.get('y_tuong') or sj.get('mo_ta')) else ""))
         labels = {c[0]: c[1] for c in COMPONENTS}
         ps = project_style(f) or {}
         for c in COMP_IDS:
             src = mix.get(c, "")
+            if src == SANGTAO and (sangtao_style(f).get("lay") or {}).get(c):
+                src = f"tự sáng tạo, mượn bộ “{sangtao_style(f)['lay'][c]}”"
+            elif src == SANGTAO:
+                src = "tự sáng tạo"
             print(f"- {labels[c]}: {('video mẫu của dự án' if src == '_mau' else src) or 'mặc định của tool'}"
                   + (f" — {ps.get('thanhPhan', {}).get(c)}" if ps.get("thanhPhan", {}).get(c) else ""))
         print(json.dumps({"style": ps.get("style"), "plan": ps.get("plan")}, ensure_ascii=False, indent=1))
-        for src in sorted(set(mix.values())):  # ghi chú cách dựng của từng nguồn
-            g = (f / "_mau" / "ghi-chu.md") if src == "_mau" else DIR / slug(src) / "ghi-chu.md"
+        srcs = set(mix.values())
+        if SANGTAO in srcs:  # bộ được mượn cũng in ghi chú
+            srcs |= {v for v in (sangtao_style(f).get("lay") or {}).values() if v and load(v)}
+        for src in sorted(srcs):  # ghi chú cách dựng của từng nguồn
+            g = ((f / "_mau" / "ghi-chu.md") if src == "_mau" else (f / "sang-tao" / "ghi-chu.md") if src == SANGTAO
+                 else DIR / slug(src) / "ghi-chu.md")
             if g.exists():
                 print(f"\n## Ghi chú cách dựng — {src} (chỉ áp phần thuộc thành phần đã chọn từ nguồn này)\n" + g.read_text(encoding="utf-8"))
+    elif a[:1] == ["fonts"]:
+        import kiem_font
+        lib = kiem_font._lib()
+        print("Font có trong bộ dựng (ghi đúng tên family vào style.font / heading / fonts). kind: sans | serif | display | script | mono")
+        for k in sorted(lib.values(), key=lambda x: (x["kind"], x["family"])):
+            print(f"- {k['family']}  [{k['kind']}]  đậm: {','.join(map(str, sorted(k['weights'])))}"
+                  + (f"  nghiêng: {','.join(map(str, sorted(k['italic'])))}" if k["italic"] else ""))
     elif a[:1] == ["anh"] and len(a) > 1:
         print("Ảnh minh họa:", render_preview(a[1]))
     else:

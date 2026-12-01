@@ -157,7 +157,7 @@ details summary{font-weight:700;cursor:pointer;color:var(--nv)}
 
 <div class="step"><div class="hd"><div class="n">8</div><div><h2>Phong cách</h2><p id="pc-chon">Đang chọn: <b>AI tự chọn theo nội dung</b></p></div></div>
 <div class="body">
-<div class="seg" id="pcmode"><button data-v="tu" class="on">AI tự chọn</button><button data-v="chon">Chọn bộ</button><button data-v="mau">Gửi video mẫu</button></div>
+<div class="seg" id="pcmode"><button data-v="tu" class="on">AI tự chọn</button><button data-v="sangtao">✨ AI tự sáng tạo</button><button data-v="chon">Chọn bộ</button><button data-v="mau">Gửi video mẫu</button></div>
 <div id="pcbox" hidden><input id="pcq" placeholder="🔍 Tìm phong cách…" style="margin:8px 0"><div class="chips" id="pcg"></div><div class="grid" id="pcl"></div></div>
 </div></div>
 
@@ -250,7 +250,7 @@ function pcRender(){const q=($('#pcq').value||'').toLowerCase();
  $('#pcg').innerHTML=[{id:'all',ten:'Tất cả'},...DD.groups.filter(g=>DD.styles.some(s=>s.nhom===g.id))].map(g=>`<button data-g="${g.id}" class="${g.id===pcG?'on':''}">${esc(g.ten)}</button>`).join('');
  const L=DD.styles.filter(s=>(pcG==='all'||s.nhom===pcG)&&(!q||(s.ten+' '+s.mota).toLowerCase().includes(q)));
  $('#pcl').innerHTML=L.map(s=>`<button class="pc ${s.ten===F.pc?'on':''}" data-pc="${esc(s.ten)}">${s.anh?`<img loading="lazy" src="https://cdn.jsdelivr.net/gh/ducchungads2009-bit/edit-video-may-ao@main/docs/edit/don/${s.anh}" alt="">`:''}<b>${esc(s.ten)}</b><span>${esc(s.mota)}</span></button>`).join('')||'<p class="note">Không thấy bộ nào.</p>'}
-function pcSum(){$('#pcbox').hidden=F.pcmode!=='chon';$('#pc-chon').innerHTML='Đang chọn: <b>'+esc(F.pcmode==='tu'?'AI tự chọn theo nội dung':F.pcmode==='mau'?'theo video mẫu (gửi kèm)':(F.pc||'chưa chọn — chạm 1 bộ bên dưới'))+'</b>';if(F.pcmode==='chon')pcRender()}
+function pcSum(){$('#pcbox').hidden=F.pcmode!=='chon';$('#pc-chon').innerHTML='Đang chọn: <b>'+esc(F.pcmode==='tu'?'AI tự chọn theo nội dung':F.pcmode==='sangtao'?'AI tự sáng tạo — tự nghĩ phong cách riêng theo Ý tưởng ở trên, kết hợp nhiều bộ cho hợp nội dung':F.pcmode==='mau'?'theo video mẫu (gửi kèm)':(F.pc||'chưa chọn — chạm 1 bộ bên dưới'))+'</b>';if(F.pcmode==='chon')pcRender()}
 $('#pcg').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;pcG=b.dataset.g;pcRender()};
 $('#pcq').oninput=pcRender;
 $('#pcl').onclick=(e)=>{const b=e.target.closest('[data-pc]');if(!b)return;F.pc=b.dataset.pc;save();pcSum()};
@@ -286,7 +286,7 @@ function donText(){const L=F.ai==='gpt'?['Hãy tải và làm theo đúng hướ
  add('SĐT',F.sdt);add('Kêu gọi cuối',F.cta);
  add('Ghi chú file',F.ghichufile);
  const lk=(F.link||'').split(/\s+/).filter(x=>/^https?:\/\//.test(x));if(lk.length){L.push('- Link:');lk.forEach(x=>L.push('  '+x))}
- add('Phong cách',F.pcmode==='tu'?'tự chọn theo nội dung':F.pcmode==='mau'?'theo video mẫu gửi kèm (file tên có chữ "mau")':(F.pc||'tự chọn theo nội dung'));
+ add('Phong cách',F.pcmode==='tu'?'tự chọn theo nội dung':F.pcmode==='sangtao'?'AI tự sáng tạo — không theo 1 bộ có sẵn: tự nghĩ phong cách riêng (màu, font, chuyển động, đồ hoạ) theo Ý tưởng ở trên, được kết hợp nhiều bộ cho hợp nội dung (phongcach.py chon <du-an> _sangtao, làm theo SANG-TAO.md)':F.pcmode==='mau'?'theo video mẫu gửi kèm (file tên có chữ "mau")':(F.pc||'tự chọn theo nội dung'));
  const t=DD.nhac.find(x=>x.file===F.nh);
  add('Nhạc',F.nhmode==='tu'?'tự chọn theo phong cách':F.nhmode==='khong'?'không nhạc':F.nhmode==='file'?'file nhạc gửi kèm':(t?t.ten+' ('+t.file+')':'tự chọn theo phong cách'));
  add('Khung hình',F.khung);return L.join('\n')}

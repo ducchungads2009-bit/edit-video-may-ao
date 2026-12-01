@@ -14,6 +14,8 @@ câu nào nữa, đọc đơn rồi làm luôn mục 2 → 3. Chỉ hỏi lại 
   theo loại (tin tức → nhóm tin, review / sự kiện → năng động, vlog → chill, chia sẻ → podcast, thơ → thủy mặc). Nhãn các dòng thông
   tin đổi theo loại (vd "Tên quán / sản phẩm", "Địa chỉ", "Ưu đãi") — đọc theo nghĩa.
 - "Phong cách: <tên bộ>" → `./chay.sh phongcach.py chon "<du-an>" "<tên bộ>"` (đúng tên trong thư viện); "tự chọn" → tự chọn theo nội dung;
+  "AI tự sáng tạo" → `./chay.sh phongcach.py chon "<du-an>" _sangtao` rồi làm theo SANG-TAO.md (tự nghĩ phong cách riêng theo "Ý tưởng",
+  được mượn từng mục của nhiều bộ, tự viết cảnh đồ hoạ cho 1–3 chỗ quan trọng);
   "theo video mẫu gửi kèm" → file có chữ "mau" trong tên (hoặc file gửi kèm khác loại với clip) là video mẫu → `_mau/`.
 - "Nhạc: <tên> (<file>.mp3)" → chép `assets-chung/nhac/<file>.mp3`; "tự chọn" / "không nhạc" / "file nhạc gửi kèm" như tên gọi.
 - "Ý tưởng" + "Nội dung chi tiết" (nhiều dòng, người dùng tự gõ theo loại video: giá, ý chính, lời thơ, ghi chú clip…) → chép nguyên vào
@@ -80,7 +82,8 @@ gửi. Video nói về dự án cụ thể → ảnh THẬT của dự án tìm 
    `ffmpeg -i _work/ghep.mp4 -vf "fps=1/2,scale=120:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=16x5" -frames:v 1 /tmp/luoi.jpg`
    rồi xem để chọn cảnh.
 4. Phong cách: video tham chiếu → `./chay.sh style.py "<du-an>"` rồi làm mục "Video mẫu & PHONG CÁCH" của TAI-LIEU.md;
-   tên bộ → `./chay.sh phongcach.py chon "<du-an>" "<tên>"`; "tự chọn" → chọn theo bảng chủ đề trong TAI-LIEU.md.
+   tên bộ → `./chay.sh phongcach.py chon "<du-an>" "<tên>"`; "tự chọn" → chọn theo bảng chủ đề trong TAI-LIEU.md;
+   "AI tự sáng tạo" (`phongcach.py tron` báo AI TỰ SÁNG TẠO) → làm theo SANG-TAO.md.
 5. Cắt: có lời → `./chay.sh cat_lang.py "<du-an>"` — tự cắt từ đệm (à, ừ, ờ… kể cả nói liền vào câu), lặng > 0,6s VÀ chỗ nói vấp /
    nói lại (cụm từ lặp lại ngay sau → bỏ lần nói trước). ĐỌC các dòng "nói lại / vấp" nó in: lần GIỮ (lần sau) phải trọn câu, nói tốt —
    nếu lần trước tốt hơn hoặc lặp là cố ý nhấn mạnh thì sửa `cut.json`. Rồi đọc `_work/transcript_full.txt` tìm chỗ còn lại (câu nói hỏng
