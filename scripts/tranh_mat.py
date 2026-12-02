@@ -13,8 +13,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mat import zone, STEP  # noqa: E402
 
-DEFAULT_Y = {"chip": 240, "priceHook": 520, "bigQuestion": 620, "checklist": 240, "rangeCard": 280, "cta": 1120, "pip": 260, "text": 700, "sticker": 600,
-             "chart": 300, "phrase": 300, "counter": 420, "stamp": 600, "tabs": 260, "tiles": 300, "note": 260, "bubble": 380, "spark": 300, "text3d": 700, "text3dPro": 650, "scene": 300, "card3d": 760}
+DEFAULT_Y = {"chip": 320, "priceHook": 520, "bigQuestion": 620, "checklist": 320, "rangeCard": 330, "cta": 1120, "pip": 320, "text": 700, "sticker": 600,
+             "chart": 330, "phrase": 330, "counter": 420, "stamp": 600, "tabs": 320, "tiles": 330, "note": 320, "bubble": 380, "spark": 330, "text3d": 700, "text3dPro": 650, "scene": 330, "card3d": 760}
 TEXTY = {"text", "chip", "priceHook", "bigQuestion", "checklist", "rangeCard", "cta", "sticker", "pip",
          "phrase", "counter", "stamp", "tabs", "tiles", "note", "bubble", "chart", "text3d", "text3dPro", "scene"}
 W, H = 1080, 1920
@@ -50,7 +50,7 @@ def pres_map(plan, t, z):
             a, b = f(z[0], z[1]), f(z[2], z[3])
             return [a[0], a[1], b[0], b[1]]
     return z
-TOP = 150  # lề trên an toàn (thanh trạng thái / tên kênh TikTok)
+TOP = 300  # lề trên an toàn: thanh tìm kiếm / Following·For You TikTok + tai thỏ iPhone (= SAFE_TOP trong remotion/src/frame.ts)
 GAP = 30
 
 

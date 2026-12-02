@@ -33,7 +33,7 @@ export const TheNha: React.FC<{e: TheNhaEl; dur: number}> = ({e, dur}) => {
   const items = (e.items || []).slice(0, 6);
   const ACC = e.accent || '#3B82F6';
   const W = FR.w;
-  const y0 = e.y ?? 300;
+  const y0 = e.y ?? 330;
   const cardH = items.length > 4 ? 150 : 172, gap = 26;
   const colH = Math.max(640, items.length * (cardH + gap) - gap);
   const imgK = outBack(pr(t, 0.1, 0.6));

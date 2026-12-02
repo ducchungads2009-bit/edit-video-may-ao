@@ -2,7 +2,7 @@
 
 Lưu ở gốc tool:  thuong-hieu.json  +  thuong-hieu/logo.<đuôi>
   {"logo": "logo.png", "phone": "0912 345 678", "phoneLabel": "Hotline", "applyAll": true,
-   "logoPos": "tl|tr|tc|bl|custom", "logoX": 0.5 (tâm ngang 0–1, khi custom), "logoY": 150 (mép trên, px), "logoSize": 170, "logoOpacity": 0.92, "logoWhen": "all|startend|end",
+   "logoPos": "tl|tr|tc|bl|custom", "logoX": 0.5 (tâm ngang 0–1, khi custom), "logoY": 250 (mép trên, px), "logoSize": 170, "logoOpacity": 0.92, "logoWhen": "all|startend|end",
    "phonePos": "under|bottom|top|custom", "phoneX": 0.5 (tâm ngang 0–1, khi custom), "phoneY": 1250 (mép trên, px),
    "phoneSize": 42 (cỡ chữ SĐT, px), "phoneWhen": "all|startend|end", "phoneBg": "#E63946", "phoneColor": "#FFFFFF",
    "endCard": true, "endSec": 4}
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "thuong-hieu.json"
 DIR = ROOT / "thuong-hieu"
-DEFAULT = {"logo": "", "phone": "", "phoneLabel": "", "applyAll": True, "logoPos": "tl", "logoX": 0.5, "logoY": 150, "logoSize": 170, "logoOpacity": 0.92,
+DEFAULT = {"logo": "", "phone": "", "phoneLabel": "", "applyAll": True, "logoPos": "tl", "logoX": 0.5, "logoY": 250, "logoSize": 170, "logoOpacity": 0.92,
            "logoWhen": "all", "phonePos": "under", "phoneX": 0.5, "phoneY": 1250, "phoneSize": 42, "phoneWhen": "all", "phoneBg": "#E63946", "phoneColor": "#FFFFFF",
            "endCard": True, "endSec": 4}
 KEYS = list(DEFAULT)
@@ -128,7 +128,7 @@ def note(folder: Path) -> str:
         pass
     if m.get("logo"):
         if m.get("logoPos") == "custom":
-            w, cx, y = int(m["logoSize"]), round(float(m.get("logoX", 0.5)) * 1080), int(m.get("logoY", 150))
+            w, cx, y = int(m["logoSize"]), round(float(m.get("logoX", 0.5)) * 1080), int(m.get("logoY", 250))
             s.append(f"logo tự đặt: x≈{cx - w // 2}–{cx + w // 2}px, y từ {y}px (rộng {w}px)")
         else:
             s.append(f"logo {pos.get(m['logoPos'], m['logoPos'])} (rộng {m['logoSize']}px)")

@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import {topBar} from './frame';
 import '@fontsource/be-vietnam-pro/800.css';
 import '@fontsource/be-vietnam-pro/900.css';
 
@@ -62,7 +63,7 @@ const DayBadge: React.FC<{day: number; total: number; accent: string}> = ({day, 
     extrapolateRight: 'clamp',
   });
   return (
-    <div style={{position: 'absolute', top: 150, left: 70, right: 160, transform: `scale(${pop})`, transformOrigin: 'left top'}}>
+    <div style={{position: 'absolute', top: topBar(), left: 70, right: 160, transform: `scale(${pop})`, transformOrigin: 'left top'}}>
       <div
         style={{
           display: 'inline-block',

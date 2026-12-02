@@ -982,7 +982,7 @@ def main():
             props.pop("captions", None)
         if title.strip():
             props["elements"] = [e for e in props["elements"] if not (opt.get("clean") and e.get("type") in ("text", "chip", "sticker"))]
-            props["elements"].append({"type": "text", "text": title, "start": max(0, t - 0.5), "end": t + 1, "y": int(opt.get("y", 260)),
+            props["elements"].append({"type": "text", "text": title, "start": max(0, t - 0.5), "end": t + 1, "y": int(opt.get("y", 330)),
                                       "size": int(opt.get("size", 120)), "look": opt.get("look") or "outline", "anim": "none", "out": "none",
                                       "upper": bool(opt.get("upper", True)), "z": 999, **({"color": opt["color"]} if opt.get("color") else {})})
         pfile.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")

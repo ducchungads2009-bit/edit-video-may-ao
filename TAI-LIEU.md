@@ -511,13 +511,13 @@ Báo người dùng danh sách này. Vẫn render được bản demo: element n
  "fixes": [["OSION PAC", "OCEAN PARK"], ["BA MƯƠI NGÀY", "30 NGÀY"]],
  "elements": [
   {"type": "priceHook", "start": 0.05, "end": 5.3, "price": "2,55 TỶ", "sub": "Căn 2 ngủ · Hà Nội", "sfx": "pop"},
-  {"type": "chip", "start": 5.6, "end": 8.4, "icon": "FileCheck", "text": "Pháp lý đầy đủ", "y": 240, "sfx": "tick"},
+  {"type": "chip", "start": 5.6, "end": 8.4, "icon": "FileCheck", "text": "Pháp lý đầy đủ", "y": 320, "sfx": "tick"},
   {"type": "rangeCard", "start": 24.3, "end": 27.1, "label": "Căn rộng hơn", "value": "2,5 – 3,5 tỷ", "sfx": "pop"},
   {"type": "bigQuestion", "start": 27.15, "end": 29.2, "text": "VÌ SAO RẺ?", "sfx": "pop"},
   {"type": "checklist", "start": 29.3, "end": 41.5, "title": "Lý do giá tốt",
    "items": [{"text": "Chủ cần bán thật", "at": 30.6}, {"text": "Sổ đỏ đàng hoàng", "at": 38.95}]},
   {"type": "broll", "start": 12.0, "end": 15.0, "src": "assets/stock/thanh-pho.mp4", "label": "Hà Nội", "transition": "zoom", "sfx": "pop"},
-  {"type": "pip", "start": 16.0, "end": 19.5, "src": "assets/03-mat-bang.jpg", "label": "Mặt bằng 2PN", "y": 260, "sfx": "pop"},
+  {"type": "pip", "start": 16.0, "end": 19.5, "src": "assets/03-mat-bang.jpg", "label": "Mặt bằng 2PN", "y": 330, "sfx": "pop"},
   {"type": "text", "start": 42.0, "end": 45.0, "text": "Chỉ còn 2 căn", "look": "box", "size": 80, "y": 700, "sfx": "pop"},
   {"type": "dayBadge", "start": 0, "end": 55.9, "day": 2, "total": 30},
   {"type": "cta", "start": 55.1, "end": 65.7, "icon": "MessageCircle", "text": "INBOX nhận danh sách căn", "sfx": "pop"}
@@ -557,7 +557,7 @@ Các loại element:
   không có mặt người (xem mat.json / sheet.jpg); chỉ khi người dùng muốn mới thêm `"follow": true` (tự dời theo mặt). Hợp video ngang (hiện trường, flycam) dưới người dẫn. Trám nửa khung KHÔNG tính vào
   giới hạn 30% broll (người nói vẫn thấy) — dùng được dày hơn (tới ~60%). Khi trám nửa dưới: chữ/đồ hoạ đặt trong vùng trám
   (y ≈ 1250–1500) hoặc trên đầu người nói, phụ đề ngay mép giao (captionTop ≈ 960–1000); trám nửa trên: chữ trong vùng trám
-  (y ≈ 200–600), phụ đề dưới người nói (≈ 1440). Phong cách đặt mặc định ở `style.broll.area/split/feather/seam`.
+  (y ≈ 300–650), phụ đề dưới người nói (≈ 1440). Phong cách đặt mặc định ở `style.broll.area/split/feather/seam`.
   `pip` thêm `look`: card3d | clean | round | polaroid. Không ghi → theo `style.broll`.
 - Phụ đề: kiểu theo `style.captions.preset`: tiktok | karaoke | box | wordbox | pop | single | minimal | outline
   (+ font, size, color, active, activeBg, stroke, strokeColor, upper, anim). Vị trí vẫn là `captionTop`.
@@ -573,7 +573,7 @@ Các loại element:
   `tintAmount` (0–100).
 - `"behind": true` trên element hình (pip, broll, text, sticker, chip...) = đặt SAU NGƯỜI nói (người đè lên trên khối, kiểu
   ảnh/chữ chui ra sau lưng). render.py tự tách người khỏi nền (scripts/tach_nguoi.py, offline) cho đúng các đoạn đó —
-  KHÔNG tự ghép tay bằng công cụ khác. Hợp khi người ở giữa khung, khối đặt chồng lên đầu/vai (vd pip y 250–400).
+  KHÔNG tự ghép tay bằng công cụ khác. Hợp khi người ở giữa khung, khối đặt chồng lên đầu/vai (vd pip y 320–450).
 - `zoom`: phóng video chính để NHẤN MẠNH (chữ/đồ họa đứng yên). `style`: punch (giật vào — dùng nhiều nhất) | in (từ từ vào,
   cho đoạn kể dồn dập/cao trào) | out (từ từ ra, mở cảnh) | pulse (vào rồi ra) | shake (rung — sốc, bất ngờ, dùng rất ít)
   | smooth (vào êm ~1s – giữ – ra êm ~1,2s, KHÔNG giật: video chill, thơ, podcast, kể chuyện; khối dài 3–6s).
@@ -624,11 +624,14 @@ Trường chung (đều không bắt buộc; trình chỉnh sửa cũng ghi các
 
 Quy tắc:
 - Mỗi minh họa xuất hiện ĐÚNG lúc người nói nhắc tới (lấy `start` từ words.json, sớm ~0.1s).
-- `chip`: tối đa 3 cái cùng lúc, y = 240, 360, 480; chữ ≤ 24 ký tự. Icon = tên icon lucide
+- `chip`: tối đa 3 cái cùng lúc, y = 320, 440, 560; chữ ≤ 24 ký tự. Icon = tên icon lucide
   (FileCheck, Trees, Ruler, Tag, Building2, MapPin, Images, House, BedDouble, Bath, Car, Sofa, Sun, Wifi,
   ShieldCheck, Phone, MessageCircle, UserPlus, Key, Wallet, TrendingUp, TrendingDown, School, Hospital, ShoppingCart,
   Globe, Star, Heart, Clock, Calendar, CircleCheck, Gift, Flame, Zap, Eye, ThumbsUp, Users, Megaphone, Rocket, Trophy...).
 - `sfx` chỉ đặt khi đồ họa hiện ra: "pop" (thẻ lớn, broll, pip), "tick" (chip); checklist tự có "ding".
+- VÙNG AN TOÀN TRÊN (khung 9:16): mép trên chữ / thẻ ≥ 300 — trên đó là thanh tìm kiếm, Following·For You của TikTok và tai thỏ
+  iPhone. Render tự đẩy CẢ CỤM khối phía trên xuống cho đủ 300 (giữ khoảng cách giữa các dòng); muốn tắt: `"safeTop": false`,
+  đổi mốc: `"safeTop": 320`. Logo / nhãn NGÀY X/Y mặc định ở y 250.
 - Không đặt đồ họa đè vùng phụ đề (y ≈ 1380–1520) và logo trên cùng; y > 1550 bị giao diện TikTok che.
 - Không để pip/checklist/rangeCard trùng thời gian nhau. Cách 3–6 giây một minh họa, không dồn dập.
 - broll không quá 30% thời lượng video — người xem cần thấy người nói/căn hộ thật.

@@ -7,6 +7,9 @@ import json
 import sys
 from pathlib import Path
 
+SAFE_TOP = 300  # vùng an toàn trên khung 9:16 (giống remotion/src/frame.ts)
+TOP_ANCHOR = {"text", "chip", "phrase", "counter", "tabs", "tiles", "note", "chart", "checklist", "rangeCard", "pip", "priceHook",
+              "bigQuestion", "scene", "bubble", "cta", "theNha"}  # khối có y = mép trên
 TEXTY = {"text", "chip", "priceHook", "bigQuestion", "checklist", "rangeCard", "cta", "phrase", "counter", "stamp", "tabs", "tiles", "note", "bubble", "chart", "text3d", "text3dPro", "scene"}
 
 
@@ -74,6 +77,9 @@ def main(folder: Path):
             loi.append(f"{tag}: thiếu file {src}")
         if isinstance(e.get("y"), (int, float)) and e.get("type") != "zoom" and e["y"] > 1 and e["y"] > FH - 40:
             loi.append(f"{tag}: y={e['y']} nằm ngoài khung (khung cao {FH}px)")
+        if FH == 1920 and plan.get("safeTop") is not False and e.get("type") in TOP_ANCHOR and isinstance(e.get("y"), (int, float)) \
+                and 1 < e["y"] + (e.get("dy") or 0) < SAFE_TOP:
+            loi.append(f"{tag}: y={e['y']} quá cao — thanh tìm kiếm TikTok / tai thỏ iPhone che (mép trên ≥ {SAFE_TOP}; render sẽ tự đẩy cả cụm xuống, nên sửa y luôn)")
         if e.get("type") in TEXTY or e.get("type") == "sticker":
             for j in joins:
                 if abs(e.get("start", 0) - j) < 0.2:

@@ -88,7 +88,7 @@ export const Phrase: React.FC<{e: any; dur: number; theme: Theme}> = ({e, dur, t
   const pb = pop(f, fps, tBig, 10, 180);
   const pt = pop(f, fps, tTag, 12, 200);
   return (
-    <div style={{position: 'absolute', top: e.y ?? 300, display: 'flex', flexDirection: 'column', gap: 6, opacity: out, ...posX(e.x, e.align)}}>
+    <div style={{position: 'absolute', top: e.y ?? 330, display: 'flex', flexDirection: 'column', gap: 6, opacity: out, ...posX(e.x, e.align)}}>
       {e.sm && (
         <div style={{fontFamily: bodyFont(), fontWeight: 700, fontSize: (e.size ?? 120) * 0.36, color: onDark ? 'rgba(255,255,255,0.92)' : theme.dark, opacity: fadeUp(f, tSm), transform: `translateY(${(1 - fadeUp(f, tSm)) * 18}px)`, textShadow: onDark ? '0 2px 10px rgba(0,0,0,0.55)' : 'none', lineHeight: 1.35}}>
           {e.sm}
@@ -196,7 +196,7 @@ export const Tabs: React.FC<{e: any; dur: number; theme: Theme}> = ({e, dur, the
   const w = e.width ?? 940;
   const inn = pop(f, fps, 0, 13, 170);
   return (
-    <div style={{position: 'absolute', top: e.y ?? 260, left: (FR.w - w) / 2, width: w, opacity: out, transform: `translateY(${(1 - inn) * -30}px)`}}>
+    <div style={{position: 'absolute', top: e.y ?? 320, left: (FR.w - w) / 2, width: w, opacity: out, transform: `translateY(${(1 - inn) * -30}px)`}}>
       {e.title && <div style={{textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 64, color: e._light ? theme.mid : 'white', marginBottom: 14, textShadow: e._light ? 'none' : '0 3px 14px rgba(0,0,0,0.5)'}}>{e.title}</div>}
       <div style={{position: 'relative', display: 'flex', background: `${theme.dark}CC`, borderRadius: 999, padding: 8, boxShadow: '0 10px 30px rgba(0,0,0,0.3)'}}>
         <div style={{position: 'absolute', top: 8, bottom: 8, left: 8 + pos * ((w - 16) / n), width: (w - 16) / n, background: 'white', borderRadius: 999, boxShadow: '0 4px 12px rgba(0,0,0,0.25)'}} />
@@ -225,7 +225,7 @@ export const Tiles: React.FC<{e: any; dur: number; theme: Theme}> = ({e, dur, th
   });
   const cols = e.cols ?? Math.min(3, items.length || 1);
   return (
-    <div style={{position: 'absolute', top: e.y ?? 300, left: 50, right: 50, display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 22, opacity: out}}>
+    <div style={{position: 'absolute', top: e.y ?? 330, left: 50, right: 50, display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 22, opacity: out}}>
       {items.map((it, i) => {
         const s = pop(f, fps, at[i], 11, 200);
         if (s <= 0.001) return <div key={i} />;
@@ -248,7 +248,7 @@ export const Note: React.FC<{e: any; dur: number; theme: Theme}> = ({e, dur, the
   const items: {text: string; at?: number}[] = (e.items || []).map((x: any) => (typeof x === 'string' ? {text: x} : x));
   const lh = 78;
   return (
-    <div style={{position: 'absolute', top: e.y ?? 260, left: 90, right: 90, opacity: out, transform: `translateY(${(1 - inn) * -40}px) rotate(${(e.rotate ?? -1.5) * inn}deg)`}}>
+    <div style={{position: 'absolute', top: e.y ?? 320, left: 90, right: 90, opacity: out, transform: `translateY(${(1 - inn) * -40}px) rotate(${(e.rotate ?? -1.5) * inn}deg)`}}>
       <div style={{position: 'relative', background: '#FFFDF6', borderRadius: 18, padding: '70px 44px 36px 110px', boxShadow: '0 18px 40px rgba(0,0,0,0.3)', backgroundImage: `repeating-linear-gradient(180deg, transparent 0 ${lh - 2}px, #BFD6EE ${lh - 2}px ${lh}px)`, backgroundPosition: '0 58px'}}>
         <div style={{position: 'absolute', left: 84, top: 0, bottom: 0, width: 3, background: '#F2A3A3'}} />
         <div style={{position: 'absolute', top: -26, left: '50%', transform: 'translateX(-50%)', width: 150, height: 54, borderRadius: 12, background: '#9AA3AE', boxShadow: 'inset 0 -6px 0 #6B7480, 0 6px 12px rgba(0,0,0,0.3)'}} />
@@ -305,7 +305,7 @@ export const Spark: React.FC<{e: any; dur: number; theme: Theme}> = ({e, dur, th
         const s = pop(f, fps, i * 4, 9, 230);
         const breathe = 0.78 + 0.22 * (0.5 + 0.5 * Math.sin((f - i * 7) / 6));
         return (
-          <div key={i} style={{position: 'absolute', left: ((e.x ?? 0.8) + dx) * FR.w - size / 2, top: (e.y ?? 300) + dy * FR.w - size / 2, transform: `scale(${s * breathe * (i ? 0.7 : 1)}) rotate(${(1 - s) * 90}deg)`, opacity: out, filter: `drop-shadow(0 0 10px ${e.color || 'white'})`}}>
+          <div key={i} style={{position: 'absolute', left: ((e.x ?? 0.8) + dx) * FR.w - size / 2, top: (e.y ?? 330) + dy * FR.w - size / 2, transform: `scale(${s * breathe * (i ? 0.7 : 1)}) rotate(${(1 - s) * 90}deg)`, opacity: out, filter: `drop-shadow(0 0 10px ${e.color || 'white'})`}}>
             <Star4 size={size} color={e.color || 'white'} />
           </div>
         );
@@ -552,7 +552,7 @@ export const Chart: React.FC<{e: any; dur: number; theme: Theme}> = ({e, dur, th
   const sd = skinDef();
   const cardCss: React.CSSProperties = e.card === false ? {background: 'transparent'} : sd ? {...sd.card(theme, ac), borderRadius: sd.radius(30) as any} : {background: cardBg, borderRadius: 30, boxShadow: '0 18px 40px rgba(0,0,0,0.3)'};
   return (
-    <div style={{position: 'absolute', top: e.y ?? 300, left: (FR.w - W0) / 2, width: W0, opacity: out * Math.min(1, inn * 1.4), transform: `translateY(${(1 - inn) * 30}px)`,
+    <div style={{position: 'absolute', top: e.y ?? 330, left: (FR.w - W0) / 2, width: W0, opacity: out * Math.min(1, inn * 1.4), transform: `translateY(${(1 - inn) * 30}px)`,
       padding: e.card === false ? 0 : '30px 40px 34px', ...cardCss}}>
       {e.title && <div style={{fontFamily: headFont(), fontWeight: 900, fontSize: 48, color: ink, marginBottom: 6, lineHeight: 1.3}}>{e.title}</div>}
       {e.unit && kind !== 'hbar' && kind !== 'progress' && <div style={{fontFamily: bodyFont(), fontWeight: 600, fontSize: 28, color: sub, marginBottom: 14}}>Đơn vị: {e.unit}</div>}
