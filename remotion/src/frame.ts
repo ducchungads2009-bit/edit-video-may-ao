@@ -13,5 +13,10 @@ export const FR = {w: 1080, h: 1920};
 export const fx = (x: number) => (FR.w === 1080 ? x : Math.round((x * FR.w) / 1080));
 /** y mặc định thiết kế cho khung dọc 1920 -> khung hiện tại (giữ tỉ lệ) */
 export const fy = (y: number) => (FR.h === 1920 ? y : Math.round((y * FR.h) / 1920));
+/** VÙNG AN TOÀN TRÊN (khung dọc 9:16): trên mép này là thanh tìm kiếm / Following·For You của TikTok và tai thỏ iPhone che.
+   Mép trên của chữ / thẻ không đặt cao hơn số này (render tự đẩy cả cụm khối phía trên xuống; plan "safeTop": false để tắt). */
+export const SAFE_TOP = 300;
+/** mép trên mặc định của các nhãn cố định ở góc trên (logo, NGÀY X/Y) — dưới thanh tìm kiếm TikTok */
+export const topBar = () => (FR.h === 1920 ? 250 : 150);
 /** y mặc định của từng loại khối (thiết kế cho khung 1920) — GIỐNG DEFAULT_Y trong editor/logic.ts */
-export const DEFAULT_Y: Record<string, number> = {text3d: 600, scene: 300, card3d: 760, chart: 300, phrase: 300, counter: 420, stamp: 600, tabs: 260, tiles: 300, note: 260, bubble: 380, spark: 300, presenter: 1290, chip: 240, priceHook: 520, bigQuestion: 620, checklist: 240, rangeCard: 280, cta: 1120, pip: 260, text: 700, sticker: 600};
+export const DEFAULT_Y: Record<string, number> = {text3d: 600, scene: 330, card3d: 760, chart: 330, phrase: 330, counter: 420, stamp: 600, tabs: 320, tiles: 330, note: 320, bubble: 380, spark: 330, presenter: 1290, chip: 320, priceHook: 520, bigQuestion: 620, checklist: 320, rangeCard: 330, cta: 1120, pip: 320, text: 700, sticker: 600};

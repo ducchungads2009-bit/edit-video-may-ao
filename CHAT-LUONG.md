@@ -59,7 +59,8 @@ Tiêu đề để trống font = Cormorant Garamond (mặc định của bộ). 
 
 - Chữ trơn, bóng mềm, hiện mờ dần (bộ tự áp), màu tô chuyển sắc vàng champagne (`grad`). KHÔNG hộp màu. Mỗi cảnh 1 chữ nhấn
   Imperial Script là đủ (tiêu đề in hoa + chữ nhấn bên dưới), đừng dùng chữ thư pháp cho cả câu dài.
-- Vị trí: kicker y ≈ 230, tiêu đề y ≈ 290–320, dòng phụ y ≈ 400–430 (trên đầu người nói). Phụ đề `captionTop` ≈ 1400, kiểu
+- Vị trí: kicker y ≈ 310, tiêu đề y ≈ 370–400, dòng phụ y ≈ 480–510 (trên đầu người nói). KHÔNG đặt chữ cao hơn y 300 —
+  thanh tìm kiếm TikTok + tai thỏ iPhone che (render tự đẩy cả cụm xuống, soat.py báo). Phụ đề `captionTop` ≈ 1400, kiểu
   `minimal`, Montserrat 600 cỡ 46.
 - Nền sáng (trời, ảnh phối cảnh) ở MỌI bộ chữ trơn → chép `assets-chung/lop/che-sang.png` vào `<folder>/assets/lop/` rồi thêm 1 khối
   `{"type":"broll","src":"assets/lop/che-sang.png","start":0,"end":<hết video>,"z":12,"kb":false,"transition":"fade","exit":"fade"}`
@@ -93,11 +94,11 @@ Tiêu đề để trống font = Cormorant Garamond (mặc định của bộ). 
 
 ## 6. Mẫu khối bộ Sang trọng BĐS (chép rồi sửa chữ / thời gian; bộ khác: khối text chỉ cần text, start, end, y)
 ```json
-{"type":"text","start":0.04,"end":2.7,"text":"Điều làm nên","y":236,"font":"Montserrat","size":32,"weight":600,"color":"#E9D9A6","upper":true,"spacing":12,"look":"clean","shadow":"soft","stroke":0,"anim":"fade","out":"fade","inDur":0.6,"width":960,"align":"center"},
-{"type":"text","start":0.1,"end":2.7,"text":"Giá trị","y":290,"size":84,"grad":["#FFFFFF","#FFF1C7","#FFD877"],"width":960},
-{"type":"text","start":0.5,"end":2.7,"text":"Khác Biệt","y":372,"font":"Imperial Script","size":140,"weight":400,"grad":["#FFFDF2","#FFE08A","#F5B935","#C98A14"],"gradAngle":175,"look":"clean","shadow":"soft","stroke":0,"anim":"fade","out":"fade","inDur":0.6,"width":960,"align":"center"},
+{"type":"text","start":0.04,"end":2.7,"text":"Điều làm nên","y":316,"font":"Montserrat","size":32,"weight":600,"color":"#E9D9A6","upper":true,"spacing":12,"look":"clean","shadow":"soft","stroke":0,"anim":"fade","out":"fade","inDur":0.6,"width":960,"align":"center"},
+{"type":"text","start":0.1,"end":2.7,"text":"Giá trị","y":370,"size":84,"grad":["#FFFFFF","#FFF1C7","#FFD877"],"width":960},
+{"type":"text","start":0.5,"end":2.7,"text":"Khác Biệt","y":452,"font":"Imperial Script","size":140,"weight":400,"grad":["#FFFDF2","#FFE08A","#F5B935","#C98A14"],"gradAngle":175,"look":"clean","shadow":"soft","stroke":0,"anim":"fade","out":"fade","inDur":0.6,"width":960,"align":"center"},
 {"type":"broll","start":12.66,"end":16.02,"src":"assets/du-an/toan-canh.jpg","fit":"cover","panFrom":0.2,"panTo":0.45,"transition":"fade","exit":"fade","inDur":0.6},
-{"type":"text","start":17.42,"end":20.07,"text":"Địa thế hùng vĩ","y":428,"font":"Cormorant Garamond","size":58,"weight":500,"italic":true,"color":"#FFF8E7","look":"clean","shadow":"soft","stroke":0,"anim":"fade","out":"fade","inDur":0.6,"width":960,"align":"center"}
+{"type":"text","start":17.42,"end":20.07,"text":"Địa thế hùng vĩ","y":508,"font":"Cormorant Garamond","size":58,"weight":500,"italic":true,"color":"#FFF8E7","look":"clean","shadow":"soft","stroke":0,"anim":"fade","out":"fade","inDur":0.6,"width":960,"align":"center"}
 ```
 
 ## 7. Tự kiểm tra trước khi giao (bắt buộc, không bỏ bước)

@@ -32,7 +32,9 @@ import {LuoiLoang} from './LuoiLoang';
 import {TheNha} from './TheNha';
 import {MapBds} from './MapBds';
 import {BrandLayer, BrandMark} from './Brand';
-import {FR, fy, DEFAULT_Y} from './frame';
+import {FR, fy, DEFAULT_Y, SAFE_TOP} from './frame';
+/** khối có `y` = MÉP TRÊN (px) — dùng cho vùng an toàn trên */
+const TOP_ANCHOR = new Set(['text', 'chip', 'phrase', 'counter', 'tabs', 'tiles', 'note', 'chart', 'checklist', 'rangeCard', 'pip', 'priceHook', 'bigQuestion', 'scene', 'bubble', 'cta', 'theNha']);
 import {Bars, BeatCtx, BeatFrames, BeatStrips, Solid} from './Beat';
 import {Card3D, OVERLAY_BLEND, Overlay, Scene, Shape, Text3D, trackAt} from './AE';
 
@@ -128,6 +130,8 @@ export type PlanProps = {
   sfxVolume: number;
   captions?: {w: string; start: number; end: number}[][]; // phụ đề tự động (render.py tạo)
   captionTop?: number;
+  /** vùng an toàn trên (khung 9:16): false = tắt tự đẩy chữ xuống; số = mép trên tối thiểu (px, mặc định SAFE_TOP) */
+  safeTop?: boolean | number;
   captionsFrom?: number;
   captionSize?: number;
   captionUpper?: boolean;
@@ -901,7 +905,7 @@ const BigQuestion: React.FC<{text: string; dur: number; y?: number}> = ({text, d
   );
 };
 
-const Checklist: React.FC<{title: string; items: {text: string; at: number}[]; start: number; dur: number; y?: number}> = ({title, items, start, dur, y = 240}) => {
+const Checklist: React.FC<{title: string; items: {text: string; at: number}[]; start: number; dur: number; y?: number}> = ({title, items, start, dur, y = 320}) => {
   const t = useT();
   const {inn, out, f, fps} = useInOut(dur);
   return (
@@ -953,7 +957,7 @@ const Checklist: React.FC<{title: string; items: {text: string; at: number}[]; s
   );
 };
 
-const RangeCard: React.FC<{label: string; value: string; note?: string; dur: number; y?: number}> = ({label, value, note, dur, y = 280}) => {
+const RangeCard: React.FC<{label: string; value: string; note?: string; dur: number; y?: number}> = ({label, value, note, dur, y = 330}) => {
   const t = useT();
   const {inn, out, f} = useInOut(dur);
   const tilt = Math.sin(f / 10) * 3;
@@ -1138,7 +1142,7 @@ const AudioEl: React.FC<{e: any; dur: number}> = ({e, dur}) => {
 const renderEl = (e: El, dur: number, theme: Theme, filter?: string) => {
   switch (e.type) {
     case 'priceHook': return <PriceHook price={e.price} sub={e.sub} dur={dur} y={e.y} />;
-    case 'chip': return <Chip icon={e.icon} text={e.text} y={e.y ?? 240} dur={dur} />;
+    case 'chip': return <Chip icon={e.icon} text={e.text} y={e.y ?? 320} dur={dur} />;
     case 'bigQuestion': return <BigQuestion text={e.text} dur={dur} y={e.y} />;
     case 'checklist': return <Checklist title={e.title} items={e.items || []} start={e.start} dur={dur} y={e.y} />;
     case 'rangeCard': return <RangeCard label={e.label} value={e.value} note={e.note} dur={dur} y={e.y} />;
@@ -1368,7 +1372,7 @@ const Credit: React.FC<{e: El; dur: number}> = ({e, dur}) => {
   const f = useCurrentFrame();
   const op = interpolate(f, [4, 12, dur - 8, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const ee = e as any;
-  const top = e.type === 'broll' ? FR.h - (FR.h === 1920 ? 420 : 56) : (ee.y ?? fy(260)) + (ee.h ?? 560) + 70;
+  const top = e.type === 'broll' ? FR.h - (FR.h === 1920 ? 420 : 56) : (ee.y ?? fy(320)) + (ee.h ?? 560) + 70;
   return (
     <div style={{position: 'absolute', left: e.type === 'broll' ? 28 : 0, right: e.type === 'broll' ? undefined : 0, top: Math.min(FR.h - 40, top), textAlign: e.type === 'broll' ? 'left' : 'center',
       fontFamily: 'Inter, sans-serif', fontSize: 20, color: 'rgba(255,255,255,0.82)', textShadow: '0 1px 3px rgba(0,0,0,0.8)', opacity: op, pointerEvents: 'none'}}>
@@ -1536,6 +1540,13 @@ export const EditPlan: React.FC<PlanProps> = (p) => {
   const all = !!p.color?.all;
   // khung thấp hơn 1920 -> khối chưa ghi y thì đặt theo tỉ lệ (y mặc định thiết kế cho khung dọc)
   const els0 = (p.elements || []).map((e, i) => (e ? {...e, _i: e._i ?? i, ...(frameH !== 1920 && (e as any).y == null && DEFAULT_Y[e.type] != null ? {y: fy(DEFAULT_Y[e.type])} : {})} : e)).filter((e: any) => e && e.end > e.start && !e.hidden) as El[];
+  // VÙNG AN TOÀN TRÊN (9:16): chữ / thẻ ở mép trên bị thanh tìm kiếm TikTok + tai thỏ iPhone che -> dời CẢ CỤM khối phía trên
+  // (mép trên < 900) xuống cùng một khoảng, giữ nguyên khoảng cách giữa các dòng (kicker / tiêu đề / chữ nhấn)
+  const safeTop = frameH === 1920 && p.safeTop !== false ? (typeof p.safeTop === 'number' ? p.safeTop : SAFE_TOP) : 0;
+  const topY = (e: any) => (TOP_ANCHOR.has(e.type) && typeof e.y === 'number' && e.y > 1 ? e.y + (e.dy || 0) : null);
+  const highs = els0.map(topY).filter((v): v is number => v != null && v < 900);
+  const lift = safeTop && highs.length ? Math.min(220, Math.max(0, safeTop - Math.min(...highs))) : 0;
+  if (lift > 0) els0.forEach((e: any, i) => { const v = topY(e); if (v != null && v < 900) els0[i] = {...e, y: e.y + lift} as El; });
   // khối hiện trong lúc người nói thu nhỏ trên nền SÁNG (giấy be / xanh nhạt) -> chữ tự đổi sang màu mực đậm
   const lightP = els0.filter((e: any) => e.type === 'presenter' && e.mode !== 'full' && !['dark', 'color'].includes(e.bg));
   const els = els0.map((e: any) => (e.type !== 'presenter' && lightP.some((q: any) => e.start >= q.start - 0.05 && e.start < q.end) ? {...e, _light: true} : e)) as El[];

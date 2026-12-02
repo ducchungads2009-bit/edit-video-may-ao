@@ -6,7 +6,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {mediaSrc} from './Media';
-import {fy, FR} from './frame';
+import {fy, FR, topBar} from './frame';
 
 export type BrandMark = {
   logo?: string; logoPos?: string; logoX?: number; logoY?: number; logoSize?: number; logoOpacity?: number; logoWhen?: string;
@@ -54,7 +54,7 @@ export const BrandLayer: React.FC<{b: BrandMark; dodge?: boolean}> = ({b, dodge}
   // vị trí tự do (kéo trong ⚙ Cài đặt → Logo & SĐT) thì giữ nguyên, không tự dời
   const pos = b.logoPos === 'custom' ? 'custom' : dodge && (b.logoPos || 'tl') !== 'bl' ? 'tr' : b.logoPos || 'tl';
   const cx = (b.logoX ?? 0.5) * FR.w;
-  const top = pos === 'custom' ? fy(b.logoY ?? 150) : pos === 'bl' ? fy(1180) : 150;
+  const top = pos === 'custom' ? fy(b.logoY ?? 250) : pos === 'bl' ? fy(1180) : topBar();
   const logoBox: React.CSSProperties = {position: 'absolute', top, width: W,
     ...(pos === 'custom' ? {left: cx - W / 2} : pos === 'tr' ? {right: 44} : pos === 'tc' ? {left: FR.w / 2 - W / 2} : {left: 44})};
   const lv = b.logo ? visOf(b.logoWhen, t, dur, endSec, endCard) : 0;

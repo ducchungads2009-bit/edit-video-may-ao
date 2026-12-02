@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react';
-import {FR, fy} from './frame';
+import {FR, fy, topBar} from './frame';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {S, fontCss, fontWeight, headFont, skinOf} from './style';
@@ -288,7 +288,7 @@ export const Pip: React.FC<{src: string; from?: number; label?: string; y?: numb
   from,
   label,
   look,
-  y = 260,
+  y = 320,
   dur,
   theme,
   volume,
@@ -370,7 +370,7 @@ export const DayBadge: React.FC<{day: number; total: number; theme: Theme}> = ({
     const ac = S.style.accent || sd.accent(theme);
     const bd = sd.badge(theme, ac);
     return (
-      <div style={{position: 'absolute', top: 150, left: 50, transform: `scale(${pop})`, transformOrigin: 'left top', display: 'flex', alignItems: 'center', gap: 16,
+      <div style={{position: 'absolute', top: topBar(), left: 50, transform: `scale(${pop})`, transformOrigin: 'left top', display: 'flex', alignItems: 'center', gap: 16,
         ...sd.card(theme, ac), borderRadius: sd.radius(999) as any, padding: '10px 26px 10px 14px'}}>
         <span style={{background: bd.bg === 'transparent' ? 'transparent' : bd.bg, border: bd.bg === 'transparent' ? `1px solid ${ac}` : 'none', color: bd.fg, fontFamily: headFont(), fontWeight: 900, fontSize: 30, borderRadius: sd.radius(999) as any, padding: '6px 16px', letterSpacing: 1, ...sd.label} as React.CSSProperties}>NGÀY</span>
         <span style={{fontFamily: headFont(), fontWeight: 900, fontSize: 44, color: sd.ink(theme)}}>{day}<span style={{opacity: 0.5, fontWeight: 700}}>/{total}</span></span>
@@ -381,7 +381,7 @@ export const DayBadge: React.FC<{day: number; total: number; theme: Theme}> = ({
     );
   }
   return (
-    <div style={{position: 'absolute', top: 150, left: 50, right: 150, transform: `scale(${pop})`, transformOrigin: 'left top'}}>
+    <div style={{position: 'absolute', top: topBar(), left: 50, right: 150, transform: `scale(${pop})`, transformOrigin: 'left top'}}>
       <div
         style={{
           display: 'inline-block',
