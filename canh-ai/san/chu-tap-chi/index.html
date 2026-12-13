@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- CẢNH DỰNG SẴN "chu-tap-chi" — HỆ CHỮ KIỂU TẠP CHÍ thay cho nhãn hộp bo tròn (chip). Nền trong suốt, độ dài = khối.
+     Chữ hiện bằng mặt nạ trượt từng dòng, đường chỉ mảnh tự vẽ, chữ nhỏ giãn dần, ra bằng mặt nạ ngược.
+     data:
+       kieu   muc-so (số thứ tự lớn rỗng + chỉ dọc + tiêu đề) | goc (khung góc chữ L) | doc (chữ dọc sát mép)
+              | chu-to (1 chữ khổng lồ viền + lấp đầy) | hai-tang (dòng sans in hoa + dòng serif nghiêng to chồng nhẹ)
+       muc    "01"            số thứ tự (muc-so)
+       tren   "TIỆN ÍCH"      dòng nhỏ in hoa giãn chữ (màu nhấn)
+       chinh  "Hồ bơi *vô cực*"  tiêu đề — phần trong *…* = nghiêng, màu nhấn (trộn 2 kiểu chữ trong 1 dòng); xuống dòng bằng \n
+       phu    "tầng 30, nhìn thẳng ra vịnh"   dòng phụ
+       x, y   điểm neo (px, khung 1080×1920) — mặc định 90, 330
+       canh   trai | giua | phai
+       co     cỡ tiêu đề (mặc định 96)
+       mau    màu chữ chính (#FFFFFF)   nhan: màu nhấn (#E8C57E)
+       fontChinh / fontPhu / fontNho   (mặc định: heading của phong cách / "Noto Serif Display", "Noto Serif Display" nghiêng, "Hanken Grotesk")
+       vao    giây bắt đầu hiện (0.05)   ra: thời gian biến mất ở cuối (0.35; 0 = không ẩn)
+       bong   độ đậm bóng chữ 0–1 (0.45) — đọc rõ trên nền sáng -->
+<link rel="stylesheet" href="./lib/fonts/fonts.css" />
+<script src="./lib/runtime/scene.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:transparent; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  .blk { position:absolute; }
+  .ln { display:block; overflow:hidden; padding:0.06em 0.04em 0.12em; margin:-0.06em -0.04em -0.12em; }
+  .ln > span { display:inline-block; will-change:transform; white-space:pre; }
+  .nho { text-transform:uppercase; font-weight:600; }
+  .chinh { line-height:1.02; font-variant-numeric:lining-nums; }
+  .chinh em { font-style:italic; }
+  .phu { font-style:italic; }
+  .rule { position:absolute; background:currentColor; transform-origin:0 0; }
+  .num { position:absolute; line-height:0.8; font-variant-numeric:lining-nums; color:transparent; }
+  .gocL { position:absolute; width:46px; height:46px; border-style:solid; border-width:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4" data-fps="30" data-width="1080" data-height="1920"></div>
+<script>
+  const C = window.CANH, D = C.data || {}, ST = C.style || {};
+  const { prog, ease, lerp } = VideoScene;
+  const DUR = Math.max(1, Number(C.dur) || 4);
+  document.getElementById('root').dataset.duration = DUR;
+  const kieu = D.kieu || 'muc-so';
+  const X = D.x ?? 90, Y = D.y ?? 330, canh = D.canh || (kieu === 'chu-to' ? 'giua' : 'trai');
+  const MAU = D.mau || '#FFFFFF', NHAN = D.nhan || '#E8C57E';
+  const FC = D.fontChinh || (kieu === 'chu-to' ? 'Imbue' : 'Noto Serif Display');
+  const FP = D.fontPhu || 'Noto Serif Display', FN = D.fontNho || 'Hanken Grotesk';
+  const CO = Number(D.co) || (kieu === 'chu-to' ? 300 : kieu === 'hai-tang' ? 128 : 96);
+  const VAO = Number(D.vao ?? 0.05), RA = Math.min(Number(D.ra ?? 0.35), DUR * 0.2);
+  const SP = Math.min(1, DUR / 2.6);   // khối ngắn: mọi nhịp hiện nhanh theo tỉ lệ
+  const sh = (k) => `0 2px ${18 * k + 6}px rgba(0,0,0,${0.45 * (D.bong ?? 1)}), 0 0 2px rgba(0,0,0,${0.25 * (D.bong ?? 1)})`;
+  const root = document.getElementById('root');
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+  const md = (s) => esc(s).replace(/\*([^*]+)\*/g, `<em style="color:${NHAN};font-family:'${FP}',serif">$1</em>`);
+  const LINES = [];   // [{el, t0}] mặt nạ trượt
+  const mk = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; return e; };
+  const addLines = (box, text, cls, css, t0, gap) => {
+    String(text).split('\n').forEach((s, i) => {
+      const ln = mk('span', 'ln ' + cls, css);
+      const inner = mk('span', '', {}, cls.includes('chinh') ? md(s) : esc(s));
+      ln.appendChild(inner); box.appendChild(ln);
+      LINES.push({el: inner, t0: t0 + i * gap});
+    });
+  };
+  let blk, rule, num, gocs = [], doc;
+
+  VideoScene.define({
+    duration: DUR, fps: 30, width: 1080, height: 1920,
+    async setup() {
+      blk = mk('div', 'blk', {textAlign: canh === 'giua' ? 'center' : canh === 'phai' ? 'right' : 'left'});
+      root.appendChild(blk);
+      const nho = {fontFamily: `'${FN}',sans-serif`, fontSize: (D.coNho || 32) + 'px', letterSpacing: '0.34em', color: NHAN, textShadow: sh(0.6)};
+      const chinh = {fontFamily: `'${FC}',serif`, fontSize: CO + 'px', color: MAU, fontWeight: D.dam || (kieu === 'chu-to' ? 300 : 500), textShadow: sh(1)};
+      const phu = {fontFamily: `'${FP}',serif`, fontSize: Math.round(CO * 0.42) + 'px', color: MAU, opacity: 0.92, marginTop: '14px', textShadow: sh(0.8)};
+      const t0 = VAO;
+      if (kieu === 'hai-tang') {
+        addLines(blk, (D.tren || 'TIỆN ÍCH').toUpperCase(), 'nho', {...nho, fontSize: '54px', fontWeight: 800, letterSpacing: '0.16em', color: MAU, fontFamily: `'${D.fontNho || 'Archivo'}',sans-serif`}, t0, 0.1);
+        addLines(blk, D.chinh || '*vô cực*', 'chinh', {...chinh, fontFamily: `'${FP}',serif`, fontStyle: 'italic', color: NHAN, marginTop: '-0.28em', fontSize: CO + 'px'}, t0 + 0.18, 0.12);
+        if (D.phu) addLines(blk, D.phu, 'nho', {...nho, marginTop: '18px', color: MAU}, t0 + 0.5, 0.1);
+      } else if (kieu === 'chu-to') {
+        if (D.tren) addLines(blk, D.tren.toUpperCase(), 'nho', {...nho, marginBottom: '10px'}, t0, 0.1);
+        const big = mk('div', 'chinh', {...chinh, position: 'relative', lineHeight: 0.86, letterSpacing: '-0.01em'});
+        const s = D.chinh || 'VỊNH';
+        big.style.whiteSpace = 'nowrap';
+        big.style.textShadow = 'none';
+        big.style.filter = `drop-shadow(0 4px 18px rgba(0,0,0,${0.5 * (D.bong ?? 1)}))`;
+        // 1 lớp chữ duy nhất: viền + phần lấp đầy dâng từ dưới lên (background-clip:text) — viền và ruột luôn khớp nhau
+        big.innerHTML = `<span id="vien" style="display:inline-block;color:transparent;-webkit-text-stroke:2px ${MAU};` +
+          `background-image:linear-gradient(to top, ${MAU} 50%, transparent 50%);background-size:100% 200%;background-position:0 0%;` +
+          `-webkit-background-clip:text;background-clip:text">${esc(s)}</span>`;
+        blk.appendChild(big);
+        if (D.phu) addLines(blk, D.phu, 'phu', {...phu, marginTop: '18px'}, t0 + 0.7, 0.1);
+      } else if (kieu === 'doc') {
+        doc = mk('div', '', {position: 'absolute', left: (D.x ?? 70) + 'px', top: (D.y ?? 1500) + 'px', transformOrigin: '0 0', transform: 'rotate(-90deg)', whiteSpace: 'nowrap'});
+        root.appendChild(doc);
+        blk.remove(); blk = doc;
+        addLines(blk, (D.tren || '').toUpperCase(), 'nho', nho, t0, 0.1);
+        addLines(blk, D.chinh || 'Vịnh Ngọc', 'chinh', {...chinh, fontSize: CO + 'px'}, t0 + 0.12, 0.12);
+      } else {
+        if (kieu === 'muc-so') {
+          num = mk('div', 'num', {fontFamily: `'${FC}',serif`, fontSize: Math.round(CO * 1.9) + 'px', WebkitTextStroke: `2px ${NHAN}`, fontWeight: 400, textShadow: sh(0.5)});
+          num.textContent = D.muc || '01';
+          root.appendChild(num);
+          rule = mk('div', 'rule', {color: NHAN, width: '1.5px'});
+          root.appendChild(rule);
+        }
+        if (D.tren) addLines(blk, D.tren.toUpperCase(), 'nho', {...nho, marginBottom: '16px'}, t0 + 0.05, 0.1);
+        if (D.chinh !== '') addLines(blk, D.chinh || 'Hồ bơi *vô cực*', 'chinh', chinh, t0 + 0.15, 0.12);
+        if (D.phu) addLines(blk, D.phu, 'phu', phu, t0 + 0.45, 0.1);
+        if (kieu === 'goc') for (let i = 0; i < 4; i++) { const g = mk('div', 'gocL', {borderColor: NHAN}); root.appendChild(g); gocs.push(g); }
+      }
+      try { await document.fonts.ready; } catch (e) {}
+      // vị trí khối
+      if (kieu !== 'doc') {
+        const w = blk.offsetWidth, h = blk.offsetHeight;
+        let left = X;
+        if (kieu === 'muc-so') left = X + num.offsetWidth + 48;
+        if (canh === 'giua') left = 540 - w / 2; else if (canh === 'phai') left = 1080 - X - w;
+        blk.style.left = left + 'px'; blk.style.top = Y + 'px';
+        if (num) { num.style.left = X + 'px'; num.style.top = (Y - 6) + 'px'; }
+        if (rule) { rule.style.left = (left - 24) + 'px'; rule.style.top = Y + 'px'; rule.style.height = h + 'px'; }
+        if (gocs.length) {
+          const pad = 34, L = left - pad, T = Y - pad, R = left + w + pad, B = Y + h + pad;
+          const pos = [[L, T, 'Top', 'Left'], [R - 46, T, 'Top', 'Right'], [L, B - 46, 'Bottom', 'Left'], [R - 46, B - 46, 'Bottom', 'Right']];
+          gocs.forEach((g, i) => { const [x, y, a, b] = pos[i]; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style['border' + a + 'Width'] = '2px'; g.style['border' + b + 'Width'] = '2px'; });
+        }
+      }
+    },
+    render(t) {
+      const out = RA > 0 ? ease.inCubic(prog(t, DUR - RA, RA)) : 0;
+      // từng dòng trượt lên từ sau mặt nạ, ra thì trượt tiếp lên
+      for (const L of LINES) {
+        const k = ease.outExpo(prog(t, VAO + (L.t0 - VAO) * SP, 0.7 * SP));
+        L.el.style.transform = `translateY(${lerp(108, 0, k) - out * 108}%)`;
+      }
+      // chữ nhỏ: giãn chữ co dần về
+      document.querySelectorAll('.nho').forEach((e) => {
+        const k = ease.outCubic(prog(t, VAO, 1.2 * SP));
+        e.style.letterSpacing = lerp(0.6, kieu === 'hai-tang' ? 0.16 : 0.34, k) + 'em';
+      });
+      if (num) {
+        const k = ease.outCubic(prog(t, VAO, 0.9 * SP));
+        num.style.opacity = k * (1 - out);
+        num.style.transform = `translateY(${lerp(30, 0, k)}px)`;
+      }
+      if (rule) { const k = ease.inOutCubic(prog(t, VAO + 0.1 * SP, 0.8 * SP)); rule.style.transform = `scaleY(${k * (1 - out)})`; }
+      if (gocs.length) {
+        const k = ease.outCubic(prog(t, VAO, 0.8 * SP));
+        gocs.forEach((g, i) => { const dx = (i % 2 ? 1 : -1) * 26 * (1 - k), dy = (i < 2 ? -1 : 1) * 26 * (1 - k); g.style.transform = `translate(${dx}px,${dy}px)`; g.style.opacity = k * (1 - out); });
+      }
+      if (kieu === 'chu-to') {
+        const v = document.getElementById('vien');
+        const k1 = ease.outCubic(prog(t, VAO, 0.6 * SP)), k2 = ease.inOutCubic(prog(t, VAO + 0.5 * SP, 0.9 * SP));
+        v.style.opacity = k1 * (1 - out);
+        v.style.backgroundPosition = `0 ${k2 * 100}%`;
+        blk.style.transform = `scale(${lerp(1.06, 1, ease.outCubic(prog(t, VAO, 1.6)))})`;
+      }
+      // trôi rất nhẹ suốt khối (không đứng im)
+      blk.style.translate = `0 ${lerp(6, -6, prog(t, 0, DUR))}px`;
+    },
+  });
+</script>
+</body>
+</html>

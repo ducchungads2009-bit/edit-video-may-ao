@@ -909,6 +909,13 @@ vẽ, infographic số liệu, kết bài có nút gọi…): tự viết 1 cả
 - BỘ PHONG CÁCH CÓ CẢNH AI ĐI KÈM: Sang trọng màu nước · Art Deco vàng kim · Du lịch cổ điển · Bauhaus số liệu — `phongcach.py chon`
   in tên cảnh đi kèm; `phongcach.py xem "<bộ>"` in ghi-chu.md: cảnh nào cho mở / kết / giá / tiến độ / vị trí, data mẫu.
 
+### FONT — kho 519 font Google có tiếng Việt (`remotion/fonts-kho.json`, `scripts/font_moi.py`)
+Đã cài sẵn ~40 font (`./chay.sh phongcach.py fonts`). Font khác trong kho: ghi tên vào plan / phong cách là render TỰ CÀI (registry.npmjs.org).
+`font_moi.py tim [từ] --loai serif|sans|display|script` · `font_moi.py mau "<Tên>"` (ảnh mẫu, xem dấu) · `font_moi.py lay "<Tên>"`.
+### ĐẠO DIỄN TỰ ĐỘNG — `./chay.sh dao_dien.py "<du-an>" [--zoom]` (SANG-TAO.md mục 4a)
+### TIẾNG HIỆU ỨNG — bản ghi thật CC0 (public/sfx, nguồn ở _nguon.json); mỗi tên tối đa 3 biến thể `<tên>~2`, `~3` — render tự xoay vòng
+khi 1 tên dùng nhiều lần (`"sfxCoDinh": true` để khoá). Tên mới: vo-kinh, bass-drop, reverse, thud, coin.
+
 ### VIDEO KHÔNG CẦN CLIP GỐC — `scripts/video_ai.py` (người dùng chỉ gửi kịch bản / thông tin, không có video)
 1. `video_ai.py moi "<du-an>" --kich-ban "<file .txt hoặc chữ>" --giong "vn:Hải Đăng"` (mỗi dòng = 1 câu; `--giong khong` + `--giay 20`
    = không lời; `--nen "#0B0B0D"` màu nền cho bộ tối; `--khung 1:1`…). Tự đọc giọng AI từng câu → `voice.wav` → prepare (chế độ

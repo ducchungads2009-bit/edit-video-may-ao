@@ -273,6 +273,58 @@ def seg_of(lay, f):
     return None
 
 
+# ---------------------------------------------------------------- bộ dựng LAI: khúc đồ hoạ chỉ chụp LỚP chữ / khối (nền trong suốt)
+def lop_ok(props: dict, P: dict):
+    """-> (True, None) nếu khúc đồ hoạ dựng được bằng lớp trong suốt + ffmpeg ghép video gốc bên dưới; (False, lý do) nếu không.
+    MẶC ĐỊNH TẮT — đo trên Mac M (13/12/2026): chụp lớp trong suốt (PNG + ProRes 4444) CHẬM hơn chụp cả khung JPEG
+    (183 khung: 27s so với 16s; ghép 6s so với 3s). Bật thử: plan "layerRender": true / settings "renderLayer": true / NHM_LOP=1
+    (có thể lợi trên máy ảo không có chip giải mã video)."""
+    import os
+    on = props.get("layerRender") is True or os.environ.get("NHM_LOP") == "1"
+    try:
+        st = json.loads((Path(__file__).resolve().parent.parent / "settings.json").read_text(encoding="utf-8"))
+        on = on or st.get("renderLayer") is True
+    except Exception:  # noqa
+        pass
+    if not on or props.get("layerRender") is False:
+        return False, "chưa bật (mặc định tắt — đo chậm hơn trên Mac)"
+    why = []
+    c = props.get("color") or {}
+    if c.get("all"):
+        why.append("chỉnh màu cả đồ hoạ")
+    for e in props.get("elements") or []:
+        if not e or e.get("hidden"):
+            continue
+        t = e.get("type")
+        if t in ("zoom", "fx"):
+            why.append("zoom / hiệu ứng khung")
+        if e.get("behind"):
+            why.append("khối sau người")
+        if (e.get("blend") or "normal") != "normal" or t == "overlay":
+            why.append("khối hoà trộn (screen / overlay…)")
+        if t in ("orbit", "photo3d", "hieuUng"):
+            why.append("khối cần tách người")
+    if props.get("person") or props.get("personLayers"):
+        why.append("lớp người")
+    if props.get("blurs"):
+        why.append("che mờ")
+    if props.get("segXf") or props.get("segCurve") or props.get("mainXf"):
+        why.append("biến đổi video chính")
+    cfx = props.get("cutFx") or "none"
+    if "flash" in cfx or "bump" in cfx:
+        why.append("chớp ở điểm cắt")
+    lay = P.get("lay") or []
+    if any(x[5] and (x[5] in OVERLAP or x[5] == "flash") for x in lay):
+        why.append("chuyển cảnh chồng ở điểm nối")
+    if props.get("tailFrom") or (lay and lay[-1][2] + lay[-1][3] < P["N"]):
+        why.append("đứng hình cuối")
+    b = props.get("beauty") or {}
+    if any((b.get(k) or 0) > 0 for k in ("smooth", "bright", "sharpen", "lip", "blush")):
+        why.append("làm đẹp")
+    why = sorted(set(why))
+    return (not why), (", ".join(why) or None)
+
+
 # ---------------------------------------------------------------- dựng
 def run(folder: Path, props: dict, W: int, H: int, out: Path, remotion_fn, render_flags, scale_flags, tien=None, k=1.0):
     """dựng nhanh; trả True nếu xong (False = không dùng được, để render.py dựng như cũ)"""
@@ -283,9 +335,11 @@ def run(folder: Path, props: dict, W: int, H: int, out: Path, remotion_fn, rende
     if not P:
         print(f"Dựng nhanh: không áp dụng ({why}) — dựng như thường.", flush=True)
         return False
-    if P["frac"] > 0.75:
+    LOP, lwhy = lop_ok(props, P)
+    if P["frac"] > 0.75 and not LOP:
         print(f"Dựng nhanh: đồ hoạ chiếm {P['frac'] * 100:.0f}% video — dựng như thường.", flush=True)
         return False
+    print(f"Bộ dựng LAI: {'BẬT — khúc đồ hoạ chỉ chụp lớp chữ/khối, video gốc ghép bằng ffmpeg' if LOP else 'không dùng (' + str(lwhy) + ')'}", flush=True)
     cf, cimgs, cwhy = color_filters(props.get("color"), W, H, work)
     if cwhy:
         print(f"Dựng nhanh: không áp dụng ({cwhy}) — dựng như thường.", flush=True)
@@ -327,7 +381,7 @@ def run(folder: Path, props: dict, W: int, H: int, out: Path, remotion_fn, rende
     print(f"   tiếng: {time.time() - t1:.0f}s", flush=True)
     # 2) khúc có đồ hoạ: 1 lần bộ dựng, phụ đề tắt (vẽ bằng Python ở bước 3)
     rr = [[f0, f1] for kind, f0, f1 in pieces if kind == "R"]
-    part = work / "_nhanh_part.mp4"
+    part = work / ("_nhanh_lop.mov" if LOP else "_nhanh_part.mp4")
     t1 = time.time()
     if not (keep and part.exists()):
         part.unlink(missing_ok=True)
@@ -335,11 +389,15 @@ def run(folder: Path, props: dict, W: int, H: int, out: Path, remotion_fn, rende
         pp = dict(props)
         pp["captions"] = None
         pp["__ranges"] = rr
+        if LOP:
+            pp["layerOnly"] = True
         if (pp.get("color") or {}).get("vignette"):
             pp["color"] = {**pp["color"], "vignette": 0}
         pf2 = work / "props_nhanh.json"
         pf2.write_text(json.dumps(pp, ensure_ascii=False), encoding="utf-8")
-        remotion_fn(["render", bundle, "partial", str(part), f"--props={pf2}", "--muted", *render_flags, *scale_flags], tien, (0.06, 0.80))
+        remotion_fn(["render", bundle, "partial", str(part), f"--props={pf2}", "--muted",
+                     *([f for f in render_flags if not f.startswith("--hardware")] + ["--format=mov"] if LOP else render_flags), *scale_flags],
+                    tien, (0.06, 0.80))
         print(f"   khúc đồ hoạ ({sum(b - a for a, b in rr)} khung): {time.time() - t1:.0f}s", flush=True)
     # 3) phụ đề: vẽ song song lúc bộ dựng dựng khúc đồ hoạ (đã khởi động ở trên)
     if cap_th:
@@ -357,9 +415,21 @@ def run(folder: Path, props: dict, W: int, H: int, out: Path, remotion_fn, rende
     inputs, chains, labels, vg_uses = [], [], [], []
     cum = 0
     base_vf = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H},setsar=1"
+    lop_lbl = []
     for kind, f0, f1 in pieces:
         n = f1 - f0
         idx = len(inputs) // 4
+        if kind == "R" and LOP:
+            ss = cum / FPS
+            cum += n
+            inputs += ["-ss", f"{max(0.0, ss - 0.25 / FPS):.6f}", "-i", str(part)]
+            chains.append(f"[{idx}:v]fps={FPS},trim=end_frame={n},setpts=PTS-STARTPTS,scale={W}:{H},setsar=1,format=yuva420p[l{idx}]")
+            lop_lbl.append(f"[l{idx}]")
+            idx = len(inputs) // 4
+            kind = "S"   # nền của khúc này = video gốc (như khúc thường)
+        elif LOP:
+            chains.append(f"color=c=black@0.0:s={W}x{H}:r={FPS}:d={n / FPS:.6f},format=yuva420p,trim=end_frame={n}[l{idx}x]")
+            lop_lbl.append(f"[l{idx}x]")
         if kind == "R":
             ss = cum / FPS
             cum += n
@@ -381,6 +451,10 @@ def run(folder: Path, props: dict, W: int, H: int, out: Path, remotion_fn, rende
         labels.append(f"[p{idx}]")
     fc = chains + ["".join(labels) + f"concat=n={len(labels)}:v=1:a=0[base]"]
     cur = "base"
+    if LOP and lop_lbl:  # lớp đồ hoạ cả video (khúc thường trong suốt) phủ lên video gốc
+        fc.append("".join(lop_lbl) + f"concat=n={len(lop_lbl)}:v=1:a=0[lop]")
+        fc.append("[base][lop]overlay=0:0:format=auto:eof_action=pass[vlop]")
+        cur = "vlop"
     nin = len(inputs) // 4
     if cimgs:  # vệt tối 4 góc (vignette): phủ cả video 1 lần (khúc đồ hoạ đã dựng không có vignette)
         inputs += ["-loop", "1", "-framerate", str(FPS), "-i", str(cimgs[0])]

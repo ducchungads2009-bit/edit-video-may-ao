@@ -32,8 +32,8 @@ def _lib():
         pass
     out = {}
     for f in fl:
-        ws = {int(m.group(1)) for m in re.finditer(rf"@fontsource/{re.escape(f['id'])}/(\d{{3}})\.css", ts)} or set(f.get("weights") or [400])
-        it = {int(m.group(1)) for m in re.finditer(rf"@fontsource/{re.escape(f['id'])}/(\d{{3}})-italic\.css", ts)}
+        ws = {int(m.group(1)) for m in re.finditer(rf"@fontsource/{re.escape(f['id'])}/(\d{{3}})(?:\.css)?'", ts)} or set(f.get("weights") or [400])
+        it = {int(m.group(1)) for m in re.finditer(rf"@fontsource/{re.escape(f['id'])}/(\d{{3}})-italic(?:\.css)?'", ts)}
         out[f["family"].lower()] = {"family": f["family"], "id": f["id"], "kind": f.get("kind", "sans"), "weights": ws, "italic": it}
     return out
 
