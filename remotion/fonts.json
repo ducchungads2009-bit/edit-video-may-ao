@@ -243,5 +243,169 @@
    400
   ],
   "note": "chữ viết tay kiểu ghi chú"
+ },
+ {
+  "id": "dela-gothic-one",
+  "family": "Dela Gothic One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "khối đậm vuông, tiêu đề kiểu poster / CapCut"
+ },
+ {
+  "id": "noto-serif-display",
+  "family": "Noto Serif Display",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "Didone tương phản cao — tiêu đề sang, thời trang, BĐS cao cấp"
+ },
+ {
+  "id": "imbue",
+  "family": "Imbue",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "Didone hẹp cao — tạp chí thời trang, chữ lớn chồng lớp"
+ },
+ {
+  "id": "fraunces",
+  "family": "Fraunces",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "serif mềm có cá tính, đậm/nhạt đều đẹp — ấm, thủ công, ẩm thực"
+ },
+ {
+  "id": "prata",
+  "family": "Prata",
+  "kind": "serif",
+  "weights": [
+   400
+  ],
+  "note": "Didone mảnh nhẹ — tiêu đề thanh lịch"
+ },
+ {
+  "id": "yeseva-one",
+  "family": "Yeseva One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "Didone đậm nữ tính — tiêu đề nổi bật"
+ },
+ {
+  "id": "geologica",
+  "family": "Geologica",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "grotesk hiện đại, rõ, nhiều độ đậm — thân chữ / nhãn"
+ },
+ {
+  "id": "hanken-grotesk",
+  "family": "Hanken Grotesk",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "grotesk Thuỵ Sĩ gọn, sang — nhãn nhỏ giãn chữ"
+ },
+ {
+  "id": "onest",
+  "family": "Onest",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "sans tròn thân thiện, rõ ở cỡ nhỏ"
+ },
+ {
+  "id": "space-grotesk",
+  "family": "Space Grotesk",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   700
+  ],
+  "note": "grotesk kỹ thuật có cá tính — công nghệ, số liệu"
+ },
+ {
+  "id": "big-shoulders-display",
+  "family": "Big Shoulders Display",
+  "kind": "display",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "sans hẹp cao kiểu Chicago — chữ lớn, số to"
+ },
+ {
+  "id": "archivo",
+  "family": "Archivo",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "grotesk có độ rộng thay đổi — tiêu đề khối, poster"
+ },
+ {
+  "id": "epilogue",
+  "family": "Epilogue",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "sans hình học đậm — tiêu đề mạnh"
+ },
+ {
+  "id": "moon-dance",
+  "family": "Moon Dance",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "viết tay thanh mảnh dễ đọc — chữ ký, chữ nhấn ngắn"
+ },
+ {
+  "id": "birthstone",
+  "family": "Birthstone",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "viết tay hiện đại gọn — chữ nhấn ngắn"
+ },
+ {
+  "id": "hurricane",
+  "family": "Hurricane",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "bút lông nghiêng phóng khoáng — tên dự án, cảm xúc"
  }
 ]

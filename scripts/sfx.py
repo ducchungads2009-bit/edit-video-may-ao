@@ -39,7 +39,7 @@ def library() -> list:
         pass
     have = {x["name"] for x in lib}
     for p in sorted(SFX.glob("*.wav")):  # file thêm tay chưa có trong sfx.json
-        if p.stem not in have:
+        if p.stem not in have and "~" not in p.stem:  # <tên>~2.wav = biến thể (render tự xoay vòng)
             lib.append({"name": p.stem, "cat": "hieu-ung", "desc": p.stem, "use": ""})
     mine = SFX / "cua-ban"
     if mine.is_dir():

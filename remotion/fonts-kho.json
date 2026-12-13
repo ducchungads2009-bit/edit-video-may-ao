@@ -1,0 +1,7159 @@
+[
+{
+"id": "afacad",
+"family": "Afacad",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "afacad-flux",
+"family": "Afacad Flux",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "agbalumo",
+"family": "Agbalumo",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "agu-display",
+"family": "Agu Display",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "akt",
+"family": "Akt",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "alata",
+"family": "Alata",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "alatsi",
+"family": "Alatsi",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "alegreya",
+"family": "Alegreya",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "alegreya-sans",
+"family": "Alegreya Sans",
+"kind": "sans",
+"weights": [
+100,
+300,
+400,
+500,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "alegreya-sans-sc",
+"family": "Alegreya Sans SC",
+"kind": "sans",
+"weights": [
+100,
+300,
+400,
+500,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "alegreya-sc",
+"family": "Alegreya SC",
+"kind": "serif",
+"weights": [
+400,
+500,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "aleo",
+"family": "Aleo",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "alex-brush",
+"family": "Alex Brush",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "alexandria",
+"family": "Alexandria",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "alfa-slab-one",
+"family": "Alfa Slab One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "allison",
+"family": "Allison",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "allura",
+"family": "Allura",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "alumni-sans",
+"family": "Alumni Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "alumni-sans-collegiate-one",
+"family": "Alumni Sans Collegiate One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "alumni-sans-inline-one",
+"family": "Alumni Sans Inline One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "alumni-sans-pinstripe",
+"family": "Alumni Sans Pinstripe",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "alumni-sans-sc",
+"family": "Alumni Sans SC",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "amatic-sc",
+"family": "Amatic SC",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "anaheim",
+"family": "Anaheim",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "andada-pro",
+"family": "Andada Pro",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "andika",
+"family": "Andika",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "anek-latin",
+"family": "Anek Latin",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "anton",
+"family": "Anton",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "anton-sc",
+"family": "Anton SC",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "anybody",
+"family": "Anybody",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "ar-one-sans",
+"family": "AR One Sans",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "archivo",
+"family": "Archivo",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "archivo-narrow",
+"family": "Archivo Narrow",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "are-you-serious",
+"family": "Are You Serious",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "arima",
+"family": "Arima",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "arima-madurai",
+"family": "Arima Madurai",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "arimo",
+"family": "Arimo",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "arizonia",
+"family": "Arizonia",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "arsenal",
+"family": "Arsenal",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "arsenal-sc",
+"family": "Arsenal SC",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "asap",
+"family": "Asap",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "asap-condensed",
+"family": "Asap Condensed",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "asap-sharp",
+"family": "Asap Sharp",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "asimovian",
+"family": "Asimovian",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "athiti",
+"family": "Athiti",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "babylonica",
+"family": "Babylonica",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bad-script",
+"family": "Bad Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bahianita",
+"family": "Bahianita",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bai-jamjuree",
+"family": "Bai Jamjuree",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "ballet",
+"family": "Ballet",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-2",
+"family": "Baloo 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-bhai-2",
+"family": "Baloo Bhai 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-bhaijaan-2",
+"family": "Baloo Bhaijaan 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-bhaina-2",
+"family": "Baloo Bhaina 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-chettan-2",
+"family": "Baloo Chettan 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-da-2",
+"family": "Baloo Da 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-paaji-2",
+"family": "Baloo Paaji 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-tamma-2",
+"family": "Baloo Tamma 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-tammudu-2",
+"family": "Baloo Tammudu 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "baloo-thambi-2",
+"family": "Baloo Thambi 2",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "bangers",
+"family": "Bangers",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "barlow",
+"family": "Barlow",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "barlow-condensed",
+"family": "Barlow Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "barlow-semi-condensed",
+"family": "Barlow Semi Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "barriecito",
+"family": "Barriecito",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "be-vietnam-pro",
+"family": "Be Vietnam Pro",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "beau-rivage",
+"family": "Beau Rivage",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "beiruti",
+"family": "Beiruti",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "bellota",
+"family": "Bellota",
+"kind": "display",
+"weights": [
+300,
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "bellota-text",
+"family": "Bellota Text",
+"kind": "display",
+"weights": [
+300,
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "bevan",
+"family": "Bevan",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "big-shoulders",
+"family": "Big Shoulders",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-display",
+"family": "Big Shoulders Display",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-inline",
+"family": "Big Shoulders Inline",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-inline-display",
+"family": "Big Shoulders Inline Display",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-inline-text",
+"family": "Big Shoulders Inline Text",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-stencil",
+"family": "Big Shoulders Stencil",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-stencil-display",
+"family": "Big Shoulders Stencil Display",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-stencil-text",
+"family": "Big Shoulders Stencil Text",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "big-shoulders-text",
+"family": "Big Shoulders Text",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "bilbo",
+"family": "Bilbo",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "birthstone",
+"family": "Birthstone",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "birthstone-bounce",
+"family": "Birthstone Bounce",
+"kind": "script",
+"weights": [
+400,
+500
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bitter",
+"family": "Bitter",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "black-ops-one",
+"family": "Black Ops One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bona-nova",
+"family": "Bona Nova",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "bona-nova-sc",
+"family": "Bona Nova SC",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "bonheur-royale",
+"family": "Bonheur Royale",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "borel",
+"family": "Borel",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "braah-one",
+"family": "Braah One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bricolage-grotesque",
+"family": "Bricolage Grotesque",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "briem-hand",
+"family": "Briem Hand",
+"kind": "script",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "brygada-1918",
+"family": "Brygada 1918",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "bungee",
+"family": "Bungee",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bungee-hairline",
+"family": "Bungee Hairline",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bungee-inline",
+"family": "Bungee Inline",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bungee-outline",
+"family": "Bungee Outline",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bungee-shade",
+"family": "Bungee Shade",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bungee-spice",
+"family": "Bungee Spice",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "bungee-tint",
+"family": "Bungee Tint",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cabin",
+"family": "Cabin",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "cabin-condensed",
+"family": "Cabin Condensed",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cactus-classical-serif",
+"family": "Cactus Classical Serif",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cal-sans",
+"family": "Cal Sans",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "calistoga",
+"family": "Calistoga",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "caramel",
+"family": "Caramel",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "carattere",
+"family": "Carattere",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "carlito",
+"family": "Carlito",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "cascadia-code",
+"family": "Cascadia Code",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "cascadia-mono",
+"family": "Cascadia Mono",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "chakra-petch",
+"family": "Chakra Petch",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "charis-sil",
+"family": "Charis SIL",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "charm",
+"family": "Charm",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "charmonman",
+"family": "Charmonman",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cherish",
+"family": "Cherish",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cherry-bomb-one",
+"family": "Cherry Bomb One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "chiron-goround-tc",
+"family": "Chiron GoRound TC",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "chiron-hei-hk",
+"family": "Chiron Hei HK",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "chiron-sung-hk",
+"family": "Chiron Sung HK",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "chivo",
+"family": "Chivo",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "chivo-mono",
+"family": "Chivo Mono",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "chocolate-classical-sans",
+"family": "Chocolate Classical Sans",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "chokokutai",
+"family": "Chokokutai",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "chonburi",
+"family": "Chonburi",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "coiny",
+"family": "Coiny",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "comfortaa",
+"family": "Comfortaa",
+"kind": "display",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "comforter",
+"family": "Comforter",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "comforter-brush",
+"family": "Comforter Brush",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "commissioner",
+"family": "Commissioner",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "corinthia",
+"family": "Corinthia",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cormorant",
+"family": "Cormorant",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "cormorant-garamond",
+"family": "Cormorant Garamond",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "cormorant-infant",
+"family": "Cormorant Infant",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "cormorant-sc",
+"family": "Cormorant SC",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cormorant-unicase",
+"family": "Cormorant Unicase",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cormorant-upright",
+"family": "Cormorant Upright",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "cousine",
+"family": "Cousine",
+"kind": "mono",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "crimson-pro",
+"family": "Crimson Pro",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "crimson-text",
+"family": "Crimson Text",
+"kind": "serif",
+"weights": [
+400,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "cuprum",
+"family": "Cuprum",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "dancing-script",
+"family": "Dancing Script",
+"kind": "script",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "danfo",
+"family": "Danfo",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "darker-grotesque",
+"family": "Darker Grotesque",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "david-libre",
+"family": "David Libre",
+"kind": "serif",
+"weights": [
+400,
+500,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "dela-gothic-one",
+"family": "Dela Gothic One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "denk-one",
+"family": "Denk One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "dongle",
+"family": "Dongle",
+"kind": "sans",
+"weights": [
+300,
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "dosis",
+"family": "Dosis",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "eb-garamond",
+"family": "EB Garamond",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "edu-qld-hand",
+"family": "Edu QLD Hand",
+"kind": "script",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "elms-sans",
+"family": "Elms Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "encode-sans",
+"family": "Encode Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "encode-sans-condensed",
+"family": "Encode Sans Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "encode-sans-expanded",
+"family": "Encode Sans Expanded",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "encode-sans-sc",
+"family": "Encode Sans SC",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "encode-sans-semi-condensed",
+"family": "Encode Sans Semi Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "encode-sans-semi-expanded",
+"family": "Encode Sans Semi Expanded",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ephesis",
+"family": "Ephesis",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "epilogue",
+"family": "Epilogue",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "estedad",
+"family": "Estedad",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "estonia",
+"family": "Estonia",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "exo",
+"family": "Exo",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "exo-2",
+"family": "Exo 2",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "explora",
+"family": "Explora",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "fahkwang",
+"family": "Fahkwang",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "familjen-grotesk",
+"family": "Familjen Grotesk",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "farsan",
+"family": "Farsan",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "faustina",
+"family": "Faustina",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "festive",
+"family": "Festive",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "finlandica-headline",
+"family": "Finlandica Headline",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "finlandica-text",
+"family": "Finlandica Text",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "fira-sans",
+"family": "Fira Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "fira-sans-condensed",
+"family": "Fira Sans Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "fira-sans-extra-condensed",
+"family": "Fira Sans Extra Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "fjalla-one",
+"family": "Fjalla One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "fleur-de-leah",
+"family": "Fleur De Leah",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "foldit",
+"family": "Foldit",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "francois-one",
+"family": "Francois One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "fraunces",
+"family": "Fraunces",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "freeman",
+"family": "Freeman",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "fruktur",
+"family": "Fruktur",
+"kind": "display",
+"weights": [
+400
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "fuggles",
+"family": "Fuggles",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "fuzzy-bubbles",
+"family": "Fuzzy Bubbles",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ga-maamli",
+"family": "Ga Maamli",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "geist",
+"family": "Geist",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "geist-mono",
+"family": "Geist Mono",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "gelasio",
+"family": "Gelasio",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "genos",
+"family": "Genos",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "gentium-book-plus",
+"family": "Gentium Book Plus",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "gentium-plus",
+"family": "Gentium Plus",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "geologica",
+"family": "Geologica",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "georama",
+"family": "Georama",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "gfs-didot",
+"family": "GFS Didot",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "gideon-roman",
+"family": "Gideon Roman",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "gidole",
+"family": "Gidole",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "glory",
+"family": "Glory",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "gluten",
+"family": "Gluten",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "goldman",
+"family": "Goldman",
+"kind": "display",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "google-sans",
+"family": "Google Sans",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "google-sans-code",
+"family": "Google Sans Code",
+"kind": "mono",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "google-sans-flex",
+"family": "Google Sans Flex",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "gothic-a1",
+"family": "Gothic A1",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "gotu",
+"family": "Gotu",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "gowun-batang",
+"family": "Gowun Batang",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "gowun-dodum",
+"family": "Gowun Dodum",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "grandstander",
+"family": "Grandstander",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "grape-nuts",
+"family": "Grape Nuts",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "great-vibes",
+"family": "Great Vibes",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "grechen-fuemen",
+"family": "Grechen Fuemen",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "grenze",
+"family": "Grenze",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "grenze-gotisch",
+"family": "Grenze Gotisch",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "grey-qo",
+"family": "Grey Qo",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "gwendolyn",
+"family": "Gwendolyn",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "hahmlet",
+"family": "Hahmlet",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "handjet",
+"family": "Handjet",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "hanken-grotesk",
+"family": "Hanken Grotesk",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "hepta-slab",
+"family": "Hepta Slab",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "hina-mincho",
+"family": "Hina Mincho",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "hubot-sans",
+"family": "Hubot Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "huninn",
+"family": "Huninn",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "hurricane",
+"family": "Hurricane",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ibm-plex-mono",
+"family": "IBM Plex Mono",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "ibm-plex-sans",
+"family": "IBM Plex Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "ibm-plex-sans-condensed",
+"family": "IBM Plex Sans Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "ibm-plex-serif",
+"family": "IBM Plex Serif",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "imbue",
+"family": "Imbue",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "imperial-script",
+"family": "Imperial Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "inclusive-sans",
+"family": "Inclusive Sans",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "inconsolata",
+"family": "Inconsolata",
+"kind": "mono",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "ingrid-darling",
+"family": "Ingrid Darling",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "inspiration",
+"family": "Inspiration",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "intel-one-mono",
+"family": "Intel One Mono",
+"kind": "mono",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "inter",
+"family": "Inter",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "inter-tight",
+"family": "Inter Tight",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "iosevka-charon",
+"family": "Iosevka Charon",
+"kind": "mono",
+"weights": [
+300,
+400,
+500,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "iosevka-charon-mono",
+"family": "Iosevka Charon Mono",
+"kind": "mono",
+"weights": [
+300,
+400,
+500,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "island-moments",
+"family": "Island Moments",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "italianno",
+"family": "Italianno",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "itim",
+"family": "Itim",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "jaro",
+"family": "Jaro",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "jetbrains-mono",
+"family": "JetBrains Mono",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "josefin-sans",
+"family": "Josefin Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "judson",
+"family": "Judson",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "jura",
+"family": "Jura",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "k2d",
+"family": "K2D",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "kablammo",
+"family": "Kablammo",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "kanit",
+"family": "Kanit",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "kings",
+"family": "Kings",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "kodchasan",
+"family": "Kodchasan",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "koho",
+"family": "KoHo",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "kolker-brush",
+"family": "Kolker Brush",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "kripa",
+"family": "Kripa",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "krub",
+"family": "Krub",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "kufam",
+"family": "Kufam",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "labrada",
+"family": "Labrada",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "lalezar",
+"family": "Lalezar",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lavishly-yours",
+"family": "Lavishly Yours",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "league-gothic",
+"family": "League Gothic",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "league-spartan",
+"family": "League Spartan",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lemonada",
+"family": "Lemonada",
+"kind": "display",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend",
+"family": "Lexend",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-deca",
+"family": "Lexend Deca",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-exa",
+"family": "Lexend Exa",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-giga",
+"family": "Lexend Giga",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-mega",
+"family": "Lexend Mega",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-peta",
+"family": "Lexend Peta",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-tera",
+"family": "Lexend Tera",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "lexend-zetta",
+"family": "Lexend Zetta",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "libertinus-sans",
+"family": "Libertinus Sans",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "libertinus-serif",
+"family": "Libertinus Serif",
+"kind": "serif",
+"weights": [
+400,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "libre-bodoni",
+"family": "Libre Bodoni",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "libre-franklin",
+"family": "Libre Franklin",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "licorice",
+"family": "Licorice",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lilex",
+"family": "Lilex",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "literata",
+"family": "Literata",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "livvic",
+"family": "Livvic",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "lobster",
+"family": "Lobster",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lora",
+"family": "Lora",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "love-light",
+"family": "Love Light",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lovers-quarrel",
+"family": "Lovers Quarrel",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lunasima",
+"family": "Lunasima",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "luxurious-roman",
+"family": "Luxurious Roman",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "luxurious-script",
+"family": "Luxurious Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lxgw-marker-gothic",
+"family": "LXGW Marker Gothic",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lxgw-wenkai-mono-tc",
+"family": "LXGW WenKai Mono TC",
+"kind": "mono",
+"weights": [
+300,
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "lxgw-wenkai-tc",
+"family": "LXGW WenKai TC",
+"kind": "script",
+"weights": [
+300,
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "m-plus-1",
+"family": "M PLUS 1",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "m-plus-1-code",
+"family": "M PLUS 1 Code",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "m-plus-1p",
+"family": "M PLUS 1p",
+"kind": "sans",
+"weights": [
+100,
+300,
+400,
+500,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "m-plus-2",
+"family": "M PLUS 2",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "m-plus-code-latin",
+"family": "M PLUS Code Latin",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "m-plus-rounded-1c",
+"family": "M PLUS Rounded 1c",
+"kind": "sans",
+"weights": [
+100,
+300,
+400,
+500,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "m-plus-u",
+"family": "M PLUS U",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "maitree",
+"family": "Maitree",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "major-mono-display",
+"family": "Major Mono Display",
+"kind": "mono",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "mali",
+"family": "Mali",
+"kind": "script",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "maname",
+"family": "Maname",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "manrope",
+"family": "Manrope",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "mansalva",
+"family": "Mansalva",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "manuale",
+"family": "Manuale",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "markazi-text",
+"family": "Markazi Text",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "marmelad",
+"family": "Marmelad",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "maven-pro",
+"family": "Maven Pro",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "mea-culpa",
+"family": "Mea Culpa",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "menbere",
+"family": "Menbere",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "meow-script",
+"family": "Meow Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "merienda",
+"family": "Merienda",
+"kind": "script",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "merriweather",
+"family": "Merriweather",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "merriweather-sans",
+"family": "Merriweather Sans",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "metrophobic",
+"family": "Metrophobic",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "mitr",
+"family": "Mitr",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "momo-signature",
+"family": "Momo Signature",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "momo-trust-display",
+"family": "Momo Trust Display",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "momo-trust-sans",
+"family": "Momo Trust Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "mona-sans",
+"family": "Mona Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "monda",
+"family": "Monda",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "montagu-slab",
+"family": "Montagu Slab",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "montecarlo",
+"family": "MonteCarlo",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "montserrat",
+"family": "Montserrat",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "montserrat-alternates",
+"family": "Montserrat Alternates",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "moo-lah-lah",
+"family": "Moo Lah Lah",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "moon-dance",
+"family": "Moon Dance",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ms-madi",
+"family": "Ms Madi",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "mulish",
+"family": "Mulish",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "museomoderno",
+"family": "MuseoModerno",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "my-soul",
+"family": "My Soul",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "mynerve",
+"family": "Mynerve",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "nata-sans",
+"family": "Nata Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "national-park",
+"family": "National Park",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "neonderthaw",
+"family": "Neonderthaw",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "newsreader",
+"family": "Newsreader",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "niramit",
+"family": "Niramit",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "noticia-text",
+"family": "Noticia Text",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "noto-sans",
+"family": "Noto Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "noto-sans-display",
+"family": "Noto Sans Display",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "noto-sans-hk",
+"family": "Noto Sans HK",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-sans-jp",
+"family": "Noto Sans JP",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-sans-kr",
+"family": "Noto Sans KR",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-sans-mono",
+"family": "Noto Sans Mono",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-sans-sc",
+"family": "Noto Sans SC",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-sans-tc",
+"family": "Noto Sans TC",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-serif",
+"family": "Noto Serif",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "noto-serif-display",
+"family": "Noto Serif Display",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "noto-serif-hk",
+"family": "Noto Serif HK",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-serif-jp",
+"family": "Noto Serif JP",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-serif-kr",
+"family": "Noto Serif KR",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-serif-sc",
+"family": "Noto Serif SC",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "noto-serif-tc",
+"family": "Noto Serif TC",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "nunito",
+"family": "Nunito",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "nunito-sans",
+"family": "Nunito Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "oi",
+"family": "Oi",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ojuju",
+"family": "Ojuju",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "old-standard-tt",
+"family": "Old Standard TT",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "ole",
+"family": "Ole",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "onest",
+"family": "Onest",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "oooh-baby",
+"family": "Oooh Baby",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "open-sans",
+"family": "Open Sans",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "oswald",
+"family": "Oswald",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "overpass",
+"family": "Overpass",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "overpass-mono",
+"family": "Overpass Mono",
+"kind": "mono",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "pacifico",
+"family": "Pacifico",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "pangolin",
+"family": "Pangolin",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "parastoo",
+"family": "Parastoo",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "passions-conflict",
+"family": "Passions Conflict",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "pathway-extreme",
+"family": "Pathway Extreme",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "patrick-hand",
+"family": "Patrick Hand",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "patrick-hand-sc",
+"family": "Patrick Hand SC",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "pattaya",
+"family": "Pattaya",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "paytone-one",
+"family": "Paytone One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "petemoss",
+"family": "Petemoss",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "petrona",
+"family": "Petrona",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "philosopher",
+"family": "Philosopher",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "phudu",
+"family": "Phudu",
+"kind": "display",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "piazzolla",
+"family": "Piazzolla",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "pinyon-script",
+"family": "Pinyon Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "platypi",
+"family": "Platypi",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "play",
+"family": "Play",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "playball",
+"family": "Playball",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "playfair",
+"family": "Playfair",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "playfair-display",
+"family": "Playfair Display",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "playfair-display-sc",
+"family": "Playfair Display SC",
+"kind": "serif",
+"weights": [
+400,
+700,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "playpen-sans",
+"family": "Playpen Sans",
+"kind": "script",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "plus-jakarta-sans",
+"family": "Plus Jakarta Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "podkova",
+"family": "Podkova",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "poltawski-nowy",
+"family": "Poltawski Nowy",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "potta-one",
+"family": "Potta One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "praise",
+"family": "Praise",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "prata",
+"family": "Prata",
+"kind": "serif",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "pridi",
+"family": "Pridi",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "prompt",
+"family": "Prompt",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "protest-guerrilla",
+"family": "Protest Guerrilla",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "protest-revolution",
+"family": "Protest Revolution",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "protest-riot",
+"family": "Protest Riot",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "protest-strike",
+"family": "Protest Strike",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "public-sans",
+"family": "Public Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "puppies-play",
+"family": "Puppies Play",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "questrial",
+"family": "Questrial",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "quicksand",
+"family": "Quicksand",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "qwigley",
+"family": "Qwigley",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "qwitcher-grypen",
+"family": "Qwitcher Grypen",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "radio-canada",
+"family": "Radio Canada",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "raleway",
+"family": "Raleway",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "rasa",
+"family": "Rasa",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "readex-pro",
+"family": "Readex Pro",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "recursive",
+"family": "Recursive",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "red-rose",
+"family": "Red Rose",
+"kind": "display",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "reddit-mono",
+"family": "Reddit Mono",
+"kind": "mono",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "reddit-sans",
+"family": "Reddit Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "reddit-sans-condensed",
+"family": "Reddit Sans Condensed",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "reem-kufi",
+"family": "Reem Kufi",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "reem-kufi-fun",
+"family": "Reem Kufi Fun",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "reem-kufi-ink",
+"family": "Reem Kufi Ink",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "rem",
+"family": "REM",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "road-rage",
+"family": "Road Rage",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "roboto",
+"family": "Roboto",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "roboto-condensed",
+"family": "Roboto Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "roboto-flex",
+"family": "Roboto Flex",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "roboto-mono",
+"family": "Roboto Mono",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "roboto-serif",
+"family": "Roboto Serif",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "roboto-slab",
+"family": "Roboto Slab",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "rokkitt",
+"family": "Rokkitt",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "rosario",
+"family": "Rosario",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "rowdies",
+"family": "Rowdies",
+"kind": "display",
+"weights": [
+300,
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ruda",
+"family": "Ruda",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "ruge-boogie",
+"family": "Ruge Boogie",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "ruthie",
+"family": "Ruthie",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "saira",
+"family": "Saira",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "saira-condensed",
+"family": "Saira Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "saira-extra-condensed",
+"family": "Saira Extra Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "saira-semi-condensed",
+"family": "Saira Semi Condensed",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "saira-stencil",
+"family": "Saira Stencil",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "saira-stencil-one",
+"family": "Saira Stencil One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "sankofa-display",
+"family": "Sankofa Display",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "sansita-swashed",
+"family": "Sansita Swashed",
+"kind": "display",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "sarabun",
+"family": "Sarabun",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "sassy-frass",
+"family": "Sassy Frass",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "science-gothic",
+"family": "Science Gothic",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "scoutie-sans",
+"family": "Scoutie Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "sedgwick-ave",
+"family": "Sedgwick Ave",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "sedgwick-ave-display",
+"family": "Sedgwick Ave Display",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "send-flowers",
+"family": "Send Flowers",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "shalimar",
+"family": "Shalimar",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "shantell-sans",
+"family": "Shantell Sans",
+"kind": "display",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "sigmar",
+"family": "Sigmar",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "sigmar-one",
+"family": "Sigmar One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "signika",
+"family": "Signika",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "signika-negative",
+"family": "Signika Negative",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "smooch",
+"family": "Smooch",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "smooch-sans",
+"family": "Smooch Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "sn-pro",
+"family": "SN Pro",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "sono",
+"family": "Sono",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "source-code-pro",
+"family": "Source Code Pro",
+"kind": "mono",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "source-sans-3",
+"family": "Source Sans 3",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "source-sans-pro",
+"family": "Source Sans Pro",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+600,
+700,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "source-serif-4",
+"family": "Source Serif 4",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "source-serif-pro",
+"family": "Source Serif Pro",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+600,
+700,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "space-grotesk",
+"family": "Space Grotesk",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "space-mono",
+"family": "Space Mono",
+"kind": "mono",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "spectral",
+"family": "Spectral",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "spectral-sc",
+"family": "Spectral SC",
+"kind": "serif",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "splash",
+"family": "Splash",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "square-peg",
+"family": "Square Peg",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "sriracha",
+"family": "Sriracha",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "srisakdi",
+"family": "Srisakdi",
+"kind": "display",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "stix-two-text",
+"family": "STIX Two Text",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "story-script",
+"family": "Story Script",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "style-script",
+"family": "Style Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "suse",
+"family": "SUSE",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "suse-mono",
+"family": "SUSE Mono",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "tac-one",
+"family": "Tac One",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "tapestry",
+"family": "Tapestry",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "taviraj",
+"family": "Taviraj",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "tektur",
+"family": "Tektur",
+"kind": "display",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "texturina",
+"family": "Texturina",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "thasadith",
+"family": "Thasadith",
+"kind": "sans",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "the-nautigal",
+"family": "The Nautigal",
+"kind": "script",
+"weights": [
+400,
+700
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "tiktok-sans",
+"family": "TikTok Sans",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "tilt-neon",
+"family": "Tilt Neon",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "tilt-prism",
+"family": "Tilt Prism",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "tinos",
+"family": "Tinos",
+"kind": "serif",
+"weights": [
+400,
+700
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "tiny5",
+"family": "Tiny5",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "tiny5-duo",
+"family": "Tiny5 Duo",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "tourney",
+"family": "Tourney",
+"kind": "display",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "trirong",
+"family": "Trirong",
+"kind": "serif",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "trispace",
+"family": "Trispace",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "truculenta",
+"family": "Truculenta",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "twinkle-star",
+"family": "Twinkle Star",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "unbounded",
+"family": "Unbounded",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "unica-one",
+"family": "Unica One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "updock",
+"family": "Updock",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "varela-round",
+"family": "Varela Round",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "varta",
+"family": "Varta",
+"kind": "sans",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "viaoda-libre",
+"family": "Viaoda Libre",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "victor-mono",
+"family": "Victor Mono",
+"kind": "mono",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "vina-sans",
+"family": "Vina Sans",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "vollkorn",
+"family": "Vollkorn",
+"kind": "serif",
+"weights": [
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "vollkorn-sc",
+"family": "Vollkorn SC",
+"kind": "serif",
+"weights": [
+400,
+600,
+700,
+900
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "voltaire",
+"family": "Voltaire",
+"kind": "sans",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "vt323",
+"family": "VT323",
+"kind": "mono",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "vujahday-script",
+"family": "Vujahday Script",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "water-brush",
+"family": "Water Brush",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "waterfall",
+"family": "Waterfall",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "whisper",
+"family": "Whisper",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "windsong",
+"family": "WindSong",
+"kind": "script",
+"weights": [
+400,
+500
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "wix-madefor-display",
+"family": "Wix Madefor Display",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "wix-madefor-text",
+"family": "Wix Madefor Text",
+"kind": "sans",
+"weights": [
+400,
+500,
+600,
+700,
+800
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "work-sans",
+"family": "Work Sans",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "xanh-mono",
+"family": "Xanh Mono",
+"kind": "mono",
+"weights": [
+400
+],
+"italic": true,
+"variable": false
+},
+{
+"id": "yanone-kaffeesatz",
+"family": "Yanone Kaffeesatz",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "yeseva-one",
+"family": "Yeseva One",
+"kind": "display",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "yomogi",
+"family": "Yomogi",
+"kind": "script",
+"weights": [
+400
+],
+"italic": false,
+"variable": false
+},
+{
+"id": "yrsa",
+"family": "Yrsa",
+"kind": "serif",
+"weights": [
+300,
+400,
+500,
+600,
+700
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "ysabeau",
+"family": "Ysabeau",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "ysabeau-infant",
+"family": "Ysabeau Infant",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "ysabeau-office",
+"family": "Ysabeau Office",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "ysabeau-sc",
+"family": "Ysabeau SC",
+"kind": "sans",
+"weights": [
+100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": false,
+"variable": true
+},
+{
+"id": "zalando-sans",
+"family": "Zalando Sans",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "zalando-sans-expanded",
+"family": "Zalando Sans Expanded",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+},
+{
+"id": "zalando-sans-semiexpanded",
+"family": "Zalando Sans SemiExpanded",
+"kind": "sans",
+"weights": [
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900
+],
+"italic": true,
+"variable": true
+}
+]

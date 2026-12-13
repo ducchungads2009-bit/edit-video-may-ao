@@ -1,6 +1,6 @@
 # Phong cách “AI TỰ SÁNG TẠO” — AI tự nghĩ phong cách riêng theo ý tưởng của người dùng
 (Bản máy ảo: mọi lệnh `python scripts/X.py …` dưới đây = `./chay.sh X.py …`. Thông số khối: TAI-LIEU.md. Chữ "Claude" = bạn.)
-Đọc khi `phongcach.py tron` báo “AI TỰ SÁNG TẠO” (dự án chọn ô ✨ AI tự sáng tạo, Đơn edit ghi “Phong cách: AI tự sáng tạo”,
+MẶC ĐỊNH khi dự án không chọn phong cách (13/12/2026). Đọc khi `phongcach.py tron` báo “AI TỰ SÁNG TẠO” (dự án chọn ô ✨ AI tự sáng tạo, Đơn edit ghi “Phong cách: AI tự sáng tạo”,
 hoặc người dùng nói “tự sáng tạo / tự do / đừng theo mẫu”). Bật cho dự án: `python scripts/phongcach.py chon "<folder>" "_sangtao"`.
 
 Mục tiêu: KHÔNG chọn sẵn 1 bộ rồi đổ nội dung vào. Đọc ý tưởng của người dùng → tự đặt ra một ngôn ngữ hình ảnh riêng cho video
@@ -50,11 +50,43 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
   lấy cảm hứng từ thư viện 104 mẫu (`canh_ai.py ds --tim "<từ>"`) hoặc nghĩ mới theo đề bài thiết kế; chữ trong cảnh dùng font của
   phong cách. Xem thử bằng `canh_ai.py thu` trước khi đưa vào plan. Cảnh ≤ 6s, không thay ảnh thật của dự án.
 - Không cần mọi thứ đều lạ: một ý tưởng rõ + làm kỹ tốt hơn nhồi nhiều kiểu.
+- HIỆU ỨNG BLENDER (blender-fx/HUONG-DAN.md, khối `blenderFx`): chữ 3D kim loại / serif tan thành bụi (`chu-vo`), bụi vàng bokeh /
+  nổ hạt sáng (`hat-vang`), mô hình nhà tự lắp ráp (`nha-moc`). TRÊN MÁY ẢO: Blender chạy bằng CPU (không card đồ hoạ) — chậm
+  (~5–15 giây / khung): chỉ dùng khi thật cần, hiệu ứng ≤ 2,5 giây, dựng bằng `--nhap` (nửa độ phân giải); còn lại ưu tiên cảnh AI /
+  chữ 3D (text3dPro). Cài: `./chay.sh blender_fx.py cai` (tải ~400MB từ download.blender.org, chỉ máy x86_64).
+- FONT KHÔNG BÓ TRONG DANH SÁCH: kho 519 font Google có tiếng Việt (`remotion/fonts-kho.json`). Ghi tên font nào trong kho vào plan /
+  phong cách → `render.py` TỰ CÀI lúc xuất (cần mạng tới registry.npmjs.org). Tìm: `./chay.sh font_moi.py tim [từ] --loai serif|sans|display|script`;
+  xem dáng chữ trước: `./chay.sh font_moi.py mau "<Tên>"` → `_cache/font-mau.jpg` (XEM ẢNH: có font đủ dấu nhưng đặt dấu lệch —
+  Bricolage Grotesque, Unbounded, League Spartan, Plus Jakarta Sans). Không dùng font ngoài Google Fonts.
+
+## 4c. CHỮ & NHÃN — đừng để "nhìn là biết AI dựng"
+- KHÔNG dùng nhãn hộp bo tròn có icon (`chip`), thẻ kính mặc định, chữ giữa màn hình một font một cỡ cho mọi ý. Dùng HỆ CHỮ TẠP CHÍ:
+  cảnh dựng sẵn `chu-tap-chi` (`./chay.sh canh_ai.py moi "<du-an>" chu --san chu-tap-chi`, 1 thư mục cảnh cho nhiều khối, đổi `data`):
+  `muc-so` (số thứ tự rỗng lớn + chỉ dọc + tiêu đề — liệt kê) · `hai-tang` (sans in hoa + serif nghiêng to chồng lên — hook) ·
+  `chu-to` (cụm chữ khổng lồ viền rồi lấp đầy — con số) · `goc` (khung góc chữ L — kêu gọi) · `doc` (chữ dọc) · kiểu khác = chỉ dòng
+  chữ nhỏ (`chinh: ""`). Tiêu đề trộn kiểu: `"Hồ bơi *vô cực*"` (phần *…* nghiêng, màu nhấn).
+  Khối: `{"type":"canhAI","canh":"canh/chu","start":…,"end":…,"z":32,"fadeIn":0,"fadeOut":0,"data":{"kieu":"muc-so","muc":"01",
+  "tren":"Tiện ích","chinh":"Hồ bơi\n*vô cực*","phu":"tầng 30 · nhìn ra vịnh","y":300}}`.
+- Ghép font: 1 serif hiển thị tương phản cao (Noto Serif Display, Imbue, Prata, Fraunces, Yeseva One, Playfair Display, Cormorant)
+  + 1 grotesk gọn cho chữ nhỏ in hoa giãn chữ (Hanken Grotesk, Geologica, Archivo, Space Grotesk, Onest, Epilogue) + tối đa 1 viết tay
+  cho 1–2 chữ (Moon Dance, Birthstone, Hurricane, Imperial Script). Chênh cỡ chữ lớn / nhỏ ≥ 3 lần.
+- Số liệu: font có số hiện đại. Cormorant / Playfair (bản cũ) số kiểu cổ ("10" như "ıo") → số dùng font khác.
+- Chữ 3D / Blender theo ĐÚNG font và độ dày của phong cách (serif mảnh, màu champagne / vàng nhạt cho sang trọng); khối vàng đậm
+  Montserrat chỉ hợp video mở bán sôi động.
 
 ## 4b. Có mạng / không có mạng
 Xem `.mang.json` (cai-may-ao.sh ghi). Phong cách tự sáng tạo KHÔNG cần mạng: font, chữ, thẻ, cảnh AI, chữ 3D, lớp phủ, nhạc trong kho đều có sẵn.
 Mạng "co" → được thêm ảnh địa danh / ảnh dự án / bản đồ nếu hợp ý tưởng. Mạng "khong" → dựng hoàn toàn bằng clip + đồ hoạ tự vẽ (cảnh AI
 vẽ minh hoạ thay ảnh stock, nhãn chữ thay bản đồ); không dừng hỏi, ghi vào báo cáo những gì đã thay.
+
+## 4a. Đạo diễn theo kịch bản — BẢNG NHỊP trước khi viết plan
+CHẠY TRƯỚC: `./chay.sh dao_dien.py "<du-an>"` → `_work/dao-dien.md`: tách câu, đoán vai trò từng câu (hook / liệt kê / số liệu / cao trào /
+kêu gọi…), TỪ ĐƯỢC NHẤN GIỌNG (to + cao + kéo dài, có mốc giây), chỗ ngắt để cắt. Bản nháp — sửa theo ý tưởng, chép bảng vào ghi-chu.md.
+Video có người nói: `./chay.sh dao_dien.py "<du-an>" --zoom` tự thêm zoom giật / êm (theo phong cách) ở các từ nhấn mạnh nhất (cách ≥ 4s,
+tối đa 6), cùng `canh_co.py` (đổi cỡ cảnh toàn–trung–cận ở chỗ ngắt câu).
+Luật nhịp: đỉnh hiệu ứng đúng chữ khoá (không ở đầu câu); sau khoảnh khắc mạnh 2–4s "thở"; mỗi kỹ thuật mạnh (vỡ, nổ, 3D bay) ≤ 1–2 lần
+/ video; hiệu ứng mạnh nào cũng có tiếng đi kèm (thư viện tiếng thật CC0, mỗi tên có biến thể `~2`, `~3` — render tự xoay vòng; tên mới:
+vo-kinh, bass-drop, reverse, thud, coin).
 
 ## 5. Luật cứng vẫn giữ nguyên (không được “sáng tạo” phá)
 Chữ nổi rõ trên nền (tuong_phan.py) · không đè mặt người nói (tranh_mat.py) · không đè phụ đề / logo / vùng TikTok che (y > 1550) ·

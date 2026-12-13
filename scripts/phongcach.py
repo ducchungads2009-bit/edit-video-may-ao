@@ -215,11 +215,14 @@ def mix_of(folder: Path) -> dict:
     d = default_style()
     if d:
         return {c: d for c in COMP_IDS}
+    if default_mode() in ("", SANGTAO):  # MẶC ĐỊNH (13/12/2026): AI tự sáng tạo phong cách + tự viết cảnh theo kịch bản
+        return {c: SANGTAO for c in COMP_IDS}
     return {}
 
 
 def default_mode() -> str:
-    """⚙ Cài đặt "Khi dự án không chọn phong cách": '' = Claude tự chọn theo nội dung | '_goc' = kiểu gốc của tool | tên bộ"""
+    """⚙ Cài đặt "Khi dự án không chọn phong cách": '' / '_sangtao' = AI TỰ SÁNG TẠO (mặc định) | '_tuchon' = Claude chọn 1 bộ có sẵn
+    hợp nội dung | '_goc' = kiểu gốc của tool | tên bộ"""
     try:
         return json.loads((ROOT / "settings.json").read_text(encoding="utf-8")).get("defaultStyle") or ""
     except Exception:

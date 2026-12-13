@@ -26,6 +26,7 @@ import {MapBlock} from './MapBlock';
 import {Orbit} from './Orbit';
 import {Object3D, Photo3D, Screen3D, Text3DPro, handAt} from './Three3D';
 import {CanhAI} from './CanhAI';
+import {BlenderFx} from './BlenderFx';
 import {MapTour} from './MapTour';
 import {HieuUng} from './HieuUng';
 import {LuoiLoang} from './LuoiLoang';
@@ -101,7 +102,9 @@ export type El =
   | (Base & {type: 'text3dPro' | 'photo3d' | 'object3d' | 'screen3d'; [k: string]: any})
   // CẢNH AI (CanhAI.tsx): cảnh HTML/SVG/WebGL AI tự viết theo canh-ai/HUONG-DAN.md — canh: thư mục cảnh trong dự án, data: dữ liệu cho cảnh
   | (Base & {type: 'canhAI'; canh: string; data?: any; from?: number; speed?: number; fit?: string; fadeIn?: number; fadeOut?: number; opacity?: number})
-  | (Base & {type: 'mapBds' | 'theNha' | 'luoiLoang' | 'hieuUng'; [k: string]: any})  // khối 30/11: bản đồ BĐS, thẻ nhà, lưới loang, hiệu ứng quanh người
+  | (Base & {type: 'mapBds' | 'theNha' | 'luoiLoang' | 'hieuUng'; [k: string]: any})
+  // HIỆU ỨNG BLENDER (BlenderFx.tsx): chuỗi khung do scripts/blender_fx.py dựng — fx: thư mục fx/<tên> trong dự án
+  | (Base & {type: 'blenderFx'; fx: string; from?: number; speed?: number; loop?: boolean; fit?: string; fadeIn?: number; fadeOut?: number; opacity?: number; [k: string]: any})  // khối 30/11: bản đồ BĐS, thẻ nhà, lưới loang, hiệu ứng quanh người
   | (Base & {type: 'zoom'; style?: 'punch' | 'in' | 'out' | 'pulse' | 'shake' | 'smooth'; scale?: number; x?: number; y?: number});
 
 /** Chỉnh màu & ánh sáng (100 = giữ nguyên). all: áp cả cho ảnh/video trám */
@@ -1166,6 +1169,7 @@ const renderEl = (e: El, dur: number, theme: Theme, filter?: string) => {
     case 'object3d': return <Object3D e={e} dur={dur} />;
     case 'screen3d': return <Screen3DEl e={e} dur={dur} />;
     case 'canhAI': return e.canh ? <CanhAI e={e} dur={dur} /> : null;
+    case 'blenderFx': return <BlenderFx e={e} dur={dur} />;
     case 'mapTour': return <MapTour e={e as any} dur={dur} />;
     case 'hieuUng': return <HieuUng e={e as any} dur={dur} />;
     case 'luoiLoang': return <LuoiLoang e={e as any} dur={dur} />;
@@ -1351,7 +1355,7 @@ const ElSeq: React.FC<{e: El; p: PlanProps; filter?: string}> = ({e, p, filter})
   const bl = (e as any).blend || (e.type === 'overlay' ? OVERLAY_BLEND[(e as any).kind || 'lightleak'] : undefined);
   const blend = bl && bl !== 'normal' ? (bl === 'add' ? 'plus-lighter' : bl) : undefined;
   return (
-    <Sequence from={from} durationInFrames={dur} premountFor={'src' in e || e.type === 'orbit' || e.type === 'photo3d' || e.type === 'object3d' || e.type === 'text3dPro' || e.type === 'screen3d' ? FPS : e.type === 'map' || e.type === 'mapTour' || e.type === 'mapBds' ? FPS * 2 : e.type === 'luoiLoang' || e.type === 'theNha' || e.type === 'hieuUng' ? FPS : 0} style={blend ? {mixBlendMode: blend as any} : undefined}>
+    <Sequence from={from} durationInFrames={dur} premountFor={'src' in e || e.type === 'orbit' || e.type === 'photo3d' || e.type === 'object3d' || e.type === 'text3dPro' || e.type === 'screen3d' ? FPS : e.type === 'map' || e.type === 'mapTour' || e.type === 'mapBds' ? FPS * 2 : e.type === 'luoiLoang' || e.type === 'theNha' || e.type === 'hieuUng' || e.type === 'blenderFx' ? FPS : 0} style={blend ? {mixBlendMode: blend as any} : undefined}>
       {e.type === 'audio' || e.type === 'zoom' || e.type === 'sfx' || e.type === 'fx' ? (
         renderEl(e, dur, p.theme, filter)
       ) : (
@@ -1621,11 +1625,12 @@ export const EditPlan: React.FC<PlanProps> = (p) => {
     <ThemeCtx.Provider value={p.theme}>
       <FaceCtx.Provider value={{faces: p.faces, segs: p.segments, p}}>
       <BeatCtx.Provider value={p.beats || []}>
-      <AbsoluteFill style={{background: 'black'}} data-comp="1">
+      <AbsoluteFill style={{background: (p as any).layerOnly ? 'transparent' : 'black'}} data-comp="1">
         {ffx.defs}
         <AbsoluteFill style={ffx.style}>
         {pres && <PresenterBg bg={pres.bg} color={pres.bgColor} show={pres.show} />}
-        {anyReveal(p) && (p.mainXf?.bg || 'black') !== 'black' && wrapP(
+        {/* layerOnly (bộ dựng LAI): chỉ vẽ lớp đồ hoạ trên nền trong suốt — video chính do FFmpeg ghép bên dưới */}
+        {!(p as any).layerOnly && anyReveal(p) && (p.mainXf?.bg || 'black') !== 'black' && wrapP(
           p.mainXf?.bg === 'blur' ? (
             <AbsoluteFill style={{...mainT, filter: `${filter || ''} blur(42px) brightness(0.62)`, transform: `${mainT.transform} scale(1.15)`}}>
               <MainVideo tail={tailOf(p)} fit={(p as any).mainFit} muteAt={(a) => segMuted(p, a)} src={p.videoSrc} segments={p.segments} volume={0} fx={p.transition} joinFx={p.joinFx} clips={p.clipBounds} noXf />
@@ -1638,7 +1643,7 @@ export const EditPlan: React.FC<PlanProps> = (p) => {
           // nền vẽ phủ cả khung (video chỉ có tiếng): tranh thủy mặc chuyển động nhẹ, nằm dưới chữ / ảnh minh họa
           <InkScape pos="full" palette={(S.style as any).backdrop.palette || 'color'} items={(S.style as any).backdrop.items} drift />
         ) : null}
-        {wrapP(
+        {!(p as any).layerOnly && wrapP(
           <AbsoluteFill style={(S.style as any).backdrop ? {...mainT, opacity: 0} : mainT /* có nền vẽ: video ẩn hình, vẫn giữ tiếng */}>
             <AbsoluteFill style={shotT}>
               <MainVideo tail={tailOf(p)} fit={(p as any).mainFit} muteAt={(a) => segMuted(p, a)} src={p.videoSrc} segments={p.segments} volume={p.videoVolume ?? 1} filter={filter} fx={p.transition} joinFx={p.joinFx} clips={p.clipBounds} segXf={p.segXf} keepBand={(p as any).keepBand} audAt={(a) => segAudOf(p, a)} />
@@ -1656,7 +1661,7 @@ export const EditPlan: React.FC<PlanProps> = (p) => {
             {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => <span key={c} style={{width: 18, height: 18, borderRadius: 9, background: c}} />)}
           </div>
         )}
-        {!all && !hasPerson && <ColorOverlay c={p.color} />}
+        {!all && !hasPerson && !(p as any).layerOnly && <ColorOverlay c={p.color} />}
         {behind.map((e, i) => (
           <ElSeq key={'s' + i} e={e} p={p} filter={all ? filter : undefined} />
         ))}

@@ -10,7 +10,7 @@ câu nào nữa, đọc đơn rồi làm luôn mục 2 → 3. Chỉ hỏi lại 
 - "Loại video: <loại>" → không phải Bất động sản thì KHÔNG dùng thẻ / câu chữ đặc thù BĐS (priceHook, "căn", "sổ hồng"…), tự chọn phong cách
   theo loại (tin tức → nhóm tin, review / sự kiện → năng động, vlog → chill, chia sẻ → podcast, thơ → thủy mặc). Nhãn các dòng thông
   tin đổi theo loại (vd "Tên quán / sản phẩm", "Địa chỉ", "Ưu đãi") — đọc theo nghĩa.
-- "Phong cách: <tên bộ>" → `./chay.sh phongcach.py chon "<du-an>" "<tên bộ>"` (đúng tên trong thư viện); "tự chọn" → tự chọn theo nội dung;
+- "Phong cách: <tên bộ>" → `./chay.sh phongcach.py chon "<du-an>" "<tên bộ>"` (đúng tên trong thư viện); "tự chọn" / bỏ trống → MẶC ĐỊNH ✨ AI tự sáng tạo (SANG-TAO.md);
   "AI tự sáng tạo" → `./chay.sh phongcach.py chon "<du-an>" _sangtao` rồi làm theo SANG-TAO.md (tự nghĩ phong cách riêng theo "Ý tưởng",
   được mượn từng mục của nhiều bộ, tự viết cảnh đồ hoạ cho 1–3 chỗ quan trọng);
   "theo video mẫu gửi kèm" → file có chữ "mau" trong tên (hoặc file gửi kèm khác loại với clip) là video mẫu → `_mau/`.
@@ -56,7 +56,7 @@ MỖI TIN CHỈ HỎI 1 CÂU, ngắn 1–2 dòng, chờ trả lời rồi mới 
 1. **Video gốc** (bắt buộc): "Gửi mình các clip nhé (theo thứ tự muốn ghép; clip nào lấy đoạn nào thì ghi kèm)."
    Nhận xong video thì cài công cụ (mục 2) ngay trong lượt đó rồi mới hỏi câu 2.
 2. **Brief**: "Video về gì? Gửi thông tin chính: tên dự án, giá, diện tích, vị trí, SĐT, câu kêu gọi… (không có thì nhắn 'bỏ qua')."
-3. **Phong cách**: "Tự chọn hợp nội dung (khuyên dùng) / gửi video tham chiếu / xem danh sách phong cách?" — "xem danh sách" →
+3. **Phong cách**: "✨ AI tự sáng tạo theo nội dung (khuyên dùng) / gửi video tham chiếu / xem danh sách phong cách?" — "xem danh sách" →
    `./chay.sh phongcach.py ds`, gửi gọn theo nhóm chủ đề.
 4. **Cảnh trám / tư liệu**: "Có ảnh/video minh họa không (phối cảnh, mặt bằng, sổ, tiện ích…)? Gửi kèm ghi chú dùng ở câu nào, hoặc 'không'."
 5. **Nhạc**: "Tự chọn theo phong cách / sôi động / chill nhẹ nhàng / sang trọng / không nhạc / gửi file?"
@@ -64,7 +64,7 @@ MỖI TIN CHỈ HỎI 1 CÂU, ngắn 1–2 dòng, chờ trả lời rồi mới 
    để dựng chữ + nhạc."
 7. **Khung hình**: "9:16 TikTok (khuyên dùng) / 4:5 Facebook / 1:1 / 16:9 YouTube?"
 Sau câu cuối: "Đủ rồi, mình làm luôn — xong gửi video + trang sửa, bạn khoá màn hình được." rồi làm mục 3.
-Họ nhắn "làm luôn" bất cứ lúc nào → dừng hỏi, còn lại dùng mặc định (tự chọn phong cách & nhạc, 9:16).
+Họ nhắn "làm luôn" bất cứ lúc nào → dừng hỏi, còn lại dùng mặc định (✨ AI tự sáng tạo, tự chọn nhạc, 9:16).
 Thiếu thông tin không bắt buộc → tự chọn cách an toàn, KHÔNG bịa giá / số liệu.
 
 ## 2. Cài công cụ (mỗi phiên 1 lần, ~1–3 phút)
@@ -91,7 +91,7 @@ gửi. Video nói về dự án cụ thể → ảnh THẬT của dự án tìm 
    `ffmpeg -i _work/ghep.mp4 -vf "fps=1/2,scale=120:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=16x5" -frames:v 1 /tmp/luoi.jpg`
    rồi xem ảnh để chọn cảnh.
 4. Phong cách: video tham chiếu → `./chay.sh style.py "<du-an>"` rồi làm mục "Video mẫu & PHONG CÁCH" của TAI-LIEU.md; tên bộ →
-   `./chay.sh phongcach.py chon "<du-an>" "<tên>"`; "tự chọn" → chọn theo bảng chủ đề trong TAI-LIEU.md;
+   `./chay.sh phongcach.py chon "<du-an>" "<tên>"`; không chọn / "tự chọn" → MẶC ĐỊNH ✨ AI tự sáng tạo (`phongcach.py tron` tự báo); "chọn bộ có sẵn" → chọn theo bảng chủ đề trong TAI-LIEU.md;
    "AI tự sáng tạo" (`phongcach.py tron` báo AI TỰ SÁNG TẠO) → làm theo SANG-TAO.md.
 5. Cắt: có lời → `./chay.sh cat_lang.py "<du-an>"` — tự cắt từ đệm (à, ừ, ờ… kể cả nói liền vào câu), lặng > 0,6s VÀ chỗ nói vấp /
    nói lại (cụm từ lặp lại ngay sau → bỏ lần nói trước). ĐỌC các dòng "nói lại / vấp" nó in: lần GIỮ (lần sau) phải trọn câu, nói tốt —

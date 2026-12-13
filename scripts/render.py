@@ -576,8 +576,36 @@ def _place(src: Path, dst: Path):
         shutil.copy2(src, dst)
 
 
+def _font_dung(plan: dict) -> set:
+    """mọi tên font plan / phong cách dùng (để tự cài font trong kho chưa có)"""
+    out = set()
+
+    def quet(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if isinstance(v, str) and (k in ("font", "heading") or k.lower().startswith("font")):
+                    out.add(v)
+                elif k == "fonts" and isinstance(v, list):
+                    out.update(x for x in v if isinstance(x, str))
+                else:
+                    quet(v)
+        elif isinstance(o, list):
+            for x in o:
+                quet(x)
+    quet(plan.get("elements"))
+    quet(plan.get("style"))
+    return out
+
+
 def build_props(folder: Path) -> dict:
     plan = build_plan(folder)
+    try:  # font trong kho 519 font Google chưa cài -> cài ngay (font_moi.dam_bao), cảnh AI nạp lại thư viện font
+        import font_moi
+        if font_moi.dam_bao(_font_dung(plan)):
+            import canh_ai
+            canh_ai.build_lib(quiet=True)
+    except Exception as e:  # noqa
+        print("[!] Tự cài font:", e)
     if plan["_missing"]:
         print("[!] Thiếu file minh họa, tạm bỏ qua: " + ", ".join(plan["_missing"]))
     # Remotion chỉ đọc file trong public/ -> copy video + ảnh/âm thanh vào public/jobs/<id>/
@@ -613,9 +641,44 @@ def build_props(folder: Path) -> dict:
         canh_ai.sync_lib(dst)
         return f"jobs/{jid}/{dst.name}"
 
+    def stage_fx(e):  # hiệu ứng Blender: thư mục khung fx/<tên> (+ fx.json) -> public/jobs/<id>/fx__<tên>/
+        src = (folder / e["fx"]).resolve()
+        try:
+            meta = json.loads((src / "fx.json").read_text(encoding="utf-8"))
+        except Exception:
+            print(f"[!] Hiệu ứng Blender thiếu {e['fx']}/fx.json — chưa dựng (blender_fx.py dung). Bỏ qua khối")
+            e["fxFrames"] = 0
+            return
+        ext = meta.get("ext", "webp")
+        dst = jdir / ("fx__" + e["fx"].strip("/").replace("/", "__"))
+        dst.mkdir(parents=True, exist_ok=True)
+        n = 0
+        for f in sorted(src.glob(f"[0-9][0-9][0-9][0-9].{ext}")):
+            _place(f, dst / f.name)
+            n += 1
+        e.update(fx=f"jobs/{jid}/{dst.name}", fxFrames=n, fxExt=ext, fxFps=meta.get("fps", 30), fxW=meta.get("w"), fxH=meta.get("h"))
+        if meta.get("screen") and not e.get("blend"):
+            e["blend"] = "screen"
+
+    # tiếng hiệu ứng có nhiều biến thể (public/sfx/<tên>~2.wav … — scripts/sfx_that.py): xoay vòng theo thứ tự xuất hiện
+    try:
+        _bien = {x["name"]: [x["name"], *x.get("bien", [])] for x in json.loads((ROOT / "public" / "sfx" / "sfx.json").read_text(encoding="utf-8"))
+                 if x.get("bien")}
+    except Exception:  # noqa
+        _bien = {}
+    _dem = {}
+    for e in sorted((x for x in plan["elements"] if x and isinstance(x.get("sfx"), str)), key=lambda x: x.get("start", 0)):
+        n = e["sfx"]
+        if n in _bien and not e.get("sfxCoDinh"):
+            k = _dem.get(n, 0)
+            _dem[n] = k + 1
+            e["sfx"] = _bien[n][k % len(_bien[n])]
+
     for e in plan["elements"]:
         if e.get("type") == "canhAI" and e.get("canh"):
             e["canh"] = stage_canh(e["canh"])
+        if e.get("type") == "blenderFx" and e.get("fx"):
+            stage_fx(e)
         if e.get("src"):
             e["src"] = stage(e["src"])
         if e.get("fillSrc"):

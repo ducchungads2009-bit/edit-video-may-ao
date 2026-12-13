@@ -561,7 +561,9 @@ def _hf_render(bundle: Path, page: Path, vid: Path, nw: int, opt: dict, env: dic
     """chạy hyperframes render; tự dừng nếu 150 giây không nhích khung nào (để dựng lại ít luồng hơn)"""
     hcmd = [*hf_bin(), "render", str(bundle), "-c", page.name, "-o", str(vid), "--workers", str(nw), "--fps", str(FPS), "--no-wait"]
     gpu = sys.platform == "darwin" and bool(opt.get("hardware-acceleration")) and os.environ.get("HF_GPU") != "0"
-    if gpu:  # Mac: mã hóa bằng chip Apple (VideoToolbox) như bản Remotion
+    if opt.get("format") in ("mov", "webm", "png-sequence"):  # lớp đồ hoạ trong suốt (bộ dựng LAI): không CRF / GPU
+        hcmd += ["--format", str(opt["format"])]
+    elif gpu:  # Mac: mã hóa bằng chip Apple (VideoToolbox) như bản Remotion
         hcmd += ["--gpu", "--video-bitrate", str(opt.get("video-bitrate") or "16M")]
     elif opt.get("video-bitrate") and not opt.get("crf"):
         hcmd += ["--crf", "16"]
@@ -659,7 +661,7 @@ def run(args, tien=None, span=(0.0, 1.0)):
             th = threading.Thread(target=_a, daemon=True)
             th.start()
         page = write_page(bundle, comp, props, "video", srv.url, scale)
-        vid = out.with_name("_hf_video.mp4")
+        vid = out.with_name("_hf_video" + (".mov" if opt.get("format") == "mov" else ".webm" if opt.get("format") == "webm" else ".mp4"))
         vid.unlink(missing_ok=True)
         nw = max(1, min(workers(), max(1, n // 15)))  # (bỏ --concurrency của Remotion: số đó tính cho Remotion)
         if os.environ.get("HF_LOW_MEM") == "0":
