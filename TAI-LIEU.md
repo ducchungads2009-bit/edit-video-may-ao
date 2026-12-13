@@ -909,12 +909,6 @@ vẽ, infographic số liệu, kết bài có nút gọi…): tự viết 1 cả
 - BỘ PHONG CÁCH CÓ CẢNH AI ĐI KÈM: Sang trọng màu nước · Art Deco vàng kim · Du lịch cổ điển · Bauhaus số liệu — `phongcach.py chon`
   in tên cảnh đi kèm; `phongcach.py xem "<bộ>"` in ghi-chu.md: cảnh nào cho mở / kết / giá / tiến độ / vị trí, data mẫu.
 
-### HIỆU ỨNG BLENDER — khối `blenderFx` (remotion/src/BlenderFx.tsx; cách làm: blender-fx/HUONG-DAN.md)
-`./chay.sh blender_fx.py ds | xem <tên> | cai | thu "<du-an>" <hiệu ứng> --ten <tên> --giay <s> --data '{…}' | dung … [--nhap]`
-→ `fx/<tên>/0001.webp…` + fx.json → `{"type":"blenderFx","start":…,"end":…,"fx":"fx/<tên>","z":35}` (hạt sáng tự `blend: screen`;
-thêm from, speed, loop, fit, fadeIn, fadeOut, opacity). Hiệu ứng: `chu-vo` (chữ 3D tan / vỡ — data: chu, font, dam, mau vang | vang-nhat |
-champagne | bac | chrome | ngoc-trai | #hex, day, vo, kieuVo no|sap|gio, manh, moiTruong), `hat-vang` (kieu roi | bung | bay-len),
-`nha-moc` (tang, kieu mai-ngoi|mai-bang, dem). Máy ảo không card đồ hoạ: chậm, dùng `--nhap`, hiệu ứng ngắn, chỉ khi thật đáng.
 ### FONT — kho 519 font Google có tiếng Việt (`remotion/fonts-kho.json`, `scripts/font_moi.py`)
 Đã cài sẵn ~40 font (`./chay.sh phongcach.py fonts`). Font khác trong kho: ghi tên vào plan / phong cách là render TỰ CÀI (registry.npmjs.org).
 `font_moi.py tim [từ] --loai serif|sans|display|script` · `font_moi.py mau "<Tên>"` (ảnh mẫu, xem dấu) · `font_moi.py lay "<Tên>"`.

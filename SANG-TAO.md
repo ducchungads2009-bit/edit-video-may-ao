@@ -50,10 +50,6 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
   lấy cảm hứng từ thư viện 104 mẫu (`canh_ai.py ds --tim "<từ>"`) hoặc nghĩ mới theo đề bài thiết kế; chữ trong cảnh dùng font của
   phong cách. Xem thử bằng `canh_ai.py thu` trước khi đưa vào plan. Cảnh ≤ 6s, không thay ảnh thật của dự án.
 - Không cần mọi thứ đều lạ: một ý tưởng rõ + làm kỹ tốt hơn nhồi nhiều kiểu.
-- HIỆU ỨNG BLENDER (blender-fx/HUONG-DAN.md, khối `blenderFx`): chữ 3D kim loại / serif tan thành bụi (`chu-vo`), bụi vàng bokeh /
-  nổ hạt sáng (`hat-vang`), mô hình nhà tự lắp ráp (`nha-moc`). TRÊN MÁY ẢO: Blender chạy bằng CPU (không card đồ hoạ) — chậm
-  (~5–15 giây / khung): chỉ dùng khi thật cần, hiệu ứng ≤ 2,5 giây, dựng bằng `--nhap` (nửa độ phân giải); còn lại ưu tiên cảnh AI /
-  chữ 3D (text3dPro). Cài: `./chay.sh blender_fx.py cai` (tải ~400MB từ download.blender.org, chỉ máy x86_64).
 - FONT KHÔNG BÓ TRONG DANH SÁCH: kho 519 font Google có tiếng Việt (`remotion/fonts-kho.json`). Ghi tên font nào trong kho vào plan /
   phong cách → `render.py` TỰ CÀI lúc xuất (cần mạng tới registry.npmjs.org). Tìm: `./chay.sh font_moi.py tim [từ] --loai serif|sans|display|script`;
   xem dáng chữ trước: `./chay.sh font_moi.py mau "<Tên>"` → `_cache/font-mau.jpg` (XEM ẢNH: có font đủ dấu nhưng đặt dấu lệch —
@@ -71,7 +67,7 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
   + 1 grotesk gọn cho chữ nhỏ in hoa giãn chữ (Hanken Grotesk, Geologica, Archivo, Space Grotesk, Onest, Epilogue) + tối đa 1 viết tay
   cho 1–2 chữ (Moon Dance, Birthstone, Hurricane, Imperial Script). Chênh cỡ chữ lớn / nhỏ ≥ 3 lần.
 - Số liệu: font có số hiện đại. Cormorant / Playfair (bản cũ) số kiểu cổ ("10" như "ıo") → số dùng font khác.
-- Chữ 3D / Blender theo ĐÚNG font và độ dày của phong cách (serif mảnh, màu champagne / vàng nhạt cho sang trọng); khối vàng đậm
+- Chữ 3D (text3dPro) theo ĐÚNG font và độ dày của phong cách (serif mảnh, màu champagne / vàng nhạt cho sang trọng); khối vàng đậm
   Montserrat chỉ hợp video mở bán sôi động.
 
 ## 4b. Có mạng / không có mạng
@@ -84,7 +80,7 @@ CHẠY TRƯỚC: `./chay.sh dao_dien.py "<du-an>"` → `_work/dao-dien.md`: tác
 kêu gọi…), TỪ ĐƯỢC NHẤN GIỌNG (to + cao + kéo dài, có mốc giây), chỗ ngắt để cắt. Bản nháp — sửa theo ý tưởng, chép bảng vào ghi-chu.md.
 Video có người nói: `./chay.sh dao_dien.py "<du-an>" --zoom` tự thêm zoom giật / êm (theo phong cách) ở các từ nhấn mạnh nhất (cách ≥ 4s,
 tối đa 6), cùng `canh_co.py` (đổi cỡ cảnh toàn–trung–cận ở chỗ ngắt câu).
-Luật nhịp: đỉnh hiệu ứng đúng chữ khoá (không ở đầu câu); sau khoảnh khắc mạnh 2–4s "thở"; mỗi kỹ thuật mạnh (vỡ, nổ, 3D bay) ≤ 1–2 lần
+Luật nhịp: đỉnh hiệu ứng đúng chữ khoá (không ở đầu câu); sau khoảnh khắc mạnh 2–4s "thở"; mỗi kỹ thuật mạnh (nổ hạt, 3D bay, zoom giật) ≤ 1–2 lần
 / video; hiệu ứng mạnh nào cũng có tiếng đi kèm (thư viện tiếng thật CC0, mỗi tên có biến thể `~2`, `~3` — render tự xoay vòng; tên mới:
 vo-kinh, bass-drop, reverse, thud, coin).
 
