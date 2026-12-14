@@ -470,7 +470,7 @@ def check_scene(folder: Path, rel: str, block: dict = None, run_browser=True) ->
                        f"tăng duration của cảnh hoặc rút ngắn khối")
     if run_browser and not errs:
         iss, err = font_check(d, data=(block or {}).get("data"))
-        if err:
+        if err and "không thấy trình duyệt" not in str(err):  # máy ảo không có Chrome: bỏ qua (máy thật kiểm lúc dựng)
             out.append(f"{tag}: không kiểm được font ({err})")
         for i in iss:
             out.append(f"{tag} giây {i.get('t', 0):.1f}: FONT — {VI_KIND.get(i['kind'], i['kind'])}: “{i.get('text', '')}” "

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- CẢNH DỰNG SẴN "chuyen-canh" — CHUYỂN CẢNH ĐỒ HOẠ che kín khung đúng điểm nối (kiểu CapCut / After Effects), nền trong suốt.
+     Đặt khối GIỮA điểm nối: start = điểm nối − dài/2, end = điểm nối + dài/2 (dài 0,6–1,2s). Giữa khối = che kín 100%.
+     data:
+       kieu   xe-cheo (3 dải chéo quét qua) | mo-tron (vòng tròn nở ra che rồi khoét lỗ mở cảnh mới) | rem (rèm dọc sập xuống rồi rút lên)
+              | truot (khối màu trượt ngang — CHƯA kiểm kỹ, ưu tiên 3 kiểu trên)
+       mau    ["#0F356E", "#14B8A6", "#F5C96B"]   màu chính (che kín) + 2 màu phụ (dải đi trước / viền)
+       huong  trai | phai | len | xuong   hướng quét (mặc định phai: từ phải sang trái)
+       x, y   tâm vòng tròn (mo-tron, px khung 1080×1920) — mặc định giữa khung
+       giu    giây giữ che kín ở giữa (0.07) — tăng lên 0.4–0.6 nếu có chữ
+       chu    chữ hiện giữa lúc che kín (vd "02") — CHƯA chạy đúng, đừng dùng
+       so     số dải / số rèm (xe-cheo 3, rem 6) -->
+<link rel="stylesheet" href="./lib/fonts/fonts.css" />
+<script src="./lib/runtime/scene.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:transparent; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  .p { position:absolute; will-change:transform; }
+  #chu { position:absolute; left:0; right:0; top:50%; text-align:center; transform:translateY(-50%); white-space:pre; line-height:1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-fps="30" data-width="1080" data-height="1920"></div>
+<script>
+  const C = window.CANH, D = C.data || {}, ST = C.style || {};
+  const { prog, ease, lerp } = VideoScene;
+  const DUR = Math.max(0.3, Number(C.dur) || 0.8);
+  document.getElementById('root').dataset.duration = DUR;
+  const kieu = D.kieu || 'xe-cheo';
+  const MAU = Array.isArray(D.mau) && D.mau.length ? D.mau : ['#0F356E', ST.accent || '#14B8A6', (ST.text || {}).hlColor || '#F5C96B'];
+  const M0 = MAU[0], M1 = MAU[1] || MAU[0], M2 = MAU[2] || MAU[1] || MAU[0];
+  const GIU = Math.min(DUR * 0.6, Math.max(0, Number(D.giu ?? 0.07)));
+  const MID = DUR / 2, A = MID - GIU / 2, B = MID + GIU / 2;   // [A, B] = che kín hoàn toàn
+  const W = 1080, H = 1920;
+  const huong = D.huong || 'phai';
+  const root = document.getElementById('root');
+  const mk = (cls, css) => { const e = document.createElement('div'); e.className = cls; Object.assign(e.style, css); root.appendChild(e); return e; };
+  let parts = [], chu = null;
+  // vào: 0 -> 1 trên [0, A]; ra: 0 -> 1 trên [B, DUR]
+  const vao = (t, d = 0, len = 1) => ease.inOutCubic(prog(t, d * A, Math.max(0.001, A * len)));
+  const ra = (t, d = 0, len = 1) => ease.inOutCubic(prog(t, B + d * (DUR - B), Math.max(0.001, (DUR - B) * len)));
+
+  VideoScene.define({
+    duration: DUR, fps: 30, width: W, height: H,
+    async setup() {
+      const so = Math.max(1, Number(D.so) || (kieu === 'rem' ? 6 : 3));
+      if (kieu === 'xe-cheo') {
+        // các dải xoay 18°, to hơn khung chéo; dải cuối (màu chính) phủ kín
+        const cols = [M2, M1, M0].slice(-so);
+        cols.forEach((c, i) => parts.push(mk('p', {left: '-900px', top: '-700px', width: '2900px', height: '3300px', background: c, transformOrigin: '50% 50%'})));
+      } else if (kieu === 'rem') {
+        const w = W / so;
+        for (let i = 0; i < so; i++) parts.push(mk('p', {left: (i * w - 1) + 'px', top: 0, width: (w + 2) + 'px', height: H + 'px', background: i % 2 ? M0 : M0, transformOrigin: '50% 0%',
+          boxShadow: `inset 0 -10px 0 ${M1}`}));
+      } else if (kieu === 'mo-tron') {
+        parts.push(mk('p', {left: 0, top: 0, width: W + 'px', height: H + 'px', background: M1}));   // vòng màu phụ đi trước
+        parts.push(mk('p', {left: 0, top: 0, width: W + 'px', height: H + 'px', background: M0}));
+      } else { // truot
+        parts.push(mk('p', {left: 0, top: 0, width: W + 'px', height: H + 'px', background: M0}));
+        parts.push(mk('p', {left: 0, top: 0, width: '26px', height: H + 'px', background: M2, boxShadow: `0 0 40px ${M2}`}));
+      }
+      if (D.chu) {
+        chu = mk('', {});
+        chu.id = 'chu';
+        chu.textContent = D.chu;
+        Object.assign(chu.style, {fontFamily: `'${D.font || ST.heading || 'Fraunces'}',serif`, fontSize: (D.co || 150) + 'px', color: D.mauChu || '#FFFFFF', fontWeight: 600, opacity: 0});
+      }
+    },
+    render(t) {
+      const R = Math.hypot(W, H) * 0.55;
+      const sgn = huong === 'trai' || huong === 'xuong' ? -1 : 1;
+      const doc = huong === 'len' || huong === 'xuong';
+      if (kieu === 'xe-cheo') {
+        const n = parts.length, L = 3000;
+        parts.forEach((p, i) => {
+          const d = (n - 1 - i) * 0.16;                       // dải màu phụ đi trước, màu chính sau cùng
+          const kIn = vao(t, i * 0.14, 1 - i * 0.14), kOut = ra(t, d * 0.6, 1 - d * 0.6);
+          const off = (1 - kIn) * L - kOut * L;               // L -> 0 (che) -> -L (đi qua)
+          p.style.transform = doc ? `translateY(${sgn * off}px) rotate(-18deg)` : `translateX(${sgn * off}px) rotate(-18deg)`;
+        });
+      } else if (kieu === 'rem') {
+        const n = parts.length;
+        parts.forEach((p, i) => {
+          const j = sgn > 0 ? i : n - 1 - i;
+          const kIn = vao(t, j / n * 0.5, 1 - 0.5), kOut = ra(t, j / n * 0.5, 1 - 0.5);
+          p.style.transformOrigin = kOut > 0 ? '50% 100%' : '50% 0%';
+          p.style.transform = `scaleY(${kOut > 0 ? 1 - kOut : kIn})`;
+        });
+      } else if (kieu === 'mo-tron') {
+        const x = D.x ?? W / 2, y = D.y ?? H / 2;
+        const k1 = vao(t, 0, 0.85), k0 = vao(t, 0.15, 0.85), o = ra(t, 0, 1);
+        const Rf = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 4;
+        parts[0].style.clipPath = `circle(${k1 * Rf}px at ${x}px ${y}px)`;
+        parts[0].style.opacity = o > 0 ? 1 - o : 1;
+        // màu chính: nở che kín, rồi khoét lỗ tròn từ tâm mở ra cảnh mới
+        parts[1].style.clipPath = `circle(${k0 * Rf}px at ${x}px ${y}px)`;
+        const hole = o * Rf;
+        parts[1].style.webkitMaskImage = parts[1].style.maskImage = hole > 2 ? `radial-gradient(circle at ${x}px ${y}px, transparent ${hole}px, #000 ${hole + 1.5}px)` : 'none';
+        if (hole > 2) parts[0].style.clipPath = 'circle(0px at 0 0)';
+      } else { // truot
+        const kIn = vao(t, 0, 1), kOut = ra(t, 0, 1);
+        const span = doc ? H : W;
+        const pos = (1 - kIn) * span - kOut * span;           // span -> 0 -> -span
+        parts[0].style.transform = doc ? `translateY(${sgn * pos}px)` : `translateX(${sgn * pos}px)`;
+        const edge = sgn > 0 ? pos - 13 : -pos + span - 13;   // vạch sáng ở mép đi đầu
+        parts[1].style.transform = `translateX(${edge}px)`;
+        parts[1].style.opacity = !doc && ((kIn > 0.01 && kIn < 0.999) || (kOut > 0.001 && kOut < 0.99)) ? 1 : 0;
+      }
+      if (chu) {
+        const k = ease.outCubic(prog(t, A - 0.05, 0.18)) * (1 - ease.inCubic(prog(t, B - 0.06, 0.12)));
+        chu.style.opacity = k;
+        chu.style.transform = `translateY(-50%) scale(${lerp(0.9, 1, k)})`;
+      }
+    },
+  });
+</script>
+</body>
+</html>

@@ -263,7 +263,9 @@ def trans_len(src: Path, tr: dict) -> dict:
     sp = _span(act, 0.5 * FPS, max(1.0, float(np.median(act)) * 2.5, act.max() * 0.15))
     if not sp:
         return None
-    return {"t": round(t, 2), "kieu": tr.get("kieu"), "dai_ms": round((sp[1] - sp[0] + 1) / FPS * 1000)}
+    a = max(0, t - 0.5) + sp[0] / FPS
+    return {"t": round(t, 2), "kieu": tr.get("kieu"), "dai_ms": round((sp[1] - sp[0] + 1) / FPS * 1000),
+            "giua": round(a + (sp[1] - sp[0] + 1) / FPS / 2, 3), "anh": tr.get("anh")}
 
 
 # ---------------------------------------------------------------- dải khung minh hoạ
@@ -437,6 +439,14 @@ def _md(pdir: Path, r: dict, src: Path):
     t = g.get("chuyenCanh")
     if t:
         L += ["## Chuyển cảnh (không tính cắt thẳng)", "", f"- {t['so']} lần, dài trung vị **{t['dai_ms_trungVi']} ms**", ""]
+    if r.get("chuyenCanh"):
+        L += ["## HỌC CHUYỂN CẢNH → file mô tả (noi-mau/HUONG-DAN.md mục \"Học từ video mẫu\")", "",
+              "Mỗi chuyển cảnh lạ / đặc trưng (không phải mờ chồng thường): tách → viết `_mau/noi/<tên>.json` → `thu` so với gốc, lặp tới khi",
+              "hình khác ≤ ~3% (A/B là ảnh tĩnh nên cảnh tự chuyển động của clip vẫn còn khác). Lưu bộ phong cách thì các file này đi kèm bộ.", ""]
+        for k, c in enumerate(r["chuyenCanh"], 1):
+            L.append(f"{k}. giây {c['t']} — máy đoán '{c.get('kieu')}', dài ~{c['dai_ms']} ms:\n"
+                     f"   `python scripts/hoc_noi.py tach \"_mau/{src.name}\" {c.get('giua', c['t'])} \"_hoc/noi-{k}\" --dai {c['dai_ms'] / 1000:.2f}`")
+        L.append("")
     s = g.get("style")
     if s:
         L += ["## Gợi ý ghi vào bộ phong cách (phong-cach.json)", "", "```json", json.dumps({"style": {"text": s.get("text"), "motion": s.get("motion"),

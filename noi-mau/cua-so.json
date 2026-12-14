@@ -1,0 +1,59 @@
+{
+ "mo_ta": "Mở cửa sổ: cảnh mới lộ qua khung chữ nhật mở rộng từ giữa, cảnh cũ nhích lại gần (nhìn ra view, giới thiệu không gian)",
+ "dur": 0.7,
+ "ra": [
+  [
+   0,
+   {}
+  ],
+  [
+   1,
+   {
+    "sc": 1.08,
+    "by": 4
+   },
+   "io"
+  ]
+ ],
+ "vao": [
+  [
+   0,
+   {
+    "sc": 1.25
+   }
+  ],
+  [
+   1,
+   {},
+   "out"
+  ]
+ ],
+ "mat": {
+  "hinh": "chu-nhat",
+  "kf": [
+   [
+    0,
+    {
+     "w": 0.02,
+     "h": 0.3
+    }
+   ],
+   [
+    0.45,
+    {
+     "w": 0.62,
+     "h": 0.42
+    },
+    "out"
+   ],
+   [
+    1,
+    {
+     "w": 1.05,
+     "h": 1.05
+    },
+    "io"
+   ]
+  ]
+ }
+}

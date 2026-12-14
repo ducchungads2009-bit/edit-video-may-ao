@@ -15,7 +15,7 @@ thanh toán động, sa bàn vẽ tay, tranh màu nước tự vẽ, infographic
   màu (hex), font, bố cục theo % khung, nhịp theo giây, cách dựng bằng code, mục "Tự kiểm" — dựng theo đúng bản mô tả, ô nội dung
   lấy từ brief (không chép ví dụ trong bản mô tả, không bịa số).
 
-- TRƯỚC KHI TỰ VIẾT: xem 10 cảnh dựng sẵn `canh_ai.py san` (chu-tap-chi — hệ chữ tạp chí thay nhãn chip, mau-nuoc, art-deco,
+- TRƯỚC KHI TỰ VIẾT: xem 11 cảnh dựng sẵn `canh_ai.py san` (chu-tap-chi — hệ chữ tạp chí thay nhãn chip, chuyen-canh — chuyển cảnh đồ hoạ che kín điểm nối, mau-nuoc, art-deco,
   du-lich, bauhaus, the-tin-rao, bieu-do-vay, tuyen-tien-ich, tin-nhan, terminal) — đủ thì chỉ chép (`--san`) và đổi `data`. Cảnh dựng sẵn cũng là ví dụ mẫu để viết cảnh mới.
 
 ## 1. Quy trình

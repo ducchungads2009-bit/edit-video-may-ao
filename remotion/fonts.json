@@ -407,5 +407,14 @@
    400
   ],
   "note": "bút lông nghiêng phóng khoáng — tên dự án, cảm xúc"
+ },
+ {
+  "id": "gideon-roman",
+  "family": "Gideon Roman",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
  }
 ]

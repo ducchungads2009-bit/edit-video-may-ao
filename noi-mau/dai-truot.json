@@ -1,0 +1,23 @@
+{
+ "mo_ta": "Dải ngang trượt: cảnh mới vào từng dải ngang lệch nhịp từ phải sang (dao: true đảo thứ tự dải)",
+ "dur": 0.6,
+ "vao": [
+  [
+   0,
+   {
+    "tx": 1,
+    "bx": 40
+   }
+  ],
+  [
+   1,
+   {},
+   "out5"
+  ]
+ ],
+ "manh": {
+  "so": 8,
+  "huong": "ngang",
+  "tre": 0.45
+ }
+}
