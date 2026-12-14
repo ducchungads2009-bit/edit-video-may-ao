@@ -45,6 +45,8 @@ EXTRA = [("Space Grotesk", "space-grotesk", "sans"), ("Manrope", "manrope", "san
          ("VT323", "vt323", "mono"), ("IBM Plex Mono", "ibm-plex-mono", "mono"), ("JetBrains Mono", "jetbrains-mono", "mono"),
          ("Alfa Slab One", "alfa-slab-one", "display"), ("Bangers", "bangers", "display"), ("Grenze Gotisch", "grenze-gotisch", "display"),
          ("Mali", "mali", "hand"), ("Lora", "lora", "serif")]
+GSAP_PLUGINS = ("SplitText", "ScrambleTextPlugin", "TextPlugin", "DrawSVGPlugin", "MorphSVGPlugin", "MotionPathPlugin", "CustomEase",
+                "CustomBounce", "CustomWiggle", "EasePack", "Physics2DPlugin", "PhysicsPropsPlugin")
 GENERIC = {"serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace",
            "emoji", "math", "inherit", "initial", "unset", "revert"}
 BDS = re.compile(r"(bất động sản|(?<!tận )nhà(?! hàng)|căn hộ|biệt thự|villa|vay mua nhà|xây dựng|nội thất|kiến trúc|resort|homestay|môi giới)", re.I)
@@ -72,6 +74,11 @@ def build_lib(quiet=False) -> Path:
                       (NM / "three" / "build" / "three.core.js", "three.core.js")):
         if src.exists():
             shutil.copy2(src, vd / name)
+    for pl in GSAP_PLUGINS:  # plugin GSAP (miễn phí từ 3.13): ./lib/vendor/gsap/<Tên>.min.js — cách dùng: canh-ai/HUONG-DAN.md mục GSAP
+        src = NM / "gsap" / "dist" / f"{pl}.min.js"
+        if src.exists():
+            (vd / "gsap").mkdir(exist_ok=True)
+            shutil.copy2(src, vd / "gsap" / f"{pl}.min.js")
     fd = LIB / "fonts"
     (fd / "files").mkdir(parents=True, exist_ok=True)
     css, meta, nfile = [], [], 0

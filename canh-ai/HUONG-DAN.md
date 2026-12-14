@@ -84,9 +84,55 @@ thanh toán động, sa bàn vẽ tay, tranh màu nước tự vẽ, infographic
   ```
   Đừng gọi `r()` trong render(t): số ra sẽ phụ thuộc thứ tự seek.
 - Tiện ích: `VideoScene.prog(t, start, dur)` → 0..1; `VideoScene.ease.outCubic/inOutCubic/outBack/outExpo/linear`; `VideoScene.lerp(a,b,k)`; `VideoScene.fmtNum(n, '.')` → `1.234.567`.
-- GSAP (`./lib/vendor/gsap.min.js`, không bắt buộc nạp): được dùng timeline riêng nhưng phải `paused: true` và trong `render(t)` gọi `myTl.seek(t)`. Đơn giản nhất: tự tính trong render.
+- GSAP — xem mục 3b (chuyển động chữ / SVG đẹp hơn tự tính tay, nên dùng cho chữ động, nét vẽ, biến hình).
 - Canvas: `clearRect` đầu mỗi render. WebGL/Three: `new THREE.WebGLRenderer({ canvas, antialias:true, preserveDrawingBuffer:true })`, gọi `renderer.render(scene, camera)` trong render(t).
 - Shader: truyền `uTime = t` qua uniform, không dùng đồng hồ.
+
+## 3b. GSAP + plugin (miễn phí, có sẵn offline)
+Lõi `./lib/vendor/gsap.min.js` + plugin ở `./lib/vendor/gsap/<Tên>.min.js`: **SplitText** (tách ký tự / từ / dòng), **ScrambleTextPlugin**
+(chữ xáo rồi hiện), **TextPlugin** (gõ chữ), **DrawSVGPlugin** (nét tự vẽ), **MorphSVGPlugin** (hình biến hình), **MotionPathPlugin**
+(chạy theo đường cong), **CustomEase / CustomBounce / CustomWiggle / EasePack** (đường cong chuyển động riêng, nảy, rung),
+**Physics2DPlugin / PhysicsPropsPlugin** (rơi, văng theo trọng lực). Nạp thêm sau lõi, rồi `gsap.registerPlugin(...)`.
+
+LUẬT (để tua khung nào cũng đúng): dựng MỘT timeline `paused: true` trong `setup()` (sau khi font sẵn — SplitText đo chữ),
+`render(t)` CHỈ gọi `tl.seek(t)` (hoặc `tl.seek(Math.min(t, tl.duration()))`). Không dùng `gsap.to` chạy tự do, `repeat: -1` chạy
+theo đồng hồ, `ScrollTrigger`, `Draggable`, `Observer`, `GSDevTools`. Ngẫu nhiên trong tween (`random()`, `stagger.from: "random"`)
+được — giá trị cố định lúc tạo timeline. Plugin vật lý: dùng trong timeline (tính sẵn theo thời gian), không cộng dồn qua khung.
+```html
+<script src="./lib/vendor/gsap.min.js"></script>
+<script src="./lib/vendor/gsap/SplitText.min.js"></script>
+<script src="./lib/vendor/gsap/ScrambleTextPlugin.min.js"></script>
+<script src="./lib/vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="./lib/vendor/gsap/MorphSVGPlugin.min.js"></script>
+<script src="./lib/runtime/scene.js"></script>
+...
+<script>
+  gsap.registerPlugin(SplitText, ScrambleTextPlugin, DrawSVGPlugin, MorphSVGPlugin);
+  let tl;
+  VideoScene.define({
+    duration: 5, fps: 30, width: 1080, height: 1920,
+    async setup() {
+      await VideoScene.fontsReady();
+      tl = gsap.timeline({ paused: true });
+      // 1) chữ bật từng ký tự (mặt nạ theo dòng)
+      const sp = SplitText.create('#tieuDe', { type: 'lines,chars', mask: 'lines' });
+      tl.from(sp.chars, { yPercent: 110, rotate: 8, duration: 0.7, ease: 'expo.out', stagger: 0.025 }, 0.1);
+      // 2) chữ xáo rồi hiện (giữ đúng dấu tiếng Việt: chars là bộ ký tự để xáo)
+      tl.to('#nhan', { duration: 0.9, scrambleText: { text: 'CĂN HỘ VIEW BIỂN', chars: 'upperCase', speed: 0.6 } }, 0.5);
+      // 3) đường kẻ tự vẽ + biểu tượng biến hình
+      tl.from('#duongKe', { drawSVG: '0%', duration: 0.8, ease: 'power2.inOut' }, 0.3);
+      tl.to('#hinhA', { morphSVG: '#hinhB', duration: 0.8, ease: 'power3.inOut' }, 2.0);
+      // 4) ra: lật ngược
+      tl.to(sp.chars, { yPercent: -110, duration: 0.4, ease: 'power2.in', stagger: 0.012 }, 4.4);
+    },
+    render(t) { tl && tl.seek(Math.min(t, tl.duration())); },
+  });
+</script>
+```
+- SplitText + tiếng Việt: tách `chars` giữ nguyên ký tự có dấu (ký tự tổ hợp sẵn) — xem `_thu.jpg` để chắc dấu không bị tách rời.
+  Chữ có thẻ con (`<em>`) vẫn tách được (giữ thẻ).
+- ScrambleText: `chars` chỉ là ký tự dùng lúc xáo; chữ cuối cùng là `text` — đủ dấu.
+- Cảnh dựng sẵn dùng GSAP làm ví dụ: `chu-tap-chi` (`data.tach`: `ky-tu` | `tu` — tiêu đề hiện từng ký tự / từ bằng SplitText).
 
 ## 4. Font (đủ dấu tiếng Việt)
 CHỈ dùng các họ font dưới đây (nằm trong `./lib/fonts/fonts.css`, subset tiếng Việt thật). Soát báo lỗi cảnh khai báo font ngoài

@@ -18,8 +18,11 @@
        mau    màu chữ chính (#FFFFFF)   nhan: màu nhấn (#E8C57E)
        fontChinh / fontPhu / fontNho   (mặc định: heading của phong cách / "Noto Serif Display", "Noto Serif Display" nghiêng, "Hanken Grotesk")
        vao    giây bắt đầu hiện (0.05)   ra: thời gian biến mất ở cuối (0.35; 0 = không ẩn)
-       bong   độ đậm bóng chữ 0–1 (0.45) — đọc rõ trên nền sáng -->
+       bong   độ đậm bóng chữ 0–1 (0.45) — đọc rõ trên nền sáng
+       tach   ky-tu (mặc định: tiêu đề bật từng ký tự — GSAP SplitText) | tu (từng từ) | "" (cả dòng trượt lên như cũ) -->
 <link rel="stylesheet" href="./lib/fonts/fonts.css" />
+<script src="./lib/vendor/gsap.min.js"></script>
+<script src="./lib/vendor/gsap/SplitText.min.js"></script>
 <script src="./lib/runtime/scene.js"></script>
 <style>
   html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:transparent; }
@@ -58,14 +61,15 @@
   const LINES = [];   // [{el, t0}] mặt nạ trượt
   const mk = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; return e; };
   const addLines = (box, text, cls, css, t0, gap) => {
-    String(text).split('\n').forEach((s, i) => {
+    String(text).normalize('NFC').split('\n').forEach((s, i) => {
       const ln = mk('span', 'ln ' + cls, css);
       const inner = mk('span', '', {}, cls.includes('chinh') ? md(s) : esc(s));
       ln.appendChild(inner); box.appendChild(ln);
       LINES.push({el: inner, t0: t0 + i * gap});
     });
   };
-  let blk, rule, num, gocs = [], doc;
+  let blk, rule, num, gocs = [], doc, TL = null;
+  const TACH = D.tach ?? 'ky-tu';
 
   VideoScene.define({
     duration: DUR, fps: 30, width: 1080, height: 1920,
@@ -113,6 +117,20 @@
         if (kieu === 'goc') for (let i = 0; i < 4; i++) { const g = mk('div', 'gocL', {borderColor: NHAN}); root.appendChild(g); gocs.push(g); }
       }
       try { await document.fonts.ready; } catch (e) {}
+      // tiêu đề hiện từng ký tự / từ (GSAP SplitText) — 1 timeline dừng sẵn, render(t) chỉ tua tới t
+      if (TACH && window.gsap && window.SplitText && kieu !== 'chu-to') {
+        gsap.registerPlugin(SplitText);
+        TL = gsap.timeline({paused: true});
+        for (const L of LINES) {
+          if (!L.el.parentElement.classList.contains('chinh')) continue;
+          const sp = SplitText.create(L.el, {type: TACH === 'tu' ? 'words' : 'chars'});
+          const parts = TACH === 'tu' ? sp.words : sp.chars;
+          TL.fromTo(parts, {yPercent: 118, rotate: TACH === 'tu' ? 3 : 7, opacity: 0},
+            {yPercent: 0, rotate: 0, opacity: 1, duration: 0.8 * SP, ease: 'expo.out', stagger: (TACH === 'tu' ? 0.07 : 0.024) * SP},
+            VAO + (L.t0 - VAO) * SP);
+          L.split = true;
+        }
+      }
       // vị trí khối
       if (kieu !== 'doc') {
         const w = blk.offsetWidth, h = blk.offsetHeight;
@@ -132,7 +150,9 @@
     render(t) {
       const out = RA > 0 ? ease.inCubic(prog(t, DUR - RA, RA)) : 0;
       // từng dòng trượt lên từ sau mặt nạ, ra thì trượt tiếp lên
+      if (TL) TL.seek(Math.min(t, TL.duration()));
       for (const L of LINES) {
+        if (L.split) { L.el.style.transform = `translateY(${-out * 108}%)`; continue; }
         const k = ease.outExpo(prog(t, VAO + (L.t0 - VAO) * SP, 0.7 * SP));
         L.el.style.transform = `translateY(${lerp(108, 0, k) - out * 108}%)`;
       }
