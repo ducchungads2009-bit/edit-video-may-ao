@@ -75,6 +75,21 @@ Xem `.mang.json` (cai-may-ao.sh ghi). Phong cách tự sáng tạo KHÔNG cần 
 Mạng "co" → được thêm ảnh địa danh / ảnh dự án / bản đồ nếu hợp ý tưởng. Mạng "khong" → dựng hoàn toàn bằng clip + đồ hoạ tự vẽ (cảnh AI
 vẽ minh hoạ thay ảnh stock, nhãn chữ thay bản đồ); không dừng hỏi, ghi vào báo cáo những gì đã thay.
 
+## 4d. CHUYỂN CẢNH ĐỒ HOẠ (cảnh dựng sẵn `chuyen-canh`)
+Điểm nối lớn (đổi bối cảnh, đổi clip, sang phần mới) không chỉ mờ chồng: chép `./chay.sh canh_ai.py moi "<folder>" cc --san chuyen-canh`,
+đặt khối GIỮA điểm nối (start = điểm nối − 0,4; end = điểm nối + 0,4; z 40; fadeIn 0, fadeOut 0) — giữa khối che kín 100%:
+`{"type":"canhAI","canh":"canh/cc","start":10.06,"end":10.86,"z":40,"fadeIn":0,"fadeOut":0,"sfx":"whoosh-manh","data":{"kieu":"xe-cheo","mau":["<màu chính>","<phụ>","<nhấn>"]}}`
+Kiểu: `xe-cheo` (3 dải chéo quét qua — năng động) · `mo-tron` (đốm nở thành vòng tròn che rồi khoét lỗ mở cảnh — "x","y" = tâm, đặt ở chỗ
+tay bấm / vật chính) · `rem` (rèm dọc sập rồi rút). Màu theo bảng màu phong cách. Tối đa 2–3 lần / video, chỉ ở điểm nối quan trọng;
+chỗ cắt nhanh liền nhau thì `"cutFx": "bump"` (zoom giật). Chuyển cảnh đã có tiếng → bỏ sfx của khối hiện cùng lúc (soat báo "sát nhau").
+CHUYỂN CẢNH BẰNG CHÍNH HÌNH giữa 2 ảnh/video trám (broll) liền nhau — không màn che, 2 cảnh tự chuyển động / bị mặt nạ / chia dải /
+chớp để nối vào nhau. Mỗi kiểu là 1 FILE MÔ TẢ JSON. **AI PHẢI TỰ SÁNG TẠO 1–3 kiểu riêng cho mỗi video** trong `<dự án>/noi/<tên>.json`,
+nghĩ từ nội dung + phong cách (biển → sóng / chân trời, kiến trúc → cửa sổ / rèm, sang → lỗ tròn chậm + chớp vàng, sale → dải nhanh…),
+cộng thêm mẫu ở `noi-mau/` (zoom-xuyen, lia, xoay, day-len, cua-so, mo-tron, rem-sap, dai-truot, chop-sang, thoi-xoay).
+Đọc `noi-mau/HUONG-DAN.md` TRƯỚC khi viết. Ghi ở broll ĐẾN `"noi": "<tên>"` (`"noiDur"` giây; broll trước kết thúc đúng lúc broll này
+bắt đầu, cùng z). Kiểm tra mỗi kiểu mới bằng `./chay.sh render.py "<folder>" --check` ở t−0,2 / t / t+0,2 (dựng thử nhanh không cần Chrome: `./chay.sh hoc_noi.py ve <tên> a.png b.png thu.mp4`). Kèm sfx hợp chuyển động ở broll đến.
+Video montage cảnh trám (kiểu Vịnh Ngọc): 3–5 điểm nối dùng kiểu này, còn lại cắt thẳng theo nhịp — đừng dùng cùng 1 kiểu liên tục.
+
 ## 4a. Đạo diễn theo kịch bản — BẢNG NHỊP trước khi viết plan
 CHẠY TRƯỚC: `./chay.sh dao_dien.py "<du-an>"` → `_work/dao-dien.md`: tách câu, đoán vai trò từng câu (hook / liệt kê / số liệu / cao trào /
 kêu gọi…), TỪ ĐƯỢC NHẤN GIỌNG (to + cao + kéo dài, có mốc giây), chỗ ngắt để cắt. Bản nháp — sửa theo ý tưởng, chép bảng vào ghi-chu.md.

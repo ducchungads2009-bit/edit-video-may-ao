@@ -228,6 +228,9 @@ phụ đề của bộ A, chuyển cảnh của bộ B → nhịp chữ/đồ h�
    Ghi chú bố cục/icon trong ghi-chu.md: cách họ trình bày từng loại thông tin (số liệu, danh sách, so sánh, cảnh báo).
    Máy đã đoán sẵn trong phan-tich.json → "goiY" (chuyển cảnh, âm thanh, nhịp, chớp) và "chuyenCanh" từng điểm (xem
    chuyen-canh_XX.jpg để xác nhận) — dùng làm điểm xuất phát, sửa nếu thấy sai.
+   CHUYỂN CẢNH ĐẶC TRƯNG của mẫu (lia nhoè, mặt nạ, dải, chớp…) → học thành file mô tả bằng `./chay.sh hoc_noi.py tach` → viết
+   `_mau/noi/<tên>.json` → `./chay.sh hoc_noi.py thu` so từng khung với gốc (noi-mau/HUONG-DAN.md mục "Học từ video mẫu");
+   lưu bộ phong cách thì các file này đi kèm bộ.
    Thông số nào không thấy rõ thì bỏ (dùng mặc định). `templates: false` = mẫu không dùng thẻ 3D kiểu tool → dùng `text`
    (các look mới), `sticker`, `zoom`, `broll`/`pip` thay cho priceHook/chip/cta/checklist...
 4. (Thư mục `_hoc-<tên>` trong cho-edit = người dùng bấm "🎬 Học phong cách từ video" ở thư viện: máy đã phân tích và lưu sẵn bộ
@@ -528,6 +531,10 @@ Các loại element:
 - `broll`: ảnh/video phủ toàn màn hình (tiếng gốc vẫn giữ). 2–4 giây. `transition`: zoom | slide | fade.
   `from`: giây bắt đầu trong video stock. `volume`: tiếng của video trám (mặc định 0 = tắt).
   Dùng khi lời nói nhắc tới thứ không có trong clip.
+  `"noi": "<tên>"`: CHUYỂN CẢNH BẰNG CHÍNH HÌNH từ broll liền trước sang broll này (broll trước kết thúc đúng lúc broll này bắt đầu,
+  cùng z; `"noiDur"` giây). <tên> = file mô tả `<dự án>/noi/<tên>.json` (AI TỰ VIẾT cho video này, 1–3 kiểu hợp nội dung) hoặc
+  `noi-mau/<tên>.json` (zoom-xuyen, lia, xoay, day-len, cua-so, mo-tron, rem-sap, dai-truot, chop-sang, thoi-xoay) — cách viết:
+  noi-mau/HUONG-DAN.md, SANG-TAO.md mục 4d.
 - `pip`: khung ảnh/video nổi 3D ở phần trên màn hình, người nói vẫn thấy phía dưới. 3–5 giây.
   Khung tự do: `w` (bề rộng khung px, mặc định 880), `h` (chiều cao phần ảnh px, 560), `x` (tâm ngang 0–1), `y` (mép trên);
   ảnh trong khung dùng chung `cropX` / `cropY` / `cropS` / `fit` như broll (ảnh ngang trong khung dọc → chọn cropX đúng chủ thể).

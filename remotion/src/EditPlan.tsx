@@ -749,7 +749,7 @@ const text3D = (t: Theme, depth: number): React.CSSProperties =>
 // Vệt sáng quét ngang (shine)
 const Shine: React.FC<{period?: number}> = ({period = 70}) => {
   const f = useCurrentFrame();
-  if (isFlat()) return null;
+  if (isFlat() || STILL.v) return null;
   const x = interpolate(f % period, [0, 25], [-60, 160], {extrapolateRight: 'clamp'});
   return (
     <div
@@ -776,9 +776,12 @@ const Shine: React.FC<{period?: number}> = ({period = 70}) => {
   );
 };
 
+/** CHỤP KHỐI (vẽ nhanh, scripts/ve_nhanh.py): true = khối đứng yên ở trạng thái đã vào hẳn (không trượt / nhấp nhô / vệt sáng) */
+export const STILL = {v: false};
 const useInOut = (durFrames: number) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  if (STILL.v) return {inn: 1, out: 1, f: 0, fps};
   const inn = spring({frame: f, fps, config: {damping: 13, stiffness: 160}});
   const out = interpolate(f, [durFrames - 8, durFrames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return {inn, out, f, fps};
@@ -1151,7 +1154,7 @@ const renderEl = (e: El, dur: number, theme: Theme, filter?: string) => {
     case 'rangeCard': return <RangeCard label={e.label} value={e.value} note={e.note} dur={dur} y={e.y} />;
     case 'cta': return <CTA icon={e.icon} text={e.text} dur={dur} y={e.y} />;
     case 'pip': return <Pip src={e.src} from={e.from} label={e.label} y={e.y} look={(e as any).look} dur={dur} theme={theme} volume={e.volume} filter={filter} w={(e as any).w} h={(e as any).h} x={(e as any).x} />;
-    case 'broll': return <BRoll src={e.src} from={e.from} label={e.label} transition={e.transition} exit={(e as any).exit} tdur={(e as any).inDur} dur={dur} theme={theme} volume={e.volume} filter={filter} area={(e as any).area} split={(e as any).split} feather={(e as any).feather} seam={(e as any).seam} />;
+    case 'broll': return <BRoll src={e.src} from={e.from} label={e.label} transition={e.transition} exit={(e as any).exit} tdur={(e as any).inDur} dur={dur} theme={theme} volume={e.volume} filter={filter} area={(e as any).area} split={(e as any).split} feather={(e as any).feather} seam={(e as any).seam} noiVao={(e as any).noiVao} noiRa={(e as any).noiRa} el0={Math.round(e.start * FPS) / FPS} />;
     case 'dayBadge': return <DayBadge day={e.day} total={e.total} theme={theme} />;
     case 'text': {
       const look = e.look || S.style.text?.look || 'plain';
@@ -1168,8 +1171,9 @@ const renderEl = (e: El, dur: number, theme: Theme, filter?: string) => {
     case 'photo3d': return <Photo3D e={e as any} dur={dur} />;
     case 'object3d': return <Object3D e={e} dur={dur} />;
     case 'screen3d': return <Screen3DEl e={e} dur={dur} />;
-    case 'canhAI': return e.canh ? <CanhAI e={e} dur={dur} /> : null;
-    case 'blenderFx': return <BlenderFx e={e} dur={dur} />;
+    // dur ở đây là SỐ KHUNG; CanhAI / BlenderFx tính bằng GIÂY (sửa 14/12/2026: trước truyền khung -> cảnh tưởng dài gấp 30, không chạy phần kết / mờ ra)
+    case 'canhAI': return e.canh ? <CanhAI e={e} dur={dur / FPS} /> : null;
+    case 'blenderFx': return <BlenderFx e={e} dur={dur / FPS} />;
     case 'mapTour': return <MapTour e={e as any} dur={dur} />;
     case 'hieuUng': return <HieuUng e={e as any} dur={dur} />;
     case 'luoiLoang': return <LuoiLoang e={e as any} dur={dur} />;
@@ -1532,6 +1536,23 @@ export const EditPlan: React.FC<PlanProps> = (p) => {
   DUCK.v = (p as any).duck;
   MXF.v = p.mainXf;
   useFonts(p);
+  // CHỤP KHỐI cho vẽ nhanh (scripts/ve_nhanh.py): __sprite = [khối…] — khung i = khối i đứng yên, nền trong suốt; fframes lấy ảnh này
+  // làm khối rồi tự chạy chuyển động (trượt vào, nhấp nhô, mờ ra…) — Chrome chỉ chụp 1 tấm thay vì mọi khung
+  const spr = (p as any).__sprite as any[] | undefined;
+  const sprF = useCurrentFrame();
+  const sprV = useVideoConfig();
+  if (spr) {
+    STILL.v = true;
+    FR.w = sprV.width;
+    FR.h = sprV.height;
+    const e = spr[sprF];
+    return (
+      <ThemeCtx.Provider value={p.theme}>
+        <AbsoluteFill style={{background: 'transparent'}}>{e ? renderEl(e, 100000, p.theme) : null}</AbsoluteFill>
+      </ThemeCtx.Provider>
+    );
+  }
+  STILL.v = false;
   const cutFx = p.cutFx || 'none';
   const zoom = useCutZoom(cutFx.includes('bump') ? p.cuts || [] : []);
   const flashes = [...(cutFx.includes('flash') ? p.cuts || [] : []), ...flashJoins(p.segments, p.transition || 'auto', p.joinFx, p.clipBounds)];

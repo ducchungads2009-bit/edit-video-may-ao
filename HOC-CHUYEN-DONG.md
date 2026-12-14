@@ -9,6 +9,8 @@ trên Mac có thể cài thêm Reanimate gốc cho Claude Code — `cong-cu-ngoa
 Khi nào dùng: người dùng gửi video / GIF / link trang web và nói "làm hiệu ứng giống cái này", "copy chuyển động này", "học theo video
 mẫu này"; hoặc khối có sẵn của tool (TAI-LIEU.md, HIEU-UNG-MOI.md) không làm được hiệu ứng đó.
 Trước hết xem khối có sẵn — giống ≥ 80% thì dùng khối, chỉnh thông số, không tự viết.
+CHUYỂN CẢNH giữa 2 cảnh (cả khung đổi sang cảnh khác) → KHÔNG dựng bằng cảnh AI mà học thành file mô tả chuyển cảnh:
+`./chay.sh hoc_noi.py` (noi-mau/HUONG-DAN.md mục "Học từ video mẫu") — cùng vòng tách / dựng lại / so, mỗi vòng vài giây.
 
 ## Quy trình (Claude làm, mỗi bước chạy lệnh rồi ĐỌC kết quả)
 

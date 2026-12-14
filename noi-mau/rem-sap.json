@@ -1,0 +1,22 @@
+{
+ "mo_ta": "Rèm sập: cảnh mới rơi xuống từng dải dọc lệch nhịp (nhịp nhanh, liệt kê)",
+ "dur": 0.7,
+ "vao": [
+  [
+   0,
+   {
+    "ty": -1
+   }
+  ],
+  [
+   1,
+   {},
+   "out"
+  ]
+ ],
+ "manh": {
+  "so": 7,
+  "huong": "doc",
+  "tre": 0.5
+ }
+}

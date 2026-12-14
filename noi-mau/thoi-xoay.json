@@ -1,0 +1,40 @@
+{
+ "mo_ta": "Hình thoi xoay mở: cảnh mới lộ qua hình thoi vừa xoay vừa nở (sang, hiện đại)",
+ "dur": 0.7,
+ "vao": [
+  [
+   0,
+   {
+    "sc": 1.2,
+    "rot": -8
+   }
+  ],
+  [
+   1,
+   {},
+   "out"
+  ]
+ ],
+ "mat": {
+  "hinh": "thoi",
+  "kf": [
+   [
+    0,
+    {
+     "w": 0,
+     "h": 0,
+     "rot": 0
+    }
+   ],
+   [
+    1,
+    {
+     "w": 2.6,
+     "h": 1.6,
+     "rot": 90
+    },
+    "io"
+   ]
+  ]
+ }
+}

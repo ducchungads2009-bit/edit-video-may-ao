@@ -124,7 +124,95 @@ export const brollArea = (e: any): {area: 'full' | 'top' | 'bottom'; top: number
   return {area, split, feather, h, top: area === 'bottom' ? FR.h - h : 0};
 };
 
-export const BRoll: React.FC<{src: string; from?: number; label?: string; transition?: string; exit?: string; tdur?: number; dur: number; theme: Theme; volume?: number; filter?: string; area?: string; split?: number; feather?: number; seam?: string}> = ({
+
+/* CHUYỂN CẢNH BẰNG CHÍNH HÌNH giữa 2 broll liền nhau — scripts/noi.py ghi noiRa / noiVao = {kieu, t0, d, spec} (spec = file mô tả
+   noi/<tên>.json | noi-mau/<tên>.json). CHÉP Y HỆT các hàm cong / kf_at / lop / mat / manh / chop của noi.py — sửa thì sửa cả hai. */
+export type NoiInfo = {kieu: string; t0: number; d: number; spec: any};
+const NW = 1080, NH = 1920;
+const noiCong = (name: string, x0: number) => {
+  const x = Math.max(0, Math.min(1, x0));
+  switch (name) {
+    case 'in': return x ** 3;
+    case 'out': return 1 - (1 - x) ** 3;
+    case 'io': return x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+    case 'in5': return x ** 5;
+    case 'out5': return 1 - (1 - x) ** 5;
+    case 'io5': return x < 0.5 ? 16 * x ** 5 : 1 - (-2 * x + 2) ** 5 / 2;
+    case 'back': { const c = 1.70158; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; }
+    case 'step': return x >= 1 ? 1 : 0;
+    default: return x;
+  }
+};
+const noiKf = (kf: any[] | undefined, p: number, def: Record<string, any>): Record<string, any> => {
+  if (!kf || !kf.length) return {...def};
+  const pts = [...kf].sort((u, v) => Number(u[0]) - Number(v[0]));
+  const vals = pts.map((k) => ({...def, ...(k[1] && typeof k[1] === 'object' ? k[1] : {})}));
+  if (p <= Number(pts[0][0])) return vals[0];
+  if (p >= Number(pts[pts.length - 1][0])) return vals[vals.length - 1];
+  for (let i = 1; i < pts.length; i++) {
+    const a = Number(pts[i - 1][0]), b = Number(pts[i][0]);
+    if (p <= b) {
+      const u = b > a ? (p - a) / (b - a) : 1;
+      const e = noiCong(pts[i][2] || 'lin', u);
+      const out: Record<string, any> = {};
+      for (const k of Object.keys(vals[i - 1])) {
+        const v0 = vals[i - 1][k], v1 = k in vals[i] ? vals[i][k] : v0;
+        out[k] = typeof v0 === 'number' && typeof v1 === 'number' ? v0 + (v1 - v0) * e : e >= 1 ? v1 : v0;
+      }
+      return out;
+    }
+  }
+  return vals[vals.length - 1];
+};
+const NOI_DEF = {tx: 0, ty: 0, sc: 1, rot: 0, bx: 0, by: 0, op: 1};
+export const noiLop = (spec: any, p: number, vai: 'ra' | 'vao') => {
+  const v = noiKf(spec?.[vai], p, NOI_DEF);
+  const tam = spec?.[vai === 'ra' ? 'tamRa' : 'tamVao'] || [0.5, 0.5];
+  return {tx: v.tx * NW, ty: v.ty * NH, sc: v.sc, rot: v.rot, bx: Math.max(0, v.bx), by: Math.max(0, v.by), op: Math.max(0, Math.min(1, v.op)),
+    cx: Number(tam[0]) * NW, cy: Number(tam[1]) * NH};
+};
+export const noiMat = (spec: any, p: number): string | undefined => {
+  const m = spec?.mat;
+  if (!m) return undefined;
+  const hinh = m.hinh || 'tron';
+  const v = noiKf(m.kf, p, {x: 0.5, y: 0.5, r: 0, w: 0, h: 0, rot: 0, n: 5});
+  const x = v.x * NW, y = v.y * NH;
+  if (hinh === 'tron') return `circle(${(Math.max(0, v.r) * NW).toFixed(2)}px at ${x.toFixed(2)}px ${y.toFixed(2)}px)`;
+  const a = (v.rot * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+  let loc: [number, number][];
+  if (hinh === 'chu-nhat' || hinh === 'thoi') {
+    const hw = (Math.max(0, v.w) * NW) / 2, hh = (Math.max(0, v.h) * NH) / 2;
+    loc = hinh === 'chu-nhat' ? [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]] : [[0, -hh], [hw, 0], [0, hh], [-hw, 0]];
+  } else {
+    const n = Math.max(3, Math.round(v.n)), r = Math.max(0, v.r) * NW;
+    loc = hinh === 'sao'
+      ? Array.from({length: 2 * n}, (_, i) => { const rr = i % 2 === 0 ? r : r * 0.45; return [rr * Math.sin((Math.PI * i) / n), -rr * Math.cos((Math.PI * i) / n)] as [number, number]; })
+      : Array.from({length: n}, (_, i) => [r * Math.sin((2 * Math.PI * i) / n), -r * Math.cos((2 * Math.PI * i) / n)] as [number, number]);
+  }
+  return 'polygon(' + loc.map(([px, py]) => `${(x + px * ca - py * sa).toFixed(1)}px ${(y + px * sa + py * ca).toFixed(1)}px`).join(', ') + ')';
+};
+export const noiManh = (spec: any, p: number): [number, number, number, number, number][] | null => {
+  const m = spec?.manh;
+  if (!m) return null;
+  const n = Math.max(2, Math.round(m.so ?? 6)), tre = Math.max(0, Math.min(0.9, Number(m.tre ?? 0.4))), doc = (m.huong || 'doc') === 'doc';
+  const out: [number, number, number, number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    const j = m.dao ? n - 1 - i : i;
+    const pi = Math.max(0, Math.min(1, (p - (j * tre) / (n - 1)) / (1 - tre)));
+    if (doc) { const w = NW / n; out.push([pi, i * w - 0.5, 0, w + 1, NH]); } else { const h = NH / n; out.push([pi, 0, i * h - 0.5, NW, h + 1]); }
+  }
+  return out;
+};
+export const noiChop = (spec: any, p: number): [string, number] | null => {
+  if (!spec?.chop) return null;
+  const v = noiKf(spec.chop, p, {op: 0, mau: '#FFFFFF'});
+  return [v.mau || '#FFFFFF', Math.max(0, Math.min(1, v.op))];
+};
+
+export const BRoll: React.FC<{src: string; from?: number; label?: string; transition?: string; exit?: string; tdur?: number; dur: number; theme: Theme; volume?: number; filter?: string; area?: string; split?: number; feather?: number; seam?: string; noiVao?: NoiInfo; noiRa?: NoiInfo; el0?: number}> = ({
+  noiVao,
+  noiRa,
+  el0 = 0,
   area: area0,
   split: split0,
   feather: feather0,
@@ -146,8 +234,15 @@ export const BRoll: React.FC<{src: string; from?: number; label?: string; transi
   const st = S.style.broll || {};
   const A = brollArea({area: area0, split: split0, feather: feather0});
   const half = A.area !== 'full';
-  const tr = transition || st.enter || (half ? 'fade' : 'zoom');
-  const ex = exit || st.exit || 'fade';
+  const tr = noiVao && !half ? 'cut' : transition || st.enter || (half ? 'fade' : 'zoom');
+  const ex = noiRa && !half ? 'cut' : exit || st.exit || 'fade';
+  // chuyển cảnh bằng chính hình (noi.py): giây tuyệt đối -> vị trí trong cửa sổ chuyển
+  const tAbs = el0 + f / fps;
+  const nInfo = !half ? (noiVao && tAbs <= noiVao.t0 + noiVao.d ? {i: noiVao, v: 'vao' as const} : noiRa && tAbs >= noiRa.t0 ? {i: noiRa, v: 'ra' as const} : null) : null;
+  const nP = nInfo ? (tAbs - nInfo.i.t0) / nInfo.i.d : 0;
+  const nSpec = nInfo?.i.spec || {};
+  const nTop = !!nInfo && (nSpec.tren || 'vao') === nInfo.v;
+  const nId = React.useMemo(() => 'noi' + Math.random().toString(36).slice(2, 9), []);
   // tdur (giây): mờ chồng / nhòe chồng chậm, đều (dựng theo nhạc êm); không có thì bật nhanh như cũ
   const slowN = tdur && tdur > 0 ? Math.max(2, Math.round(tdur * fps)) : 0;
   const slow = slowN ? interpolate(f, [0, slowN], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x: number) => x * x * (3 - 2 * x)}) : 0;
@@ -240,13 +335,12 @@ export const BRoll: React.FC<{src: string; from?: number; label?: string; transi
       </MaskCtx.Provider>
     );
   }
-  return (
-    <MaskCtx.Provider value={undefined}>
+  const body = (
     <AbsoluteFill style={{...leave, clipPath: mask}}>
       <AbsoluteFill style={{overflow: 'hidden', background: mask || /\.(webm|png)(\?|$)/i.test(src) ? 'transparent' : 'black', ...enter}}>
         <MediaFill src={src} from={from} zoom={kb} panX={pan} volume={volume} filter={filter} prog={f / Math.max(1, dur)} />
         {/* phủ tối nhẹ phía trên & dưới cho chữ dễ đọc */}
-        {st.overlay !== false && (
+        {st.overlay !== false && !(nInfo && nSpec.toi === false) && (
           <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 65%, rgba(0,0,0,0.45) 100%)'}} />
         )}
       </AbsoluteFill>
@@ -275,6 +369,37 @@ export const BRoll: React.FC<{src: string; from?: number; label?: string; transi
         </div>
       )}
     </AbsoluteFill>
+  );
+  // bọc 1 lớp biến đổi của chuyển cảnh (dời / xoay / phóng quanh tâm + nhoè 2 chiều bằng SVG)
+  const wrapNoi = (L: ReturnType<typeof noiLop>, key: string, inner: React.ReactNode, clip?: string) => {
+    const bl = L.bx > 0.3 || L.by > 0.3;
+    return (
+      <AbsoluteFill key={key} style={clip ? {clipPath: clip} : undefined}>
+        {bl ? (
+          <svg width={0} height={0} style={{position: 'absolute'}}>
+            <filter id={nId + key} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={`${L.bx.toFixed(2)} ${L.by.toFixed(2)}`} /></filter>
+          </svg>
+        ) : null}
+        <AbsoluteFill style={{transformOrigin: `${L.cx}px ${L.cy}px`, transform: `translate(${L.tx}px, ${L.ty}px) rotate(${L.rot}deg) scale(${L.sc})`, opacity: L.op, filter: bl ? `url(#${nId + key})` : undefined}}>
+          {inner}
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  };
+  let out: React.ReactNode = body;
+  if (nInfo) {
+    const strips = nTop ? noiManh(nSpec, nP) : null;
+    out = strips
+      ? <AbsoluteFill>{strips.map(([pi, x, y, w, h], i) => wrapNoi(noiLop(nSpec, pi, nInfo.v), 's' + i, body, `inset(${y}px ${NW - x - w}px ${NH - y - h}px ${x}px)`))}</AbsoluteFill>
+      : wrapNoi(noiLop(nSpec, nP, nInfo.v), 'l', body);
+    const mk = nTop ? noiMat(nSpec, nP) : undefined;
+    if (mk) out = <AbsoluteFill style={{clipPath: mk}}>{out}</AbsoluteFill>;
+    const ch = nTop ? noiChop(nSpec, nP) : null;
+    if (ch && ch[1] > 0.001) out = <>{out}<AbsoluteFill style={{background: ch[0], opacity: ch[1]}} /></>;
+  }
+  return (
+    <MaskCtx.Provider value={undefined}>
+    {out}
     </MaskCtx.Provider>
   );
 };

@@ -599,6 +599,13 @@ def _font_dung(plan: dict) -> set:
 
 def build_props(folder: Path) -> dict:
     plan = build_plan(folder)
+    try:  # chuyển cảnh bằng chính hình giữa 2 broll liền nhau ("noi" ở broll đến) — scripts/noi.py
+        import noi
+        n_noi = noi.ap(plan, folder)
+        if n_noi:
+            print(f"Chuyển cảnh bằng chính hình: {n_noi} điểm nối", flush=True)
+    except Exception as ex:  # noqa
+        print("[!] noi.py:", ex, flush=True)
     try:  # font trong kho 519 font Google chưa cài -> cài ngay (font_moi.dam_bao), cảnh AI nạp lại thư viện font
         import font_moi
         if font_moi.dam_bao(_font_dung(plan)):

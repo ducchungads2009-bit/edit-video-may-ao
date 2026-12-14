@@ -99,6 +99,7 @@ import '@fontsource/epilogue/800.css';
 import '@fontsource/moon-dance/400.css';
 import '@fontsource/birthstone/400.css';
 import '@fontsource/hurricane/400.css';
+import '@fontsource/gideon-roman/400.css';
 import list from '../fonts.json';
 
 export type FontInfo = {id: string; family: string; kind: string; weights: number[]; note: string};

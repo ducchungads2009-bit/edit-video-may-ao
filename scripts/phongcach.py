@@ -392,6 +392,18 @@ def apply(folder: Path, plan: dict) -> dict:
     return plan
 
 
+def _chep_noi(d: Path, *srcs):
+    """chép các chuyển cảnh (file mô tả scripts/noi.py) của dự án vào bộ: <bộ>/noi-<tên>.json (file phẳng -> gói .phongcach mang theo được)"""
+    n = 0
+    for sd in srcs:
+        for f in sorted(Path(sd).glob("*.json")) if Path(sd).is_dir() else []:
+            shutil.copyfile(f, d / f"noi-{f.stem}.json")
+            n += 1
+    if n:
+        print(f"Kèm {n} chuyển cảnh (noi-*.json) vào bộ.")
+    return n
+
+
 def save_sangtao(folder: Path, name: str) -> Path:
     """lưu phong cách AI tự sáng tạo của dự án (đã gộp cả mục mượn từ bộ khác) thành bộ dùng lại"""
     sj = sangtao_style(folder)
@@ -406,6 +418,7 @@ def save_sangtao(folder: Path, name: str) -> Path:
     if isinstance((j["plan"].get("music") or {}).get("volume"), (int, float)):
         j["plan"]["musicVolume"] = j["plan"].pop("music")["volume"]
     (d / "phong-cach.json").write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")
+    _chep_noi(d, folder / "noi")
     notes = []
     for src in [SANGTAO] + sorted({v for v in (sj.get("lay") or {}).values() if v}):
         g = (folder / "sang-tao" / "ghi-chu.md") if src == SANGTAO else DIR / slug(src) / "ghi-chu.md"
@@ -436,6 +449,7 @@ def save_from_project(folder: Path, name: str) -> Path:
         except Exception:  # noqa
             pass
     (d / "phong-cach.json").write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")
+    _chep_noi(d, folder / "_mau" / "noi", folder / "noi")
     if (folder / "_mau" / "ghi-chu.md").exists():
         shutil.copyfile(folder / "_mau" / "ghi-chu.md", d / "ghi-chu.md")
     pa = folder / "_mau" / "_phan-tich"
@@ -541,6 +555,7 @@ def save_from_result(folder: Path, name: str) -> Path:
     if tx0:
         notes.append("- Ví dụ chữ đã dùng: " + " | ".join(tx0))
     (d / "ghi-chu.md").write_text("\n".join(n for n in notes if n) + "\n", encoding="utf-8")
+    _chep_noi(d, folder / "_mau" / "noi", folder / "noi")
     # ảnh mẫu: 1 khung của final.mp4 lúc có chữ
     fin = folder / "final.mp4"
     if fin.exists():
