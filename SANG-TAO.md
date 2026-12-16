@@ -47,9 +47,10 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
 
 ## 4. Được tự do hơn ở đồ hoạ
 - Khối có sẵn (TAI-LIEU.md, mục Bước 5 và các khối nâng cao) vẫn là nền; chọn khối theo ý tưởng, không theo thói quen.
-- 1–3 KHOẢNH KHẮC QUAN TRỌNG (hook, con số chính, kết) được TỰ VIẾT cảnh riêng bằng khối `canhAI` (TAI-LIEU.md, mục CẢNH AI; canh-ai/HUONG-DAN.md):
+- KHOẢNH KHẮC QUAN TRỌNG (hook, con số chính, kết) được TỰ VIẾT cảnh riêng bằng khối `canhAI` (TAI-LIEU.md, mục CẢNH AI; canh-ai/HUONG-DAN.md):
   lấy cảm hứng từ thư viện 104 mẫu (`canh_ai.py ds --tim "<từ>"`) hoặc nghĩ mới theo đề bài thiết kế; chữ trong cảnh dùng font của
-  phong cách. Xem thử bằng `canh_ai.py thu` trước khi đưa vào plan. Cảnh ≤ 6s, không thay ảnh thật của dự án.
+  phong cách. Xem thử bằng `canh_ai.py thu` trước khi đưa vào plan. Ngoài các khoảnh khắc này, được tự vẽ hẳn KHUNG HÌNH minh hoạ ở bất kỳ
+  đoạn nào cần cho dễ hiểu — xem mục 4f.
 - Không cần mọi thứ đều lạ: một ý tưởng rõ + làm kỹ tốt hơn nhồi nhiều kiểu.
 - FONT KHÔNG BÓ TRONG DANH SÁCH: kho 519 font Google có tiếng Việt (`remotion/fonts-kho.json`). Ghi tên font nào trong kho vào plan /
   phong cách → `render.py` TỰ CÀI lúc xuất (cần mạng tới registry.npmjs.org). Tìm: `./chay.sh font_moi.py tim [từ] --loai serif|sans|display|script`;
@@ -113,6 +114,32 @@ cộng thêm mẫu ở `noi-mau/` (zoom-xuyen, lia, xoay, day-len, cua-so, mo-tr
 Đọc `noi-mau/HUONG-DAN.md` TRƯỚC khi viết. Ghi ở broll ĐẾN `"noi": "<tên>"` (`"noiDur"` giây; broll trước kết thúc đúng lúc broll này
 bắt đầu, cùng z). Kiểm tra mỗi kiểu mới bằng `./chay.sh render.py "<folder>" --check` ở t−0,2 / t / t+0,2 (dựng thử nhanh không cần Chrome: `./chay.sh hoc_noi.py ve <tên> a.png b.png thu.mp4`). Kèm sfx hợp chuyển động ở broll đến.
 Video montage cảnh trám (kiểu Vịnh Ngọc): 3–5 điểm nối dùng kiểu này, còn lại cắt thẳng theo nhịp — đừng dùng cùng 1 kiểu liên tục.
+
+## 4f. KHUNG HÌNH TỰ VẼ — không nhất thiết 100% dùng clip / ảnh người dùng gửi
+Người dùng cho phép (16/12): khi cần, AI ĐƯỢC tự vẽ hẳn khung hình riêng bằng tool — miễn sinh động, trực quan, dễ hiểu.
+Clip / ảnh người dùng gửi vẫn là chính, nhưng không phải chỗ nào cũng phải là source.
+- NÊN tự vẽ khi hình minh hoạ giúp hiểu nhanh hơn clip:
+  · ý trừu tượng / khó quay: lãi suất, dòng tiền, pháp lý, quy trình nhiều bước, "vì sao", so sánh A với B, trước / sau;
+  · số liệu: giá, %, diện tích, tiến độ, khoảng cách, thời gian → biểu đồ, thước đo, đồng hồ đếm, thanh tiến độ, bản đồ sơ đồ;
+  · vị trí / kết nối: sơ đồ đường đi, vòng bán kính, mặt bằng đơn giản, tuyến tiện ích (`tuyen-tien-ich`);
+  · khi source thiếu, mờ, rung, lặp lại hoặc đoạn lời dài mà clip không đổi gì (> 8s nhàm);
+  · mở đầu (hook) và kết (kêu gọi) để video có "khung" riêng.
+- Cách làm: khối `canhAI` (TAI-LIEU.md mục CẢNH AI, canh-ai/HUONG-DAN.md).
+  · Kín khung: `./chay.sh canh_ai.py moi "<du-an>" <ten> --nen mau` (cảnh tự vẽ nền theo bảng màu phong cách), z như broll, 3–8 giây.
+  · Nửa khung / đè clip: `--nen trong`, đặt ở vùng trống, không đè mặt người nói và vùng phụ đề.
+  · Lấy ý từ thư viện (`./chay.sh canh_ai.py ds --tim "<từ>"`, cảnh dựng sẵn: bieu-do-vay, tuyen-tien-ich, du-lich, mau-nuoc,
+    the-tin-rao, tin-nhan, terminal, art-deco, bauhaus…) hoặc TỰ VIẾT cảnh mới theo đề bài thiết kế.
+  · Màu, font, cách chữ hiện theo phong cách của video (mục 2, 4c). Hình phải CHUYỂN ĐỘNG suốt cảnh (vẽ dần, đếm số, mũi tên chạy,
+    camera trôi nhẹ) — không làm slide đứng yên. Mỗi cảnh 1 ý, chữ ngắn, đọc kịp trong 2 giây.
+  · Đỉnh của cảnh (số hiện đủ, mũi tên tới đích) trùng đúng chữ khoá trong lời (bảng nhịp 4a); có tiếng đi kèm (whoosh / pop / tick).
+  · XEM `./chay.sh canh_ai.py thu` (_thu.jpg) trước khi đưa vào plan.
+- Giới hạn:
+  · KHÔNG vẽ giả ẢNH THẬT của sản phẩm / dự án (nội thất, mặt tiền, view) để người xem tưởng là thật — hình tự vẽ phải nhìn rõ là đồ hoạ
+    minh hoạ. Có ảnh thật của dự án thì vẫn dùng ảnh thật cho phần "trông như thế nào".
+  · Số liệu, tên, giá trong hình tự vẽ phải đúng brief / lời nói.
+  · Video có người nói: cảnh tự vẽ kín khung tối đa ~40% thời lượng; câu cảm xúc / lời hứa quan trọng giữ mặt người nói.
+    Không có source hoặc source rất ít → được dựng phần lớn bằng hình tự vẽ (ghi rõ trong bao-cao.md).
+- Ghi vào bảng nhịp (ghi-chu.md) đoạn nào dùng hình tự vẽ và VÌ SAO; bao-cao.md liệt kê các cảnh tự vẽ.
 
 ## 4a. Đạo diễn theo kịch bản — BẢNG NHỊP trước khi viết plan
 CHẠY TRƯỚC: `./chay.sh dao_dien.py "<du-an>"` → `_work/dao-dien.md`: tách câu, đoán vai trò từng câu (hook / liệt kê / số liệu / cao trào /

@@ -34,6 +34,8 @@ Cách gọi lệnh: trên máy tính dùng `python scripts/nho_may.py <việc> �
 - 3–5 giây một ảnh; đoạn lời dài thì chia nhiều ảnh, không để một ảnh tĩnh > 6 giây. Cùng một ảnh dùng lại thì cách ≥ 20 giây
   và lia vùng khác (`cropS` 1.1–1.2).
 - KHÔNG thu nhỏ ảnh đặt giữa nền màu, KHÔNG tự vẽ khung viền quanh ảnh, KHÔNG `fit: "contain"` cho ảnh dự án.
+- KHUNG HÌNH TỰ VẼ (cảnh AI kín khung / nửa khung) được dùng khi giúp hiểu nhanh hơn ảnh / clip — ý trừu tượng, số liệu, quy trình,
+  so sánh, vị trí, hoặc khi source thiếu (SANG-TAO.md mục 4f). Không vẽ giả ảnh thật của dự án.
 - Ảnh nhắc đúng lúc lời nói nhắc tới (±0,3 s). Mỗi đoạn kể nhiều ý (vd "5 tầng cảnh quan") → mỗi ý một ảnh + một nhãn chương.
 
 ## 4. Chữ trên màn hình — THEO ĐÚNG PHONG CÁCH (mọi bộ)
