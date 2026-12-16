@@ -150,6 +150,25 @@ Luật nhịp: đỉnh hiệu ứng đúng chữ khoá (không ở đầu câu);
 / video; hiệu ứng mạnh nào cũng có tiếng đi kèm (thư viện tiếng thật CC0, mỗi tên có biến thể `~2`, `~3` — render tự xoay vòng; tên mới:
 vo-kinh, bass-drop, reverse, thud, coin).
 
+## 4e. VFX CHỦ ĐỘNG — hiệu ứng bám theo vật, AI tự tìm chỗ và tự nghĩ hiệu ứng (kiểu "AI edit VFX")
+Video có NGƯỜI NÓI → LUÔN chạy `./chay.sh san_vfx.py "<du-an>"` (sau prepare, trước bảng nhịp) và XEM `_work/san-vfx.jpg` +
+`_work/san-vfx.md`: nó tự tìm lúc người nói CẦM VẬT, TUNG VẬT, VIẾT / CHỈ TAY trên không, áo sáng trơn (đổi áo được), cận mặt —
+kèm lời nói lúc đó + lệnh dựng in sẵn. Không ai phải chỉ chỗ; người dùng KHÔNG cần dặn.
+1. Chọn 1–3 khoảnh khắc mà HÀNH ĐỘNG KHỚP LỜI (cầm ly đúng lúc nói giá; tung bóng đúng câu cao trào; viết đúng lúc giới thiệu tên).
+   Đưa vào BẢNG NHỊP như một kỹ thuật mạnh (≤ 1–2 lần / video, có tiếng đi kèm). Không có khoảnh khắc khớp → không ép.
+2. Chọn hiệu ứng theo NGHĨA câu, không theo thói quen: đồ nóng → `hoi`; đồ lạnh → `bang`; năng lượng / cao trào → `nangluong` rồi
+   `lua` khi tung; công nghệ / AI → `set`, `holo`; giới thiệu món / giá → `ngam` + thẻ giá đi theo (chip + `bam_vat.py gan`);
+   tên / chữ ký → `muc` (chép ra vùng trống, `--lat`) rồi chữ in; cảm xúc / "AI đọc khuôn mặt" → `do --mat` + `luoi-mat`;
+   "thử đồ", Noel, Tết, đổi phong cách → `doi_ao.py`. HIEU-UNG-MOI.md mục 5–6.
+3. KHÔNG có hiệu ứng hợp ý? TỰ VIẾT kiểu mới `bam-fx/<kiểu>.py` (bam-fx/HUONG-DAN.md: hàm `ve(c)` vẽ lên 3 lớp sáng theo hộp vật,
+   chuyển động là hàm của thời gian) — ví dụ vật hút hạt vào như nam châm, vòng sóng âm khi gõ, cánh hoa bay quanh bó hoa, đồng
+   xu bắn ra khi nói "tiết kiệm". `bam_vat.py thu …` xem 4 khung → sửa tới đẹp → `ve`. Kiểu hay giữ lại cho video sau.
+4. Kết hợp lớp: hiệu ứng bám vật (blenderFx z 36) + chữ / thẻ tiếng Việt bằng khối thường gắn theo vật (`gan`) + tiếng (whoosh khi
+   tung, pop khi thẻ hiện, sparkle khi quét). Chữ to "đè" đúng từ khoá như phần còn lại của bảng nhịp.
+5. Luôn XEM ảnh soát của bước dò (`_work/bam/<tên>.jpg`) và ảnh thử (`thu-<tên>-<kiểu>.jpg`) trước khi đưa vào plan. Dò lệch → đổi
+   cách dò (ô `--hop` sát vật / `--mau` + `--vung`), không đưa hiệu ứng lệch vào video.
+Ghi vào bao-cao.md: khoảnh khắc nào, hiệu ứng gì, kiểu nào tự viết.
+
 ## 5. Luật cứng vẫn giữ nguyên (không được “sáng tạo” phá)
 Chữ nổi rõ trên nền (tuong_phan.py) · không đè mặt người nói (tranh_mat.py) · không đè phụ đề / logo / vùng TikTok che (y > 1550) ·
 chính tả & số liệu đúng brief · che biển số / QR · hook 3s đầu + kêu gọi cuối · âm thanh không dồn dập · soat.py và kiem_tra_xong.py sạch.
