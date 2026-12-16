@@ -73,6 +73,24 @@ def load_plugin(kind):
 
 
 # ---------------------------------------------------------------- chung
+def imwrite_u(path, img, params=()):
+    """cv2.imwrite an toàn với đường dẫn có dấu tiếng Việt (Windows: cv2.imwrite không mở được đường dẫn Unicode)"""
+    import cv2
+    ok, buf = cv2.imencode(Path(str(path)).suffix or ".jpg", img, list(params))
+    if ok:
+        Path(str(path)).write_bytes(buf.tobytes())
+    return ok
+
+
+def imread_u(path, flags=None):
+    import cv2
+    try:
+        data = np.fromfile(str(path), np.uint8)
+    except OSError:
+        return None
+    return cv2.imdecode(data, cv2.IMREAD_COLOR if flags is None else flags) if data.size else None
+
+
 def frame_size(folder: Path):
     try:
         import khung
@@ -392,7 +410,7 @@ def cmd_do(folder: Path, name: str, a):
             tiles.append(cv2.resize(fr, (fw // 2, fh // 2)))
     while len(tiles) % 4:
         tiles.append(np.zeros_like(tiles[0]))
-    cv2.imwrite(str(out / f"{name}.jpg"), np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles), 4)]))
+    imwrite_u(str(out / f"{name}.jpg"), np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles), 4)]))
     lost = sum(1 for b in boxes if not b[4])
     print(f"Đã dò '{name}' ({cach}): {len(boxes)} khung, {t0:.2f}–{t1:.2f}s gốc, mất dấu {lost} khung (đã nội suy).")
     print(f"XEM ảnh soát: {out / (name + '.jpg')} (ô xanh = bám được, đỏ = mất dấu)")
@@ -611,7 +629,7 @@ def cmd_ve(folder: Path, name: str, kind: str, a, dst=None, quiet=False):
             img = cv2.add(img, cv2.add(sp, cv2.GaussianBlur(sp, (0, 0), 3)))
         if vis < 1:
             img = (img.astype(np.float32) * max(vis, 0.0) + 0.5).astype(np.uint8) if kind == "ngam" or plug else img
-        cv2.imwrite(str(dst / f"{fi + 1:04d}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        imwrite_u(str(dst / f"{fi + 1:04d}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
     (dst / "fx.json").write_text(json.dumps({"fps": FX_FPS, "w": W, "h": H, "ext": "jpg", "screen": True,
                                              "bam": name, "kieu": kind, "tu": t0, "den": t1}, ensure_ascii=False), encoding="utf-8")
     if quiet:
@@ -658,13 +676,13 @@ def cmd_thu(folder: Path, name: str, kind: str, a):
         fr = np.frombuffer(raw, np.uint8)[:fw_ * fh_ * 3].reshape(fh_, fw_, 3)
         fr = fr[int(-oy):int(-oy) + H, int(-ox):int(-ox) + W]
         i = int(round((t - t0) * FX_FPS)) + 1
-        fx = cv2.imread(str(dst / f"{i:04d}.jpg"))
+        fx = imread_u(str(dst / f"{i:04d}.jpg"))
         if fx is not None and fx.shape == fr.shape:
             fr = (255 - ((255 - fr.astype(np.uint16)) * (255 - fx.astype(np.uint16)) // 255)).astype(np.uint8)
         cv2.putText(fr, f"{t:.2f}s", (20, 50), 0, 1.4, (0, 255, 255), 3)
         tiles.append(cv2.resize(fr, (W // 2, H // 2)))
     out = folder / "_work" / "bam" / f"thu-{name}-{kind}.jpg"
-    cv2.imwrite(str(out), np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles) - 1, 2)]))
+    imwrite_u(str(out), np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles) - 1, 2)]))
     print(f"Xem thử: {out} (4 khung, {t0:.2f}–{t1:.2f}s gốc). Ưng thì chạy: bam_vat.py ve … {kind}")
 
 
