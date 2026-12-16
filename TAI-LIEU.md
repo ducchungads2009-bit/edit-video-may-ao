@@ -807,6 +807,11 @@ Mẫu người dùng tự lưu: `mau-cua-toi.json` (gốc tool) — nếu có, �
   `trackPts` [[giây gốc, x, y]] vào khối; khối dời theo vật (mũi tên bám đầu mũi tên x2,y2; callout bám chấm x,y; khối khác bám
   tâm). Đặt khối lên đúng vật ở lúc khối bắt đầu rồi chạy. Chỉ bám trong 1 đoạn liền (qua điểm nối giữ vị trí cuối). Trình edit:
   nút "Bám vật thể" (tab Cơ bản của khối). Bỏ: `--xoa`.
+- BÁM VẬT NÂNG CAO + HIỆU ỨNG THEO VẬT (`scripts/bam_vat.py`, chi tiết HIEU-UNG-MOI.md mục 5): dò cả HỘP vật (ly, bóng, quả cam,
+  đầu ngón tay) qua từng khung → dựng lớp hiệu ứng bám theo vật cho khối `blenderFx`: `lua` (quả cầu lửa + đuôi sao chổi), `nangluong`
+  (viền lửa quanh vật đang cầm), `ngam` (khung ngắm), `hoi` (hơi nóng), `muc` (viết chữ trên không). `gan` = ghi trackPts từ hộp đã dò
+  vào khối có sẵn (thẻ giá, chip tên món… đi theo vật) — bền hơn track.py khi vật xoay / bị tay che. Dùng khi người nói CẦM / TUNG /
+  CHỈ vào một vật; mỗi video 1–3 lần, đúng câu nhắc tới vật.
 - ẢNH → VIDEO 2.5D (parallax): `python scripts/parallax.py "<folder>" "<ảnh>" [--move dolly|orbit|pan|rise|zoomout] [--dur 4]`
   → `assets/_xu-ly/<tên>_parallax_<move>.mp4` (độ sâu bằng mô hình Depth Anything V2 — tự tải lần đầu; không tải được thì ước lượng
   bằng tách người). Dùng làm `src` của broll/card3d thay cho ảnh tĩnh phối cảnh / nội thất (sống động hơn Ken Burns).

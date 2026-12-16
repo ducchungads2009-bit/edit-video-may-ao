@@ -81,6 +81,45 @@ Video người nói 9:16. Render TỰ TÁCH NGƯỜI (như orbit) và tự lấy
 - Người chiếm gần kín khung (quay sát mặt) thì thẻ / chữ phía SAU bị che nhiều — chọn `frameBreak` / `digitalZoom`, hoặc chữ ngắn.
 - Mỗi hiệu ứng 2,5–4 giây, 1–2 lần mỗi video, đặt ở câu nhấn. Khung khác 9:16 → không tách người, mọi thứ nằm trước người.
 
+## 5. BÁM VẬT + HIỆU ỨNG THEO VẬT — `scripts/bam_vat.py` (kiểu "AI edit VFX": bóng thành quả cầu lửa, ly có thẻ giá bám theo)
+
+Người nói cầm / tung / chỉ vào một vật → hiệu ứng dính vào vật qua từng khung. Chạy offline, không cần máy mạnh
+(dò ~20 giây cho 10 giây video 60 khung/giây; dựng hiệu ứng ~3 giây / giây).
+
+**Bước 1 — dò vật** (giây = giây VIDEO GỐC, toạ độ = px khung xuất):
+```
+./chay.sh bam_vat.py do "<du-an>" ly   --tu 7 --den 15.8 --hop 795,555,250,280 --luc 7   # vật bất kỳ: khoanh ô quanh vật lúc --luc
+./chay.sh bam_vat.py do "<du-an>" cam  --tu 51.7 --den 62 --mau cam --vung 700,0,1920,1080 # vật màu nổi: cam|kem|vang|do|xanh-la|xanh-duong|hong|trang
+./chay.sh bam_vat.py do "<du-an>" tay  --tu 27 --den 40 --tay                              # đầu ngón trỏ (tay giơ cao nhất)
+```
+Lấy ô `--hop`: cắt 1 khung (`ffmpeg -ss <giây> -i <video> -frames:v 1 /tmp/k.png`), xem, đọc toạ độ vật. Vật tròn / màu rõ (bóng,
+quả cam) → `--mau` bền hơn (bay nhanh, nhoè vẫn bắt). Màu trùng chữ / đồ vật khác → thêm `--vung`.
+**BẮT BUỘC xem `_work/bam/<tên>.jpg`** (8 khung, ô xanh = bám được, ô đỏ = mất dấu đã nội suy) — ô lệch thì dò lại (ô `--hop` sát vật
+hơn, đổi `--luc` sang lúc vật rõ nhất, hoặc đổi màu / vùng).
+
+**Bước 2 — dựng hiệu ứng** → `fx/bam-<tên>-<kiểu>/` + dòng khối gợi ý (đã đổi sang giây video xuất):
+```
+./chay.sh bam_vat.py ve "<du-an>" bong lua --tu 21.2 --den 21.7 [--mau-lua cam|xanh|tim]  # quả cầu lửa khi bóng bay
+./chay.sh bam_vat.py ve "<du-an>" bong nangluong --tu 16.9 --den 20                       # nạp năng lượng khi cầm trên tay
+./chay.sh bam_vat.py ve "<du-an>" ly ngam                                                 # khung ngắm "đang bám"
+./chay.sh bam_vat.py ve "<du-an>" ly hoi                                                  # hơi nóng bốc lên
+./chay.sh bam_vat.py ve "<du-an>" tay muc --tu 28.9 --den 33.3 --vung 1330,150,1870,380 --lat   # viết chữ trên không, chép ra vùng trống, lật cho đọc được
+```
+Khối: `{"type": "blenderFx", "fx": "fx/bam-bong-lua", "start": …, "end": …, "fadeOut": 0.2, "z": 36}` (nền đen, render.py tự đặt
+blend screen). Vật ra khỏi khung / bị che lâu → hiệu ứng tự tắt dần, quay lại thì hiện lại.
+
+**Bước 3 — chữ / thẻ đi theo vật:** đặt khối chip / text / sticker / callout lên vật ở lúc khối bắt đầu, rồi
+`./chay.sh bam_vat.py gan "<du-an>" ly <số khối> --diem 0.5,0` (điểm trong hộp: 0.5,0 = giữa mép trên). Giá / số liệu trên thẻ chỉ
+lấy từ lời nói / brief — không bịa.
+
+Cách dựng đẹp (đã thử trên video demo "Tuấn Võ" 16/12/2026):
+- Ly / đồ uống: `ngam` lúc vừa giơ lên (chip "ĐANG BÁM · …" 1,5–2 giây) → thẻ giá bám mép trên ly (gan) + `hoi` nếu đồ nóng.
+- Bóng / đồ tung: `nangluong` khi cầm (thanh "nạp năng lượng" ở góc), mỗi lần tung → `lua` đúng đoạn bay, tiếng whoosh lúc rời tay,
+  tiếng nổ trầm lúc bắt.
+- Viết trên không: `do --tay`, xem `_work/bam/tay.jpg` tìm đoạn đang viết (bỏ đoạn tay đưa lên / hạ xuống), `muc --vung --lat` ra
+  khoảng trống cạnh người, cuối cùng chữ in đẹp (khối text / canhAI) hiện đè lên nét mực.
+- Hiệu ứng cũ trong video gốc (chữ, thẻ của app khác) không xoá được trong tool — chọn clip sạch.
+
 ## Học chuyển động từ video mẫu
 
 Muốn làm giống một hiệu ứng thấy trên mạng mà khối sẵn chưa có: `HOC-CHUYEN-DONG.md` (tách khung → đo chuyển động → dựng
