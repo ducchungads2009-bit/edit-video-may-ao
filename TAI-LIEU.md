@@ -813,6 +813,8 @@ Mẫu người dùng tự lưu: `mau-cua-toi.json` (gốc tool) — nếu có, �
   vào khối có sẵn (thẻ giá, chip tên món… đi theo vật) — bền hơn track.py khi vật xoay / bị tay che. Dùng khi người nói CẦM / TUNG /
   CHỈ vào một vật; mỗi video 1–3 lần, đúng câu nhắc tới vật. Tự tìm chỗ: `scripts/san_vfx.py` (SANG-TAO.md mục 4e). Thêm kiểu
   tự viết trong `bam-fx/` (tia sét, hologram, băng giá, lưới mặt `do --mat`; AI viết kiểu mới theo bam-fx/HUONG-DAN.md).
+- CHỮ VFX (`scripts/chu_vfx.py`, HIEU-UNG-MOI.md mục 7): chữ cháy / điện / hạt tụ / tan thành hạt / neon / vệt sáng quét / glitch
+  cho 1–3 câu đắt nhất → khối `blenderFx` z 40; `--bam <vật>` cho chữ đi theo vật; kiểu tự viết ở `chu-fx/`.
 - ĐỔI ÁO (`scripts/doi_ao.py`, HIEU-UNG-MOI.md mục 6): tô lại áo người nói (len Noel, len kẻ, màu trơn, hoạ tiết từ ảnh vải) giữ
   nếp vải, vạch sáng quét khi đổi kiểu → khối `blenderFx` phủ kín đoạn đó. Dùng cho câu "thử đồ / đổi phong cách / mùa Noel…".
 - ẢNH → VIDEO 2.5D (parallax): `python scripts/parallax.py "<folder>" "<ảnh>" [--move dolly|orbit|pan|rise|zoomout] [--dur 4]`

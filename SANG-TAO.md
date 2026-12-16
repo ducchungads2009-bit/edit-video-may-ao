@@ -99,7 +99,7 @@ Luật nhịp: đỉnh hiệu ứng đúng chữ khoá (không ở đầu câu);
 / video; hiệu ứng mạnh nào cũng có tiếng đi kèm (thư viện tiếng thật CC0, mỗi tên có biến thể `~2`, `~3` — render tự xoay vòng; tên mới:
 vo-kinh, bass-drop, reverse, thud, coin).
 
-## 4e. VFX CHỦ ĐỘNG — hiệu ứng bám theo vật, AI tự tìm chỗ và tự nghĩ hiệu ứng (kiểu "AI edit VFX")
+## 4e. VFX CHỦ ĐỘNG — hiệu ứng bám theo vật + CHỮ VFX, AI tự tìm chỗ và tự nghĩ hiệu ứng (kiểu "AI edit VFX")
 Video có NGƯỜI NÓI → LUÔN chạy `./chay.sh san_vfx.py "<du-an>"` (sau prepare, trước bảng nhịp) và XEM `_work/san-vfx.jpg` +
 `_work/san-vfx.md`: nó tự tìm lúc người nói CẦM VẬT, TUNG VẬT, VIẾT / CHỈ TAY trên không, áo sáng trơn (đổi áo được), cận mặt —
 kèm lời nói lúc đó + lệnh dựng in sẵn. Không ai phải chỉ chỗ; người dùng KHÔNG cần dặn.
@@ -116,6 +116,13 @@ kèm lời nói lúc đó + lệnh dựng in sẵn. Không ai phải chỉ chỗ
    tung, pop khi thẻ hiện, sparkle khi quét). Chữ to "đè" đúng từ khoá như phần còn lại của bảng nhịp.
 5. Luôn XEM ảnh soát của bước dò (`_work/bam/<tên>.jpg`) và ảnh thử (`thu-<tên>-<kiểu>.jpg`) trước khi đưa vào plan. Dò lệch → đổi
    cách dò (ô `--hop` sát vật / `--mau` + `--vung`), không đưa hiệu ứng lệch vào video.
+6. CHỮ VFX (`scripts/chu_vfx.py`, kiểu ở `chu-fx/`) cho 1–3 câu / từ khoá ĐẮT NHẤT trong bảng nhịp (hook 3 giây đầu, con số chính,
+   cao trào, câu kết) — phần chữ còn lại vẫn là khối text thường cho đồng bộ. Chọn kiểu theo nghĩa: hé lộ / mở đầu → `hat-vao`;
+   giá, tên dự án, thương hiệu → `quet`; "hot", sale, bùng nổ → `lua`; công nghệ, AI, sốc → `dien`; sự thật, bất ngờ, tin nóng →
+   `glitch`; đêm, quán, trẻ trung → `neon`; kết, "biến mất", "không còn" → `hat-ra`. Font = font tiêu đề của phong cách (`--font`),
+   màu theo bảng màu phong cách (`--mau`, `--mau2`). Chữ nói về MÓN ĐỒ đang cầm → `--bam <tên vật>` cho chữ đi theo vật.
+   Chưa có kiểu hợp → tự viết `chu-fx/<kiểu>.py` (chu-fx/HUONG-DAN.md). XEM `_work/chu-vfx/<tên>.jpg` (`--nen <giây>`) trước khi dùng.
+   Đỉnh hiệu ứng chữ trùng đúng từ nhấn giọng (dao_dien.py); không đặt 2 chữ VFX liền nhau < 4 giây.
 Ghi vào bao-cao.md: khoảnh khắc nào, hiệu ứng gì, kiểu nào tự viết.
 
 ## 5. Luật cứng vẫn giữ nguyên (không được “sáng tạo” phá)
