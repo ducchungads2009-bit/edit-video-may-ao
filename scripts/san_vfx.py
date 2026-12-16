@@ -358,6 +358,12 @@ def main(a):
             k = fxs[0] if nhom == "chu" else ("quet" if nhom in ("vat", "gia") else "hat-vao")
             r["lenh"].append(f'chu_vfx.py {q_} noi-{int(ts)} --chu "<cụm từ / câu chứa \"{cum}\">" --kieu {k if k in ("quet", "lua", "dien", "glitch", "neon", "hat-vao", "hat-ra") else "quet"} --nen {ts:.2f}')
             r["khop"] = "không thấy vật trong tay lúc nói — XEM khung, có vật thì khoanh --hop; không thì làm chữ VFX"
+        # cùng 1 vật, cùng nhóm, nhắc lại trong 8 giây -> gộp vào lần nhắc đầu (không làm hiệu ứng lặp lại)
+        cu = next((x for x in T if x["nhom"] == r["nhom"] and x.get("vat") and r.get("vat") and x["vat"]["ten"] == r["vat"]["ten"]
+                   and r["luc_noi"] - x["luc_noi"] < 8), None)
+        if cu:
+            cu.setdefault("nhac_lai", []).append(r["luc_noi"])
+            continue
         T.append(r)
 
     # ---- lời nói + gợi ý lệnh
@@ -406,7 +412,8 @@ def main(a):
                "Hiệu ứng làm cho ĐÚNG vật được nói, đỉnh hiệu ứng trùng lúc nói (± 0,3 giây). Đọc lại cả câu trong transcript để chắc "
                "đúng vật (\"cái này\", \"nó\" cũng có thể chỉ vật).", ""]
         for i, r in enumerate(T, 1):
-            md.append(f"### A{i}. {r['luc_noi']:.2f}s nói “{r['cum']}” → {r['ten']} — {r.get('khop', '')}")
+            md.append(f"### A{i}. {r['luc_noi']:.2f}s nói “{r['cum']}” → {r['ten']} — {r.get('khop', '')}"
+                      + (f" (nhắc lại lúc {', '.join(f'{v:.1f}s' for v in r['nhac_lai'])})" if r.get("nhac_lai") else ""))
             md.append("Hiệu ứng hợp: " + ", ".join(r["hieu_ung"]))
             md += ["```", *r["lenh"], "```", ""]
         md += ["# B. MỌI KHOẢNH KHẮC THẤY ĐƯỢC TRONG HÌNH", ""]
