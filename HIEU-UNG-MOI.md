@@ -86,11 +86,15 @@ Video người nói 9:16. Render TỰ TÁCH NGƯỜI (như orbit) và tự lấy
 Người nói cầm / tung / chỉ vào một vật → hiệu ứng dính vào vật qua từng khung. Chạy offline, không cần máy mạnh
 (dò ~20 giây cho 10 giây video 60 khung/giây; dựng hiệu ứng ~3 giây / giây).
 
+**Bước 0 — chưa biết chỗ nào?** `./chay.sh san_vfx.py "<du-an>"` tự săn khoảnh khắc (cầm / tung vật, viết / chỉ tay, áo đổi được,
+cận mặt) + in sẵn lệnh dò → `_work/san-vfx.md`, `_work/san-vfx.jpg` (chế độ sáng tạo LUÔN chạy — SANG-TAO.md mục 4e).
+
 **Bước 1 — dò vật** (giây = giây VIDEO GỐC, toạ độ = px khung xuất):
 ```
 ./chay.sh bam_vat.py do "<du-an>" ly   --tu 7 --den 15.8 --hop 795,555,250,280 --luc 7   # vật bất kỳ: khoanh ô quanh vật lúc --luc
 ./chay.sh bam_vat.py do "<du-an>" cam  --tu 51.7 --den 62 --mau cam --vung 700,0,1920,1080 # vật màu nổi: cam|kem|vang|do|xanh-la|xanh-duong|hong|trang
 ./chay.sh bam_vat.py do "<du-an>" tay  --tu 27 --den 40 --tay                              # đầu ngón trỏ (tay giơ cao nhất)
+./chay.sh bam_vat.py do "<du-an>" mat  --tu 88 --den 92 --mat                              # khuôn mặt: hộp + 478 điểm
 ```
 Lấy ô `--hop`: cắt 1 khung (`ffmpeg -ss <giây> -i <video> -frames:v 1 /tmp/k.png`), xem, đọc toạ độ vật. Vật tròn / màu rõ (bóng,
 quả cam) → `--mau` bền hơn (bay nhanh, nhoè vẫn bắt). Màu trùng chữ / đồ vật khác → thêm `--vung`.
@@ -105,6 +109,10 @@ hơn, đổi `--luc` sang lúc vật rõ nhất, hoặc đổi màu / vùng).
 ./chay.sh bam_vat.py ve "<du-an>" ly hoi                                                  # hơi nóng bốc lên
 ./chay.sh bam_vat.py ve "<du-an>" tay muc --tu 28.9 --den 33.3 --vung 1330,150,1870,380 --lat   # viết chữ trên không, chép ra vùng trống, lật cho đọc được
 ```
+Kiểu TỰ VIẾT trong `bam-fx/` (gọi y như trên): `set` (tia sét quanh vật), `holo` (hologram: vòng quay + vạch quét + số liệu,
+`--chu "PHAN TICH"`), `bang` (tinh thể băng + khói lạnh), `luoi-mat` (lưới mặt quét, sau `do --mat`). Viết kiểu mới:
+`bam-fx/HUONG-DAN.md`. XEM THỬ trước khi dựng: `./chay.sh bam_vat.py thu "<du-an>" <tên> <kiểu> [--tu --den]` → 4 khung ghép
+sẵn ở `_work/bam/thu-<tên>-<kiểu>.jpg`.
 Khối: `{"type": "blenderFx", "fx": "fx/bam-bong-lua", "start": …, "end": …, "fadeOut": 0.2, "z": 36}` (nền đen, render.py tự đặt
 blend screen). Vật ra khỏi khung / bị che lâu → hiệu ứng tự tắt dần, quay lại thì hiện lại.
 
