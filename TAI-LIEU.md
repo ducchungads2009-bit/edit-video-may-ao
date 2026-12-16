@@ -812,6 +812,8 @@ Mẫu người dùng tự lưu: `mau-cua-toi.json` (gốc tool) — nếu có, �
   (viền lửa quanh vật đang cầm), `ngam` (khung ngắm), `hoi` (hơi nóng), `muc` (viết chữ trên không). `gan` = ghi trackPts từ hộp đã dò
   vào khối có sẵn (thẻ giá, chip tên món… đi theo vật) — bền hơn track.py khi vật xoay / bị tay che. Dùng khi người nói CẦM / TUNG /
   CHỈ vào một vật; mỗi video 1–3 lần, đúng câu nhắc tới vật.
+- ĐỔI ÁO (`scripts/doi_ao.py`, HIEU-UNG-MOI.md mục 6): tô lại áo người nói (len Noel, len kẻ, màu trơn, hoạ tiết từ ảnh vải) giữ
+  nếp vải, vạch sáng quét khi đổi kiểu → khối `blenderFx` phủ kín đoạn đó. Dùng cho câu "thử đồ / đổi phong cách / mùa Noel…".
 - ẢNH → VIDEO 2.5D (parallax): `python scripts/parallax.py "<folder>" "<ảnh>" [--move dolly|orbit|pan|rise|zoomout] [--dur 4]`
   → `assets/_xu-ly/<tên>_parallax_<move>.mp4` (độ sâu bằng mô hình Depth Anything V2 — tự tải lần đầu; không tải được thì ước lượng
   bằng tách người). Dùng làm `src` của broll/card3d thay cho ảnh tĩnh phối cảnh / nội thất (sống động hơn Ken Burns).

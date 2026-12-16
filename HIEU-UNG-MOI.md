@@ -120,6 +120,19 @@ Cách dựng đẹp (đã thử trên video demo "Tuấn Võ" 16/12/2026):
   khoảng trống cạnh người, cuối cùng chữ in đẹp (khối text / canhAI) hiện đè lên nét mực.
 - Hiệu ứng cũ trong video gốc (chữ, thẻ của app khác) không xoá được trong tool — chọn clip sạch.
 
+## 6. ĐỔI ÁO trong video — `scripts/doi_ao.py` (kiểu "AI thay đồ", chạy offline, không tốn tiền API)
+
+Tách vùng áo từng khung (MediaPipe), tô kiểu áo mới nhưng giữ nếp vải + bóng của áo cũ; tay che áo vẫn nằm trên. Đổi qua lại
+nhiều kiểu bằng vạch sáng quét từ cổ xuống. Đẹp nhất khi áo gốc SÁNG, trơn (trắng / kem / xám nhạt), người ngồi yên tương đối.
+```
+./chay.sh doi_ao.py "<du-an>" thu-do --tu 24.9 --den 28.6 --chuoi "len-noel@25.55, mau:#1e1d1f@26.75, mau:#142850@27.85"
+```
+Kiểu: `len-noel` (áo len Noel) · `len-ke:#1f3a5f:#e8e2d0` (len kẻ ngang 2 màu) · `mau:#rrggbb` (đen #1e1d1f, navy #142850, đỏ đô
+#5a1420, xanh rêu #2f4a2a, be #c8b496) · `anh:assets/cua-ban/vai.jpg` (hoạ tiết từ ảnh vải). Giây = giây VIDEO GỐC; trước lần quét
+đầu là áo gốc. Lệnh in khối `blenderFx` (z 5, phủ kín đúng đoạn, fadeIn/fadeOut 0) + giây quét trên video xuất → đặt chip / text
+tên kiểu áo và tiếng `whoosh` đúng lúc quét. Đoạn phải nằm trong 1 cảnh liền (không qua điểm cắt). ~9 giây máy / 1 giây video.
+Hạn chế: không đổi được dáng áo (áo thun → vest), không thêm phụ kiện; muốn thay hẳn trang phục cần AI tạo sinh video (tốn phí, chưa có).
+
 ## Học chuyển động từ video mẫu
 
 Muốn làm giống một hiệu ứng thấy trên mạng mà khối sẵn chưa có: `HOC-CHUYEN-DONG.md` (tách khung → đo chuyển động → dựng
