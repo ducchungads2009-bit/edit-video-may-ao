@@ -16,7 +16,11 @@
        canh   trai | giua | phai
        co     cỡ tiêu đề (mặc định 96)
        mau    màu chữ chính (#FFFFFF)   nhan: màu nhấn (#E8C57E)
-       fontChinh / fontPhu / fontNho   (mặc định: heading của phong cách / "Noto Serif Display", "Noto Serif Display" nghiêng, "Hanken Grotesk")
+       fontChinh / fontPhu / fontNho   (mặc định: LẤY TỪ PHONG CÁCH — style.heading / style.heading nghiêng / style.font;
+              chỉ khi phong cách không có mới dùng Noto Serif Display / Hanken Grotesk)
+       hien   cách tiêu đề hiện ra — mặc định THEO style.text.anim của phong cách (mỗi video một vẻ):
+              truot (cả dòng trượt lên sau mặt nạ) | bat (từng ký tự bật lên, nghiêng nhẹ) | mo (từng ký tự tan mờ → nét)
+              | go (gõ chữ từng ký tự) | lat (lật 3D từng ký tự) | phong (từng từ phóng từ to về) | gian (từng từ giãn chữ + mờ → nét)
        vao    giây bắt đầu hiện (0.05)   ra: thời gian biến mất ở cuối (0.35; 0 = không ẩn)
        bong   độ đậm bóng chữ 0–1 (0.45) — đọc rõ trên nền sáng
        tach   ky-tu (mặc định: tiêu đề bật từng ký tự — GSAP SplitText) | tu (từng từ) | "" (cả dòng trượt lên như cũ) -->
@@ -48,9 +52,17 @@
   document.getElementById('root').dataset.duration = DUR;
   const kieu = D.kieu || 'muc-so';
   const X = D.x ?? 90, Y = D.y ?? 330, canh = D.canh || (kieu === 'chu-to' ? 'giua' : 'trai');
-  const MAU = D.mau || '#FFFFFF', NHAN = D.nhan || '#E8C57E';
-  const FC = D.fontChinh || (kieu === 'chu-to' ? 'Imbue' : 'Noto Serif Display');
-  const FP = D.fontPhu || 'Noto Serif Display', FN = D.fontNho || 'Hanken Grotesk';
+  const STT = ST.text || {};
+  const MAU = D.mau || '#FFFFFF', NHAN = D.nhan || STT.hlColor || ST.accent || '#E8C57E';
+  // font theo PHONG CÁCH của video (trước đây cố định Noto Serif Display + Hanken Grotesk → video nào cũng giống nhau)
+  const FC = D.fontChinh || ST.heading || (kieu === 'chu-to' ? 'Imbue' : 'Noto Serif Display');
+  const FP = D.fontPhu || ST.heading || 'Noto Serif Display', FN = D.fontNho || ST.font || 'Hanken Grotesk';
+  // cách chữ hiện: data.hien > suy từ style.text.anim > 'bat'
+  const ANIM2HIEN = {maskUp: 'truot', rise: 'truot', up: 'truot', slide: 'truot', fade: 'mo', blur: 'mo', soft: 'mo',
+    type: 'go', typeCursor: 'go', scramble: 'go', flip3d: 'lat', flip: 'lat', pop: 'phong', bounce: 'phong', stagger: 'bat',
+    wave: 'bat', spoken: 'gian', glitch: 'go', words: 'gian'};
+  const HIEN = D.hien || (D.tach === '' ? 'truot' : ANIM2HIEN[STT.anim] || 'bat');
+  const MASK = HIEN === 'truot' || HIEN === 'bat';   // 2 kiểu này giữ mặt nạ; kiểu khác chữ tự do (không cắt mép)
   const CO = Number(D.co) || (kieu === 'chu-to' ? 300 : kieu === 'hai-tang' ? 128 : 96);
   const VAO = Number(D.vao ?? 0.05), RA = Math.min(Number(D.ra ?? 0.35), DUR * 0.2);
   const SP = Math.min(1, DUR / 2.6);   // khối ngắn: mọi nhịp hiện nhanh theo tỉ lệ
@@ -69,7 +81,16 @@
     });
   };
   let blk, rule, num, gocs = [], doc, TL = null;
-  const TACH = D.tach ?? 'ky-tu';
+  const TACH = HIEN === 'truot' ? '' : (D.tach || ((HIEN === 'phong' || HIEN === 'gian') ? 'tu' : 'ky-tu'));
+  if (!MASK) { const css = document.createElement('style'); css.textContent = '.chinh.ln{overflow:visible}'; document.head.appendChild(css); }
+  const HIEN_TU = {   // [from, to-thêm, duration, stagger ký tự, stagger từ]
+    bat:   [{yPercent: 118, rotate: 7, opacity: 0}, {yPercent: 0, rotate: 0}, 0.8, 0.024, 0.07],
+    mo:    [{opacity: 0, filter: 'blur(14px)', yPercent: 12}, {filter: 'blur(0px)', yPercent: 0}, 0.9, 0.035, 0.09],
+    go:    [{opacity: 0}, {}, 0.01, 0.045, 0.12],
+    lat:   [{rotationX: -95, opacity: 0, transformOrigin: '50% 50% -0.4em'}, {rotationX: 0}, 0.75, 0.03, 0.08],
+    phong: [{scale: 1.9, opacity: 0, filter: 'blur(8px)'}, {scale: 1, filter: 'blur(0px)'}, 0.6, 0.03, 0.11],
+    gian:  [{opacity: 0, letterSpacing: '0.45em', filter: 'blur(6px)'}, {letterSpacing: '0em', filter: 'blur(0px)'}, 1.0, 0.03, 0.1],
+  };
 
   VideoScene.define({
     duration: DUR, fps: 30, width: 1080, height: 1920,
@@ -81,7 +102,7 @@
       const phu = {fontFamily: `'${FP}',serif`, fontSize: Math.round(CO * 0.42) + 'px', color: MAU, opacity: 0.92, marginTop: '14px', textShadow: sh(0.8)};
       const t0 = VAO;
       if (kieu === 'hai-tang') {
-        addLines(blk, (D.tren || 'TIỆN ÍCH').toUpperCase(), 'nho', {...nho, fontSize: '54px', fontWeight: 800, letterSpacing: '0.16em', color: MAU, fontFamily: `'${D.fontNho || 'Archivo'}',sans-serif`}, t0, 0.1);
+        addLines(blk, (D.tren || 'TIỆN ÍCH').toUpperCase(), 'nho', {...nho, fontSize: '54px', fontWeight: 800, letterSpacing: '0.16em', color: MAU, fontFamily: `'${FN}',sans-serif`}, t0, 0.1);
         addLines(blk, D.chinh || '*vô cực*', 'chinh', {...chinh, fontFamily: `'${FP}',serif`, fontStyle: 'italic', color: NHAN, marginTop: '-0.28em', fontSize: CO + 'px'}, t0 + 0.18, 0.12);
         if (D.phu) addLines(blk, D.phu, 'nho', {...nho, marginTop: '18px', color: MAU}, t0 + 0.5, 0.1);
       } else if (kieu === 'chu-to') {
@@ -125,9 +146,10 @@
           if (!L.el.parentElement.classList.contains('chinh')) continue;
           const sp = SplitText.create(L.el, {type: TACH === 'tu' ? 'words' : 'chars'});
           const parts = TACH === 'tu' ? sp.words : sp.chars;
-          TL.fromTo(parts, {yPercent: 118, rotate: TACH === 'tu' ? 3 : 7, opacity: 0},
-            {yPercent: 0, rotate: 0, opacity: 1, duration: 0.8 * SP, ease: 'expo.out', stagger: (TACH === 'tu' ? 0.07 : 0.024) * SP},
-            VAO + (L.t0 - VAO) * SP);
+          const H = HIEN_TU[HIEN] || HIEN_TU.bat;
+          if (HIEN === 'lat') L.el.style.perspective = '900px';
+          TL.fromTo(parts, H[0], {...H[1], opacity: 1, duration: H[2] * SP, ease: HIEN === 'go' ? 'none' : 'expo.out',
+            stagger: (TACH === 'tu' ? H[4] : H[3]) * SP}, VAO + (L.t0 - VAO) * SP);
           L.split = true;
         }
       }
@@ -152,7 +174,11 @@
       // từng dòng trượt lên từ sau mặt nạ, ra thì trượt tiếp lên
       if (TL) TL.seek(Math.min(t, TL.duration()));
       for (const L of LINES) {
-        if (L.split) { L.el.style.transform = `translateY(${-out * 108}%)`; continue; }
+        if (L.split) {
+          if (MASK) L.el.style.transform = `translateY(${-out * 108}%)`;
+          else { L.el.style.opacity = 1 - out; L.el.style.filter = out > 0 ? `blur(${out * 10}px)` : ''; }
+          continue;
+        }
         const k = ease.outExpo(prog(t, VAO + (L.t0 - VAO) * SP, 0.7 * SP));
         L.el.style.transform = `translateY(${lerp(108, 0, k) - out * 108}%)`;
       }

@@ -132,7 +132,8 @@ theo đồng hồ, `ScrollTrigger`, `Draggable`, `Observer`, `GSDevTools`. Ngẫ
 - SplitText + tiếng Việt: tách `chars` giữ nguyên ký tự có dấu (ký tự tổ hợp sẵn) — xem `_thu.jpg` để chắc dấu không bị tách rời.
   Chữ có thẻ con (`<em>`) vẫn tách được (giữ thẻ).
 - ScrambleText: `chars` chỉ là ký tự dùng lúc xáo; chữ cuối cùng là `text` — đủ dấu.
-- Cảnh dựng sẵn dùng GSAP làm ví dụ: `chu-tap-chi` (`data.tach`: `ky-tu` | `tu` — tiêu đề hiện từng ký tự / từ bằng SplitText).
+- Cảnh dựng sẵn dùng GSAP làm ví dụ: `chu-tap-chi` (`data.hien`: truot | bat | mo | go | lat | phong | gian — mặc định theo
+  style.text.anim; font mặc định = style.heading / style.font của phong cách; `data.tach`: `ky-tu` | `tu`).
 
 ## 4. Font (đủ dấu tiếng Việt)
 CHỈ dùng các họ font dưới đây (nằm trong `./lib/fonts/fonts.css`, subset tiếng Việt thật). Soát báo lỗi cảnh khai báo font ngoài

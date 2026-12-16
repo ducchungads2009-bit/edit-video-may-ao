@@ -195,6 +195,62 @@ def source(folder: Path, name: str):
     return mau_style(folder) if name == "_mau" else load(name)
 
 
+
+# ---- nhật ký phong cách tự sáng tạo đã dùng (chống lặp font / cách chữ hiện giữa các video) ----
+DA_DUNG = ROOT / "_cache" / "sang-tao-da-dung.json"
+GOI_Y_TIEU_DE = ["Imbue", "Prata", "Fraunces", "Yeseva One", "Gideon Roman", "Viaoda Libre", "Literata", "Newsreader", "Spectral",
+                 "EB Garamond", "Montagu Slab", "Bitter", "Big Shoulders Display", "League Gothic", "Francois One", "Alumni Sans",
+                 "Saira", "Calistoga", "Chonburi", "Rowdies", "Tektur", "Phudu", "Vina Sans", "Unica One", "Space Grotesk",
+                 "Geologica", "Archivo", "Lexend Exa", "Mona Sans", "Quicksand", "Comfortaa", "Kanit"]
+GOI_Y_THAN = ["Geologica", "Archivo", "Space Grotesk", "Onest", "Epilogue", "Inter Tight", "Mona Sans", "Geist", "Commissioner",
+              "SUSE", "Afacad", "Work Sans", "Public Sans", "Chivo", "Encode Sans", "Barlow Semi Condensed", "Nunito Sans", "Mulish"]
+GOI_Y_HIEN = ["truot (anim maskUp)", "mo (anim blur)", "go (anim typeCursor)", "lat (anim flip3d)", "phong (anim pop)",
+              "gian (anim spoken)", "bat (anim stagger)"]
+
+
+def _st_tom_tat(sj: dict) -> dict:
+    st = sj.get("style") or {}
+    tx = st.get("text") or {}
+    return {"ten": sj.get("ten"), "heading": st.get("heading") or st.get("font"), "font": st.get("font"),
+            "fonts": st.get("fonts") or [], "anim": tx.get("anim"), "look": tx.get("look"),
+            "chu": (sj.get("thanhPhan") or {}).get("dohoa") or ((st.get("graphics") or {}).get("ghiChu") or "")[:80]}
+
+
+def ghi_da_dung(folder: Path, sj: dict):
+    import time
+    try:
+        j = json.loads(DA_DUNG.read_text(encoding="utf-8"))
+    except Exception:
+        j = []
+    key = folder.name
+    j = [x for x in j if x.get("du_an") != key]
+    j.append({"du_an": key, "luc": time.strftime("%Y-%m-%d %H:%M"), **_st_tom_tat(sj)})
+    DA_DUNG.parent.mkdir(parents=True, exist_ok=True)
+    DA_DUNG.write_text(json.dumps(j[-30:], ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def in_da_dung(folder: Path, n: int = 5):
+    """in video tự sáng tạo gần đây + 1 gợi ý ngẫu nhiên (máy ảo mỗi lần là máy mới, không có nhật ký → gợi ý ngẫu nhiên vẫn chống lặp)."""
+    import random
+    try:
+        j = json.loads(DA_DUNG.read_text(encoding="utf-8"))
+    except Exception:
+        j = []
+    j = [x for x in j if x.get("du_an") != folder.name][-n:]
+    if j:
+        print("ĐÃ DÙNG GẦN ĐÂY (video tự sáng tạo trước) — KHÔNG lặp font tiêu đề, cặp font, cách chữ hiện của 3 video gần nhất"
+              " (SANG-TAO.md mục 4c):")
+        for x in reversed(j):
+            print(f"  · {x.get('luc')} {x.get('du_an')}: “{x.get('ten')}” — tiêu đề {x.get('heading')} / thân {x.get('font')}"
+                  f" · chữ hiện {x.get('anim') or '?'} · {x.get('chu') or ''}")
+    dung = {x.get("heading") for x in j[-3:]}
+    r = random.Random()
+    td = r.choice([f for f in GOI_Y_TIEU_DE if f not in dung] or GOI_Y_TIEU_DE)
+    th = r.choice([f for f in GOI_Y_THAN if f != td])
+    print(f"GỢI Ý NGẪU NHIÊN cho video này (đổi được nếu đề bài thiết kế cần chất chữ khác — nhưng ĐỪNG quay về Noto Serif Display +"
+          f" Hanken Grotesk theo thói quen): tiêu đề {td} · thân {th} · chữ hiện {r.choice(GOI_Y_HIEN)}")
+
+
 def mix_of(folder: Path) -> dict:
     """{thành phần: nguồn} của dự án ('' / thiếu = mặc định)"""
     f = folder / "phong-cach-tron.json"
@@ -818,8 +874,14 @@ if __name__ == "__main__":
                       " ý tưởng video) + lời thoại + sheet.jpg, đặt ra phong cách riêng hợp nội dung (được mượn từng mục từ bộ có sẵn:"
                       " `phongcach.py ds`, font: `phongcach.py fonts`), ghi"
                       f' "{st_f}" + ghi-chu.md cùng thư mục, rồi chạy lại lệnh này.')
+                in_da_dung(f)
                 sys.exit(0)
             sj = sangtao_style(f)
+            in_da_dung(f)
+            try:
+                ghi_da_dung(f, sj)
+            except Exception:
+                pass
             print(f"Phong cách: AI TỰ SÁNG TẠO — “{sj.get('ten')}”" + (f": {sj.get('y_tuong') or sj.get('mo_ta')}" if (sj.get('y_tuong') or sj.get('mo_ta')) else ""))
         labels = {c[0]: c[1] for c in COMPONENTS}
         ps = project_style(f) or {}
