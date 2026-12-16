@@ -445,7 +445,7 @@ def main(a):
     if tiles:
         while len(tiles) % 3:
             tiles.append(np.zeros_like(tiles[0]))
-        cv2.imwrite(str(work / "san-vfx.jpg"), np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]))
+        bam_vat.imwrite_u(str(work / "san-vfx.jpg"), np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]))
     print(f"Theo lời nói: {len(T)} lần nhắc vật / thứ có thể làm hiệu ứng:")
     for r in T[:8]:
         print(f"  {r['luc_noi']:6.2f}s “{r['cum']}” → {r['ten']:<22} {r.get('khop', '')}")

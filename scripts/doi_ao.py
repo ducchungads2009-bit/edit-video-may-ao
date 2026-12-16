@@ -118,7 +118,7 @@ def make_look(spec, folder):
     if spec.startswith("mau:"):
         return ("mau", hexbgr(spec[4:]))
     if spec.startswith("anh:"):
-        im = cv2.imread(str(folder / spec[4:]))
+        im = bam_vat.imread_u(str(folder / spec[4:]))
         if im is None:
             raise SystemExit(f"Không đọc được ảnh vải {spec[4:]}")
         # làm phẳng sáng (giữ hoạ tiết), lặp kín 1600x1200
@@ -242,7 +242,7 @@ def main(a):
         if sp.any():
             res = cv2.add(res, cv2.add(sp, cv2.GaussianBlur(sp, (0, 0), 3)))
         n += 1
-        cv2.imwrite(str(dst / f"{n:04d}.jpg"), res, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        bam_vat.imwrite_u(str(dst / f"{n:04d}.jpg"), res, [cv2.IMWRITE_JPEG_QUALITY, 92])
     seg.close()
     if not n:
         raise SystemExit("Không đọc được khung nào (kiểm tra --tu/--den)")

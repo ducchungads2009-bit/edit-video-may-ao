@@ -208,7 +208,7 @@ def main(a):
             anchor0 = anc if anchor0 is None else anchor0
             dx, dy = anc - anchor0 + np.array(lech)
             out = cv2.warpAffine(out, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H))
-        cv2.imwrite(str(dst / f"{fi + 1:04d}.webp"), out, [cv2.IMWRITE_WEBP_QUALITY, 92])
+        bam_vat.imwrite_u(str(dst / f"{fi + 1:04d}.webp"), out, [cv2.IMWRITE_WEBP_QUALITY, 92])
         if fi in (int(n * .15), int(n * .4), int(n * .65), int(n * .9)):
             keep.append(out)
     (dst / "fx.json").write_text(json.dumps({"fps": FPS, "w": W, "h": H, "ext": "webp", "screen": False, "chu": chu, "kieu": kieu,
@@ -237,7 +237,7 @@ def main(a):
         tiles.append(cv2.resize(im, (W // 2, H // 2)))
     pv = folder / "_work" / "chu-vfx"
     pv.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(pv / f"{name}.jpg"), np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles) - 1, 2)]))
+    bam_vat.imwrite_u(str(pv / f"{name}.jpg"), np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles) - 1, 2)]))
     rel = dst.relative_to(folder).as_posix()
     print(f"Đã dựng chữ '{chu}' kiểu {kieu}: {n} khung → {rel}. XEM: {pv / (name + '.jpg')}")
     print(f'Khối: {{"type": "blenderFx", "fx": "{rel}", "start": <giây xuất>, "end": <start + {dai:g}>, "fadeIn": 0, "fadeOut": 0, "z": 40}}')
