@@ -471,7 +471,8 @@ Nếu thư mục này có file (giao diện: thẻ "🖼 Tư liệu minh họa c
 **ẢNH THẬT TRƯỚC, STOCK SAU (quy tắc cứng — chi tiết CHAT-LUONG.md mục 2–3).** Video nói về một dự án / địa danh cụ thể → ảnh
 thật của đúng dự án (phối cảnh, tiện ích) tìm trên web, tải bằng `python scripts/stock.py url "<folder>" <ten-ngan> "<link ảnh>"`
 [--nguon "Ảnh: …"] (webp tự đổi jpg). Ảnh ngang: broll phủ kín + lia `panFrom`/`panTo`. Không thu nhỏ ảnh giữa nền màu, không tự
-viết script ghép / dựng khung thay tool. Hết ảnh thật mới tới Openverse, rồi Pixabay.
+viết script ghép / dựng khung thay tool. Hết ảnh thật mới tới Openverse, rồi Pixabay. Ý trừu tượng / số liệu / quy trình / so sánh /
+vị trí, hoặc khi thiếu source → được TỰ VẼ khung hình minh hoạ bằng cảnh AI (SANG-TAO.md mục 4f), không bắt buộc 100% dùng ảnh / clip.
 
 Stock (Pixabay, miễn phí thương mại; video tải về tối đa Full HD):
 ```
