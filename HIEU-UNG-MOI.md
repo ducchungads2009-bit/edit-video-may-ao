@@ -141,6 +141,21 @@ Kiểu: `len-noel` (áo len Noel) · `len-ke:#1f3a5f:#e8e2d0` (len kẻ ngang 2 
 tên kiểu áo và tiếng `whoosh` đúng lúc quét. Đoạn phải nằm trong 1 cảnh liền (không qua điểm cắt). ~9 giây máy / 1 giây video.
 Hạn chế: không đổi được dáng áo (áo thun → vest), không thêm phụ kiện; muốn thay hẳn trang phục cần AI tạo sinh video (tốn phí, chưa có).
 
+## 7. CHỮ VFX — `scripts/chu_vfx.py` (chữ tiếng Việt có hiệu ứng thật, kiểu ở `chu-fx/`)
+
+Chữ cháy, chữ điện, hạt tụ thành chữ, chữ tan thành hạt, neon chập chờn, vệt sáng quét kim loại, glitch — dựng thành chuỗi khung
+trong suốt cho khối `blenderFx` (đặt đúng giây xuất, z 40). Dùng cho 1–3 câu / từ khoá đắt nhất; chữ còn lại vẫn là khối text.
+```
+./chay.sh chu_vfx.py "<du-an>" gia --chu "GIÁ CHỈ 2,4 TỶ" --dong2 "căn góc 2PN" --kieu quet --font "Be Vietnam Pro" --dam 900 \
+    --co 130 --mau "#ffffff" --mau2 "#ffd27a" --x 0.5 --y 420 --dai 2.5 --nen 12.3
+./chay.sh chu_vfx.py "<du-an>" gia-ly --chu "23.000Đ" --kieu quet --x 920 --y 380 --bam ly --tu 8.9   # chữ đi theo vật đã dò
+```
+Kiểu: `hat-vao` (hé lộ, mở đầu) · `quet` (giá, tên, thương hiệu) · `lua` (hot, sale, bùng nổ) · `dien` (công nghệ, AI, sốc) · `glitch`
+(sự thật, bất ngờ) · `neon` (đêm, quán, trẻ trung; `--mau` = màu ống) · `hat-ra` (kết, biến mất) · kiểu tự viết `chu-fx/<kiểu>.py`
+(chu-fx/HUONG-DAN.md). Ảnh xem thử `_work/chu-vfx/<tên>.jpg` (4 khung; `--nen <giây gốc>` = nền là khung video thật). Font tự tải
+.ttf (font_moi.py) lần đầu. ~12 giây máy / 1 giây chữ (máy ảo 2 nhân). Khối in sẵn:
+`{"type": "blenderFx", "fx": "fx/chu-gia", "start": <giây xuất>, "end": <+dai>, "fadeIn": 0, "fadeOut": 0, "z": 40}`.
+
 ## Học chuyển động từ video mẫu
 
 Muốn làm giống một hiệu ứng thấy trên mạng mà khối sẵn chưa có: `HOC-CHUYEN-DONG.md` (tách khung → đo chuyển động → dựng
