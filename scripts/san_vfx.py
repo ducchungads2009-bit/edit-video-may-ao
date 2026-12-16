@@ -4,6 +4,8 @@
   • VIẾT / CHỈ TAY — chỉ duỗi ngón trỏ, tay giơ cao                    → mực viết trên không / điểm chỉ
   • ÁO SÁNG TRƠN — đổi áo được                                        → doi_ao.py (nếu lời nói nhắc áo, đồ, Noel, Tết…)
   • KHUÔN MẶT RÕ — cận mặt                                             → lưới mặt quét (nếu lời nói nhắc cảm xúc, AI, biểu cảm…)
+  • THEO LỜI NÓI (mục A, ưu tiên): lời nhắc "quả cầu", "cái cốc", "áo", "khuôn mặt", "giá"… đúng lúc nào → ghép với vật đang cầm / tung /
+    mặc lúc đó → hiệu ứng cho ĐÚNG vật được nói, đỉnh hiệu ứng trùng lúc nói.
 Đối chiếu lời nói (_work/words.json) quanh mỗi khoảnh khắc để gợi ý hiệu ứng hợp nghĩa câu, rồi IN SẴN LỆNH bam_vat.py / doi_ao.py.
 
   ./chay.sh san_vfx.py "<folder>" [--tu s --den s] [--fps 8]
@@ -43,6 +45,49 @@ def words_in(folder: Path, a, b):
     return " ".join(w.get("w", "") for w in W if a - 0.8 <= float(w.get("start", -9)) <= b + 0.8)
 
 
+# VẬT / THỨ ĐƯỢC NHẮC trong lời nói -> nhóm + hiệu ứng hợp (thứ tự ưu tiên). Bộ từ chỉ là trợ giúp: AI đạo diễn đọc cả lời
+# (cả "cái này", "nó", "món này"…) để ghép đúng vật — SANG-TAO.md mục 4e.
+VAT = [
+    (r"quả cầu|quả bóng|trái bóng|\bbóng\b|quả banh|\bbanh\b", "vat", ["nangluong", "lua", "set"], None, "quả cầu / bóng"),
+    (r"\bcốc\b|\bly\b|\btách\b|cà phê|cafe|trà sữa|\btrà\b|\bphở\b|\btô\b|\bbát\b", "vat", ["ngam", "hoi", "the-gia"], None, "cốc / ly / đồ nóng"),
+    (r"quả cam|trái cam|\bcam\b", "vat", ["ngam", "holo", "the-chu"], "cam", "quả cam"),
+    (r"quả táo|trái táo|\btáo\b|trái cây|hoa quả|quả chuối|\bchuối\b|\bxoài\b|\bdưa\b", "vat", ["ngam", "holo", "the-chu"], None, "trái cây"),
+    (r"\bchai\b|\blon\b|nước ngọt|nước suối|\bbia\b|\bkem\b|\bđá\b|lạnh", "vat", ["bang", "ngam"], None, "đồ lạnh / chai / lon"),
+    (r"điện thoại|iphone|samsung|máy tính|laptop|tai nghe|đồng hồ|sản phẩm|\bhộp\b|món này|cái này", "vat", ["holo", "ngam", "set"], None, "sản phẩm / đồ cầm tay"),
+    (r"\btiền\b|\bgiá\b|nghìn|ngàn|triệu|\btỷ\b|\btỉ\b|đồng\b|\bk\b", "gia", ["quet"], None, "giá / tiền"),
+    (r"\báo\b|áo len|sơ mi|quần áo|trang phục|\bmặc\b|outfit|thay đồ|đổi đồ", "ao", ["doiao"], None, "áo / trang phục"),
+    (r"khuôn mặt|gương mặt|biểu cảm|cảm xúc|\bcười\b|nhăn|cau mày|ánh mắt|\bmặt\b", "mat", ["luoi-mat"], None, "khuôn mặt / biểu cảm"),
+    (r"\bviết\b|chữ ký|\bký\b|\bkí\b|tên mình|\bvẽ\b|ngón tay|trên không", "tay", ["muc"], None, "viết / vẽ bằng tay"),
+    (r"\blửa\b|\bcháy\b|bùng nổ|\bnổ\b|năng lượng|sức mạnh", "chu", ["lua"], None, "lửa / năng lượng"),
+    (r"\bđiện\b|\bsét\b|công nghệ|\bai\b|trí tuệ nhân tạo|robot", "chu", ["dien", "glitch"], None, "công nghệ / AI"),
+]
+
+
+def nhac_vat(folder):
+    """các lần lời nói NHẮC tới một vật / thứ: [(giây, cụm từ, nhóm, hiệu ứng, màu, tên)]"""
+    try:
+        W = json.loads((folder / "_work" / "words.json").read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    out = []
+    for i in range(len(W)):
+        for n in (3, 2, 1):  # ghép 1–3 chữ liền nhau ("quả cầu", "cà phê", "áo len")
+            if i + n > len(W):
+                continue
+            cum = " ".join(w.get("w", "") for w in W[i:i + n]).lower()
+            hit = next((v for v in VAT if re.fullmatch(r"(?:%s)" % v[0], cum)), None)
+            if hit:
+                out.append((float(W[i].get("start", 0)), cum, *hit[1:]))
+                break
+    # gộp lần nhắc cùng nhóm trong 2,5 giây
+    res = []
+    for m in out:
+        if res and res[-1][2] == m[2] and m[0] - res[-1][0] < 2.5:
+            continue
+        res.append(m)
+    return res
+
+
 def hints(text):
     t = text.lower()
     return [h for rx, h in KW if re.search(rx, t)]
@@ -67,6 +112,12 @@ def color_preset(hsv_med):
     if 150 <= h <= 172 and s >= 80:
         return "hong"
     return None
+
+
+def bam_vat_slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.replace("đ", "d").replace("Đ", "D"))
+    return "".join(ch for ch in t if unicodedata.category(ch) != "Mn").lower()
 
 
 def finger_ext(P, tip, pip):
@@ -244,6 +295,71 @@ def main(a):
         M.append({"loai": "mat-ro", "tu": mats[0]["t"], "den": mats[-1]["t"], "box": None, "luc": mats[len(mats) // 2]["t"],
                   "can": round(float(np.median([f["mat"] for f in mats])), 3)})
 
+    # ---- THEO LỜI: vật được nhắc lúc nào -> đang cầm / tung / mặc vật nào lúc đó -> hiệu ứng cho ĐÚNG vật đó
+    q_ = f'"{folder.name}"'
+    T = []
+    ten_tap = {}  # khoảnh khắc (đoạn cầm vật) -> tên vật đã đặt (nhắc nhiều lần cùng 1 vật thì dò 1 lần)
+    da_do = set()
+    for ts, cum, nhom, fxs, mau, ten in nhac_vat(folder):
+        r = {"luc_noi": round(ts, 2), "cum": cum, "nhom": nhom, "ten": ten, "hieu_ung": fxs, "lenh": []}
+        gan = [m for m in M if m["loai"] in ("cam-vat", "tung-vat") and m["tu"] - 2.0 <= ts <= m["den"] + 2.5]
+        if nhom == "chu" and gan:  # "năng lượng", "công nghệ"… nói trong lúc cầm vật -> hiệu ứng lên chính vật đó
+            nhom, fxs = "vat", [{"lua": "nangluong", "dien": "set", "glitch": "holo"}.get(f, f) for f in fxs] + (["lua"] if "lua" in fxs else [])
+            r["hieu_ung"] = fxs
+        if nhom in ("vat", "gia") and gan:
+            cam = [m for m in gan if m["loai"] == "cam-vat"]
+            tung = [m for m in gan if m["loai"] == "tung-vat"]
+            src = min(cam or gan, key=lambda m: abs((m["tu"] + m["den"]) / 2 - ts))
+            mau_ = mau or src.get("mau")
+            key = (round(src["tu"], 2), round(src["den"], 2))
+            if key not in ten_tap:
+                base = re.sub(r"[^a-z0-9]+", "-", bam_vat_slug(cum if nhom == "vat" else "vat"))[:12].strip("-") or "vat"
+                while base in ten_tap.values():
+                    base += "2"
+                ten_tap[key] = base
+            ten_v = ten_tap[key]
+            a_, b_ = min(m["tu"] for m in gan) - 0.3, max(m["den"] for m in gan) + 0.3
+            dov = f"--mau {mau_}" if mau_ else "--hop " + ",".join(str(v) for v in src["box"]) + f" --luc {src['luc']:.2f}"
+            r["vat"] = {"ten": ten_v, "tu": round(a_, 2), "den": round(b_, 2), "box": src["box"], "mau": mau_, "tung": [(m["tu"], m["den"]) for m in tung]}
+            if ten_v not in da_do:
+                r["lenh"].append(f"bam_vat.py do {q_} {ten_v} --tu {max(0, a_):.2f} --den {b_:.2f} {dov}")
+                da_do.add(ten_v)
+            else:
+                r["lenh"].append(f"# vật '{ten_v}' đã dò ở trên")
+            if nhom == "gia":
+                r["lenh"].append(f'chu_vfx.py {q_} gia --chu "<con số đúng như lời nói>" --kieu quet --bam {ten_v} --tu {ts:.2f} --lech 0,-160 --nen {ts:.2f}')
+            for fx in fxs:
+                if fx == "quet":
+                    continue  # chữ — đã có dòng chu_vfx ở trên
+                if fx == "lua":
+                    for (ta, tb) in r["vat"]["tung"] or []:
+                        r["lenh"].append(f"bam_vat.py ve {q_} {ten_v} lua --tu {ta - 0.1:.2f} --den {tb + 0.1:.2f}   # đúng lúc bay")
+                elif fx == "the-gia":
+                    r["lenh"].append(f'chip "<tên món · giá>" + bam_vat.py gan {q_} {ten_v} <số khối> --diem 0.5,0   # thẻ đi theo vật')
+                elif fx == "the-chu":
+                    r["lenh"].append(f'chu_vfx.py {q_} {ten_v}-chu --chu "<thông tin về {ten}>" --kieu quet --bam {ten_v} --tu {ts:.2f} --lech 0,-150')
+                else:
+                    r["lenh"].append(f"bam_vat.py thu {q_} {ten_v} {fx} --tu {max(a_, ts - 0.3):.2f} --den {min(b_, ts + 3):.2f}")
+            r["khop"] = "đang cầm / tung vật lúc nói"
+        elif nhom == "ao" and any(m["loai"] == "ao-sang-tron" for m in M):
+            r["lenh"].append(f'doi_ao.py {q_} ao --tu {ts - 0.2:.2f} --den {ts + 3.5:.2f} --chuoi "<kiểu theo lời, vd len-noel>@{ts + 0.3:.2f}"')
+            r["khop"] = "áo sáng trơn — đổi được"
+        elif nhom == "mat" and any(m["loai"] == "mat-ro" for m in M):
+            r["lenh"] += [f"bam_vat.py do {q_} mat --tu {ts - 0.3:.2f} --den {ts + 3.2:.2f} --mat", f"bam_vat.py thu {q_} mat luoi-mat"]
+            r["khop"] = "mặt rõ"
+        elif nhom == "tay":
+            viet = [m for m in M if m["loai"] in ("viet-tren-khong", "chi-tay") and m["tu"] - 2 <= ts <= m["den"] + 2]
+            if viet:
+                v = viet[0]
+                r["lenh"] += [f"bam_vat.py do {q_} tay --tu {v['tu']:.2f} --den {v['den']:.2f} --tay",
+                              f"bam_vat.py thu {q_} tay muc --vung <vùng trống> --lat"]
+                r["khop"] = "đang viết / chỉ tay"
+        if not r["lenh"]:  # nhắc mà không thấy vật / hành động tương ứng -> chữ VFX cho chính cụm từ, hoặc khoanh tay vật
+            k = fxs[0] if nhom == "chu" else ("quet" if nhom in ("vat", "gia") else "hat-vao")
+            r["lenh"].append(f'chu_vfx.py {q_} noi-{int(ts)} --chu "<cụm từ / câu chứa \"{cum}\">" --kieu {k if k in ("quet", "lua", "dien", "glitch", "neon", "hat-vao", "hat-ra") else "quet"} --nen {ts:.2f}')
+            r["khop"] = "không thấy vật trong tay lúc nói — XEM khung, có vật thì khoanh --hop; không thì làm chữ VFX"
+        T.append(r)
+
     # ---- lời nói + gợi ý lệnh
     q = f'"{folder.name}"'
     for m in M:
@@ -280,11 +396,20 @@ def main(a):
         m["diem"] = round(base + min(4.0, m["den"] - m["tu"]) * 0.5 + 2 * len(hs_), 2)
     M.sort(key=lambda m: -m["diem"])
     work = folder / "_work"
-    (work / "san-vfx.json").write_text(json.dumps(M, ensure_ascii=False, indent=1), encoding="utf-8")
+    (work / "san-vfx.json").write_text(json.dumps({"theo_loi": T, "khoanh_khac": M}, ensure_ascii=False, indent=1), encoding="utf-8")
     NAME = {"cam-vat": "CẦM VẬT", "tung-vat": "TUNG VẬT", "viet-tren-khong": "VIẾT TRÊN KHÔNG", "chi-tay": "CHỈ TAY",
             "ao-sang-tron": "ÁO SÁNG TRƠN (đổi áo được)", "mat-ro": "KHUÔN MẶT RÕ"}
     md = [f"# Săn khoảnh khắc VFX — {folder.name}", "", f"{len(M)} khoảnh khắc (giây VIDEO GỐC). Chọn 1–3 cái khớp ý câu nói nhất; "
           "XEM _work/san-vfx.jpg; mọi lệnh chạy bằng ./chay.sh (máy ảo) hoặc nho_may.py bamvat / doiao (máy thật).", ""]
+    if T:
+        md += ["# A. THEO LỜI NÓI — ưu tiên (vật được NHẮC + đang cầm / tung / mặc đúng lúc đó)", "",
+               "Hiệu ứng làm cho ĐÚNG vật được nói, đỉnh hiệu ứng trùng lúc nói (± 0,3 giây). Đọc lại cả câu trong transcript để chắc "
+               "đúng vật (\"cái này\", \"nó\" cũng có thể chỉ vật).", ""]
+        for i, r in enumerate(T, 1):
+            md.append(f"### A{i}. {r['luc_noi']:.2f}s nói “{r['cum']}” → {r['ten']} — {r.get('khop', '')}")
+            md.append("Hiệu ứng hợp: " + ", ".join(r["hieu_ung"]))
+            md += ["```", *r["lenh"], "```", ""]
+        md += ["# B. MỌI KHOẢNH KHẮC THẤY ĐƯỢC TRONG HÌNH", ""]
     for i, m in enumerate(M, 1):
         md.append(f"## {i}. {NAME[m['loai']]} — {m['tu']:.2f}–{m['den']:.2f}s" + (f"  (màu: {m['mau']})" if m.get("mau") else ""))
         if m["loi"]:
@@ -314,7 +439,10 @@ def main(a):
         while len(tiles) % 3:
             tiles.append(np.zeros_like(tiles[0]))
         cv2.imwrite(str(work / "san-vfx.jpg"), np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]))
-    print(f"Tìm được {len(M)} khoảnh khắc → {work / 'san-vfx.md'} (+ san-vfx.jpg). Top:")
+    print(f"Theo lời nói: {len(T)} lần nhắc vật / thứ có thể làm hiệu ứng:")
+    for r in T[:8]:
+        print(f"  {r['luc_noi']:6.2f}s “{r['cum']}” → {r['ten']:<22} {r.get('khop', '')}")
+    print(f"Trong hình: {len(M)} khoảnh khắc → {work / 'san-vfx.md'} (+ san-vfx.jpg). Top:")
     for m in M[:6]:
         print(f"  {NAME[m['loai']]:<28} {m['tu']:6.2f}–{m['den']:6.2f}s  {'/'.join(m['goiy']) or ''}")
 

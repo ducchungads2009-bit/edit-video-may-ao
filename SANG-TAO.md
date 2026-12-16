@@ -154,12 +154,20 @@ vo-kinh, bass-drop, reverse, thud, coin).
 Video có NGƯỜI NÓI → LUÔN chạy `./chay.sh san_vfx.py "<du-an>"` (sau prepare, trước bảng nhịp) và XEM `_work/san-vfx.jpg` +
 `_work/san-vfx.md`: nó tự tìm lúc người nói CẦM VẬT, TUNG VẬT, VIẾT / CHỈ TAY trên không, áo sáng trơn (đổi áo được), cận mặt —
 kèm lời nói lúc đó + lệnh dựng in sẵn. Không ai phải chỉ chỗ; người dùng KHÔNG cần dặn.
-1. Chọn 1–3 khoảnh khắc mà HÀNH ĐỘNG KHỚP LỜI (cầm ly đúng lúc nói giá; tung bóng đúng câu cao trào; viết đúng lúc giới thiệu tên).
-   Đưa vào BẢNG NHỊP như một kỹ thuật mạnh (≤ 1–2 lần / video, có tiếng đi kèm). Không có khoảnh khắc khớp → không ép.
-2. Chọn hiệu ứng theo NGHĨA câu, không theo thói quen: đồ nóng → `hoi`; đồ lạnh → `bang`; năng lượng / cao trào → `nangluong` rồi
-   `lua` khi tung; công nghệ / AI → `set`, `holo`; giới thiệu món / giá → `ngam` + thẻ giá đi theo (chip + `bam_vat.py gan`);
-   tên / chữ ký → `muc` (chép ra vùng trống, `--lat`) rồi chữ in; cảm xúc / "AI đọc khuôn mặt" → `do --mat` + `luoi-mat`;
-   "thử đồ", Noel, Tết, đổi phong cách → `doi_ao.py`. HIEU-UNG-MOI.md mục 5–6.
+1. HIỆU ỨNG THEO NỘI DUNG — nói gì làm nấy. Đọc mục A "THEO LỜI NÓI" của san-vfx.md TRƯỚC: lời nhắc "quả cầu" thì hiệu ứng ở
+   quả cầu, "cái cốc" thì ở cái cốc, "cái áo" thì đổi áo, "khuôn mặt / cảm xúc" thì lưới mặt, "giá …" thì con số đó thành chữ VFX
+   đi theo món đồ — ĐÚNG vật được nói, ĐÚNG lúc nói (hiệu ứng bắt đầu ~0,3 giây trước chữ đó, đỉnh trùng chữ đó, giữ tới hết câu).
+   Bộ từ của san_vfx chỉ là trợ giúp: TỰ ĐỌC transcript để bắt cả cách nói khác ("cái này", "nó", "món này", "em này", tên riêng của
+   sản phẩm) và xem khung hình lúc đó vật nào đang được cầm / chỉ. Không làm hiệu ứng cho vật KHÔNG được nhắc (trừ khi đó là
+   hành động nổi bật — tung bóng — và câu đang ở cao trào). Hành động mà lời không nhắc → để yên hoặc chỉ hiệu ứng rất nhẹ.
+   Lời nhắc vật mà trong hình KHÔNG có vật: dùng chữ VFX cho cụm từ đó, hoặc gắn hiệu ứng vào bàn tay (`do --tay` + `lua` /
+   `nangluong` = quả cầu năng lượng trong tay) nếu người nói đang giơ tay như cầm, hoặc cảnh AI minh hoạ.
+   Mỗi video 1–3 khoảnh khắc mạnh nhất (đưa vào BẢNG NHỊP, có tiếng đi kèm). Không ép khi không khớp.
+2. Chọn kiểu hiệu ứng theo NGHĨA của vật / câu: đồ nóng → `hoi`; đồ lạnh → `bang`; quả cầu / năng lượng / cao trào → `nangluong`
+   khi cầm, `lua` đúng đoạn bay; công nghệ / AI → `set`, `holo`; giới thiệu món / giá → `ngam` + thẻ hoặc chữ VFX đi theo vật
+   (`chu_vfx.py --bam`, `bam_vat.py gan`); tên / chữ ký → `muc` (chép ra vùng trống, `--lat`) rồi chữ in; cảm xúc / "AI đọc khuôn
+   mặt" → `do --mat` + `luoi-mat`; áo, "thử đồ", Noel, Tết, đổi phong cách → `doi_ao.py` (kiểu áo theo lời: "áo len" → len-noel,
+   "áo đen" → mau:#1e1d1f…). HIEU-UNG-MOI.md mục 5–7.
 3. KHÔNG có hiệu ứng hợp ý? TỰ VIẾT kiểu mới `bam-fx/<kiểu>.py` (bam-fx/HUONG-DAN.md: hàm `ve(c)` vẽ lên 3 lớp sáng theo hộp vật,
    chuyển động là hàm của thời gian) — ví dụ vật hút hạt vào như nam châm, vòng sóng âm khi gõ, cánh hoa bay quanh bó hoa, đồng
    xu bắn ra khi nói "tiết kiệm". `bam_vat.py thu …` xem 4 khung → sửa tới đẹp → `ve`. Kiểu hay giữ lại cho video sau.
