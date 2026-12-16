@@ -20,7 +20,8 @@ Phong cách có 11 mục: chu · phude · chuyencanh · hieuung · dohoa · bocu
 - Xem thư viện: `python scripts/phongcach.py ds` (mô tả từng bộ) · `... xem "<bộ>"` (thông số + ghi chú). Mục nào một bộ có sẵn làm
   ĐÚNG ý → MƯỢN (khai trong `"lay"`), khỏi tự viết. Mượn từ nhiều bộ khác nhau cũng được, nhưng ≤ 3 bộ cho đỡ loạn.
 - Mục còn lại tự đặt trong `"style"` / `"plan"` (cùng cấu trúc phong-cach.json của các bộ — mở 1 bộ gần ý nhất làm khung rồi sửa).
-- Font: CHỈ chọn trong `python scripts/phongcach.py fonts` (có đủ dấu tiếng Việt). 1 font tiêu đề có cá tính + 1 font thân dễ đọc.
+- Font: chọn theo mục 4c (đã cài: `./chay.sh phongcach.py fonts`; kho 519 font: `./chay.sh font_moi.py tim`) — đừng quay về
+  Noto Serif Display + Hanken Grotesk theo thói quen. 1 font tiêu đề có cá tính + 1 font thân dễ đọc.
   Font viết tay / thư pháp chỉ cho chữ ngắn, không cho số. Ghi mọi font dùng thêm vào `style.fonts`.
 - Màu: 1 màu chủ đạo + 1 màu phụ + 1 màu nhấn, lấy từ chủ đề (màu sản phẩm, màu nơi chốn trong clip). `plan.theme` cho thẻ đồ hoạ,
   `style.accent`, `style.text.hlColor`. Chỉnh màu video (`plan.color`) cho hợp không khí.
@@ -28,7 +29,7 @@ Phong cách có 11 mục: chu · phude · chuyencanh · hieuung · dohoa · bocu
   máy — typeCursor/scramble). Nhịp cắt theo năng lượng lời nói / nhạc.
 
 ## 3. Ghi file
-`<folder>/sang-tao/phong-cach.json`:
+`<folder>/sang-tao/phong-cach.json` (font / màu trong ví dụ chỉ minh hoạ cấu trúc — KHÔNG chép, chọn theo mục 4c):
 ```json
 {"ten": "Tạp chí ven sông", "y_tuong": "trang tạp chí du lịch in giấy mờ, màu nước sông và cát",
  "mo_ta": "1–2 câu như mô tả một bộ trong thư viện", "nhom": "bds",
@@ -55,17 +56,40 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
   xem dáng chữ trước: `./chay.sh font_moi.py mau "<Tên>"` → `_cache/font-mau.jpg` (XEM ẢNH: có font đủ dấu nhưng đặt dấu lệch —
   Bricolage Grotesque, Unbounded, League Spartan, Plus Jakarta Sans). Không dùng font ngoài Google Fonts.
 
-## 4c. CHỮ & NHÃN — đừng để "nhìn là biết AI dựng"
-- KHÔNG dùng nhãn hộp bo tròn có icon (`chip`), thẻ kính mặc định, chữ giữa màn hình một font một cỡ cho mọi ý. Dùng HỆ CHỮ TẠP CHÍ:
-  cảnh dựng sẵn `chu-tap-chi` (`./chay.sh canh_ai.py moi "<du-an>" chu --san chu-tap-chi`, 1 thư mục cảnh cho nhiều khối, đổi `data`):
-  `muc-so` (số thứ tự rỗng lớn + chỉ dọc + tiêu đề — liệt kê) · `hai-tang` (sans in hoa + serif nghiêng to chồng lên — hook) ·
-  `chu-to` (cụm chữ khổng lồ viền rồi lấp đầy — con số) · `goc` (khung góc chữ L — kêu gọi) · `doc` (chữ dọc) · kiểu khác = chỉ dòng
-  chữ nhỏ (`chinh: ""`). Tiêu đề trộn kiểu: `"Hồ bơi *vô cực*"` (phần *…* nghiêng, màu nhấn).
-  Khối: `{"type":"canhAI","canh":"canh/chu","start":…,"end":…,"z":32,"fadeIn":0,"fadeOut":0,"data":{"kieu":"muc-so","muc":"01",
-  "tren":"Tiện ích","chinh":"Hồ bơi\n*vô cực*","phu":"tầng 30 · nhìn ra vịnh","y":300}}`.
-- Ghép font: 1 serif hiển thị tương phản cao (Noto Serif Display, Imbue, Prata, Fraunces, Yeseva One, Playfair Display, Cormorant)
-  + 1 grotesk gọn cho chữ nhỏ in hoa giãn chữ (Hanken Grotesk, Geologica, Archivo, Space Grotesk, Onest, Epilogue) + tối đa 1 viết tay
-  cho 1–2 chữ (Moon Dance, Birthstone, Hurricane, Imperial Script). Chênh cỡ chữ lớn / nhỏ ≥ 3 lần.
+## 4c. CHỮ & NHÃN — đừng để "nhìn là biết AI dựng", và ĐỪNG GIỐNG VIDEO TRƯỚC
+⚠ Lỗi đã gặp (16/12): nhiều video tự sáng tạo liền nhau cùng Noto Serif Display + Hanken Grotesk, cùng kiểu chữ bật từng ký tự
+(chu-tap-chi mặc định) → nhìn như 1 bộ mẫu. "Tự sáng tạo" mà lặp lại là SAI. Luật:
+- TRƯỚC KHI CHỌN FONT: đọc dòng "GỢI Ý NGẪU NHIÊN" (và "ĐÃ DÙNG GẦN ĐÂY" nếu có) mà `./chay.sh phongcach.py tron` in ra. Máy ảo mỗi
+  lần là máy mới nên không nhớ video trước → KHÔNG dùng Noto Serif Display / Hanken Grotesk / Fraunces trừ khi người dùng yêu cầu
+  hoặc đề bài thiết kế thật sự cần (ghi lý do vào ghi-chu.md). Gợi ý ngẫu nhiên là điểm xuất phát, đổi được nếu không hợp ý tưởng.
+- Font đi từ ĐỀ BÀI THIẾT KẾ, không từ danh sách quen tay: "sổ kế toán" → mono / grotesk hẹp; "bảng hiệu sơn tay" → display dày
+  hoặc viết tay; "tạp chí sang" → serif tương phản cao; "công nghệ" → grotesk hình học; "trẻ, vui" → sans tròn / display nảy.
+  Tra `./chay.sh font_moi.py tim [từ] --loai display|serif|sans|hand` (519 font, tự cài khi dùng).
+- Họ font để chọn (KHÔNG có "mặc định", đừng lấy tên đầu danh sách):
+  · serif tương phản: Imbue, Prata, Fraunces, Yeseva One, Playfair 2, Gideon Roman, Viaoda Libre, Luxurious Roman, Noto Serif Display
+  · serif đọc: Literata, Newsreader, Spectral, EB Garamond, Petrona, Source Serif 4, Alegreya, Montagu Slab, Bitter
+  · grotesk / sans: Geologica, Archivo, Space Grotesk, Onest, Epilogue, Inter Tight, Lexend Exa, Mona Sans, Geist, Commissioner,
+    SUSE, Afacad, Work Sans, Public Sans, Chivo, Encode Sans, Hanken Grotesk
+  · hẹp / poster: Big Shoulders Display, Barlow Semi Condensed, Roboto Condensed, League Gothic, Francois One, Alumni Sans, Saira, Jaro
+  · display cá tính: Calistoga, Chonburi, Sigmar, Rowdies, Protest Strike, Tektur, Goldman, Grandstander, Phudu, Vina Sans, Unica One
+  · tròn / thân thiện: Quicksand, Comfortaa, Nunito Sans, Mulish, Kanit, Prompt, Mitr
+  · viết tay (1–2 chữ, không số): Moon Dance, Birthstone, Hurricane, Imperial Script, Charm, Allura, Ballet, Corinthia, Playball
+  Cặp font có thể là serif + grotesk, NHƯNG cũng có thể là hẹp + mono, display + tròn, một họ nhiều độ đậm… Chênh cỡ chữ lớn / nhỏ
+  ≥ 3 lần. Font mới phải XEM ẢNH dấu tiếng Việt (`./chay.sh font_moi.py mau "<Tên>"`) — Bricolage Grotesque, Unbounded,
+  League Spartan, Plus Jakarta Sans đặt dấu lệch.
+- CÁCH CHỮ HIỆN là một phần tính cách phong cách — chọn theo mục 2 (mềm / nảy / sắc / máy) và ghi `style.text.anim`.
+  Hệ chữ tạp chí `chu-tap-chi` giờ TỰ THEO phong cách: font = style.heading / style.font, màu nhấn = style.text.hlColor,
+  cách hiện suy từ style.text.anim (hoặc `data.hien`): `truot` (cả dòng trượt sau mặt nạ) · `bat` (ký tự bật lên) · `mo` (tan mờ →
+  nét) · `go` (gõ chữ) · `lat` (lật 3D) · `phong` (từ phóng to về) · `gian` (giãn chữ + mờ). Đừng ghi `fontChinh` = Noto Serif
+  Display / `fontNho` = Hanken Grotesk theo thói quen nữa.
+- KHÔNG dùng nhãn hộp bo tròn có icon (`chip`) và thẻ kính mặc định ở chế độ này. Cho nhãn / tiêu đề / số liệu, chọn 1 trong:
+  (a) `chu-tap-chi` (`./chay.sh canh_ai.py moi "<du-an>" chu --san chu-tap-chi`; kiểu `muc-so` · `hai-tang` · `chu-to` · `goc` ·
+      `doc` · kiểu khác = chỉ dòng chữ nhỏ (`chinh: ""`); `"chinh": "Hồ bơi *vô cực*"` = phần nghiêng màu nhấn). Khối mẫu:
+      `{"type":"canhAI","canh":"canh/chu","start":…,"end":…,"z":32,"fadeIn":0,"fadeOut":0,"data":{"kieu":"muc-so","muc":"01",
+      "tren":"Tiện ích","chinh":"Hồ bơi\n*vô cực*","phu":"tầng 30 · nhìn ra vịnh","y":300}}`
+  (b) khối chữ thường (`text`, `phrase`, `note`…) với look / anim của phong cách (TAI-LIEU.md) — nhiều video hợp cách này hơn;
+  (c) TỰ VIẾT 1 cảnh chữ mới theo đề bài thiết kế (canh-ai/HUONG-DAN.md) — vd tem đóng dấu, nhãn băng keo, chữ phấn bảng, dòng
+      chữ chạy như bảng giờ tàu, nhãn giá gắn dây.
 - Số liệu: font có số hiện đại. Cormorant / Playfair (bản cũ) số kiểu cổ ("10" như "ıo") → số dùng font khác.
 - Chữ 3D (text3dPro) theo ĐÚNG font và độ dày của phong cách (serif mảnh, màu champagne / vàng nhạt cho sang trọng); khối vàng đậm
   Montserrat chỉ hợp video mở bán sôi động.
