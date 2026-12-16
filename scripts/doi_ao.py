@@ -243,6 +243,7 @@ def main(a):
             res = cv2.add(res, cv2.add(sp, cv2.GaussianBlur(sp, (0, 0), 3)))
         n += 1
         cv2.imwrite(str(dst / f"{n:04d}.jpg"), res, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    seg.close()
     if not n:
         raise SystemExit("Không đọc được khung nào (kiểm tra --tu/--den)")
     (dst / "fx.json").write_text(json.dumps({"fps": FPS, "w": W, "h": H, "ext": "jpg", "screen": False, "tu": t0, "den": t1,

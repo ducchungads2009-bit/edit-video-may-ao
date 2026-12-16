@@ -272,6 +272,7 @@ def _track_hand(video, t0, t1, mp_):
             res.append([x - s / 2, y - s / 2, s, s, 1])
         else:
             res.append(None)
+    lm.close()
     # lấp khung mất tay bằng nội suy
     idx = [i for i, r in enumerate(res) if r]
     if not idx:
@@ -313,6 +314,7 @@ def _track_face(video, t0, t1, mp_):
         else:
             boxes.append(None)
             pts.append(None)
+    lm.close()
     idx = [i for i, b in enumerate(boxes) if b]
     if not idx:
         raise SystemExit("Không thấy khuôn mặt trong đoạn này")

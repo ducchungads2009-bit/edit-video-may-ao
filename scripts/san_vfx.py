@@ -184,6 +184,9 @@ def main(a):
             f["mat"] = float(fa.mean())
         rec.append(f)
 
+    hl.close()
+    seg.close()  # đóng sớm: tránh báo lỗi rác lúc Python thoát
+
     # ---- gom thành khoảnh khắc
     def runs(pred, min_len, gap=2):
         out, cur, miss = [], [], 0
