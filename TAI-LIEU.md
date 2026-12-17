@@ -675,6 +675,9 @@ Quy tắc:
 - `bubble` (bong bóng câu hỏi tu từ): `text` (`**bôi**`), `side` l|r, `x`, `y`.   `spark` (sao lấp lánh điểm xuyết): `x`, `y`, `size`.
 - Chữ `text` thêm `hlStyle`: color (đổi màu từ khóa, mặc định) | marker (bôi vàng bút dạ quang + 2 thanh đen + chấm tay cầm) |
   box (ô đen chữ trắng). Đặt chung cho phong cách ở `style.text.hlStyle`.
+- LỚP ÁNH SÁNG `"light"` (mọi khối): chữ `text` — sweep (vệt sáng theo nét + loé) | glow (quầng thở) | sparkle (sao lấp lánh) | burst
+  (hạt bung) | auto | max | ghép "sweep+burst"; khối khác (chip, cta, thẻ, bảng giá…) — sweep | glow | "sweep+glow". `"lightColor"`.
+  Dùng cho hook, con số, CTA (SANG-TAO.md mục 4g). Ví dụ: `{"type": "text", …, "light": "auto", "lightColor": "#ffd27a"}`.
 - QUY TẮC THIẾT KẾ (học từ bộ seecut/luancut, soat.py báo phần đo được):
   1. Neo vào lúc NÓI TỪ KHÓA (words.json), không phải đầu câu: khối/tầng chữ hiện 0–0,1s sau âm đầu của từ khóa.
   2. Nhãn / hộp chữ IN HOA, NGẮN 1–3 từ rút từ lời ("SỔ HỒNG", "HÔM NAY") — không chép nguyên cụm lời.

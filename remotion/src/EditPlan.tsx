@@ -13,6 +13,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import {lightParts} from './LopSang';
 import * as Icons from 'lucide-react';
 import {BRoll, brollArea, Pip, DayBadge, Captions, mediaSrc, RateCtx, MaskCtx, maskCss, ViewCtx, viewOf} from './Media';
 import {FONTS} from './fonts';
@@ -1344,9 +1345,32 @@ const FxWrap: React.FC<{e: El; dur: number; children: React.ReactNode}> = ({e, d
   const fx = !nativeAnim(e, S.style) && (fin || fout)
     ? animStyle((fin || 'none') as any, (fout || 'none') as any, f, dur, fps, e.inDur ? e.inDur * fps : undefined, e.outDur ? e.outDur * fps : undefined, {ease: (e as any).ease, mblur: (e as any).mblur})
     : null;
+  // LỚP ÁNH SÁNG cho MỌI khối (chip, thẻ, CTA, bảng giá, logo…): "light": "sweep" | "glow" | "sweep+glow" | "auto".
+  // Chữ (type text) tự vẽ lớp sáng riêng theo nét chữ trong Styled.tsx — ở đây bỏ qua để không chồng 2 lần.
+  const lp = e.type === 'text' ? new Set<string>() : lightParts((e as any).light);
+  const wrapFx = (node: React.ReactNode) => (fx ? <AbsoluteFill style={{...fx, transformOrigin: org}}>{node}</AbsoluteFill> : node);
+  let inner: React.ReactNode = wrapFx(children);
+  if (lp.size) {
+    const t = f / fps, D = dur / fps, col = (e as any).lightColor || S.style.text?.hlColor || '#ffd27a';
+    const sw = (t0: number) => Math.max(0, Math.min(1, (t - t0) / 0.8));
+    const p1 = sw(0.25), p2 = D > 4 ? sw(D / 2) : 0;
+    const ph = p1 > 0 && p1 < 1 ? p1 : p2 > 0 && p2 < 1 ? p2 : -1;
+    const gk = lp.has('glow') ? Math.min(1, t / 0.4) * (0.75 + 0.25 * Math.sin(t * 2.6)) * Math.max(0, Math.min(1, (D - t) / 0.3)) : 0;
+    const mask = `linear-gradient(110deg, transparent 44%, black 50%, transparent 56%)`;
+    inner = (
+      <AbsoluteFill style={{filter: gk > 0 ? `drop-shadow(0 0 ${14 * gk}px ${col}) drop-shadow(0 0 ${34 * gk}px ${col}88)` : undefined}}>
+        {inner}
+        {lp.has('sweep') && ph >= 0 ? (
+          // bản sao khối, sáng gấp đôi, chỉ lộ trong dải chéo đang chạy -> vệt sáng đúng hình khối
+          <AbsoluteFill style={{filter: 'brightness(2.1) saturate(0.7)', WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '300% 100%', maskSize: '300% 100%',
+            WebkitMaskPosition: `${130 - ph * 160}% 0`, maskPosition: `${130 - ph * 160}% 0`} as any}>{wrapFx(children)}</AbsoluteFill>
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill data-el={e._i} style={{transform: tf, transformOrigin: org, pointerEvents: 'none', opacity: v.op < 1 ? Math.max(0, v.op) : undefined}}>
-      {fx ? <AbsoluteFill style={{...fx, transformOrigin: org}}>{children}</AbsoluteFill> : children}
+      {inner}
     </AbsoluteFill>
   );
 };

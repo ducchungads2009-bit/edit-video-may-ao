@@ -7,6 +7,12 @@ Mục tiêu: KHÔNG chọn sẵn 1 bộ rồi đổ nội dung vào. Đọc ý t
 này (màu, chữ, chuyển động, nhịp, đồ hoạ), được LẤY Ý từ nhiều bộ có sẵn nếu hợp, và được tự viết cảnh đồ hoạ riêng cho chỗ quan trọng.
 Mỗi video một vẻ — nhưng TRONG một video phải nhất quán (cùng 1 bảng màu, ≤ 2–3 font, cùng một kiểu chữ hiện).
 
+⭐ ƯU TIÊN SÁNG TẠO + CHUYÊN NGHIỆP (người dùng chốt 17/12/2026): "không sợ sai, sai thì sửa". Giữa phương án AN TOÀN mà nhạt và
+phương án ĐẸP mà phải thử — chọn phương án đẹp, rồi XEM và SỬA (mục 4g). Chỉ mục 5 (luật cứng) là không được phá. Đồ hoạ không được là
+"hình phẳng dán lên video": mỗi video phải có (1) LỚP ÁNH SÁNG ở hook, con số chính, CTA (mục 4g); (2) ít nhất 1 đồ hoạ TƯƠNG TÁC VỚI
+CẢNH — chữ sau người (`behind`), thẻ đi theo vật (`gan`), hiệu ứng theo lời nói (mục 4e), màu chữ lấy từ màu trong hình; (3) 1 khoảnh
+khắc "chữ ký" (chữ VFX / VFX bám vật / cảnh tự vẽ) đúng câu đắt nhất.
+
 ## 1. Đọc ý tưởng (5 phút đầu, trước dàn ý)
 - Nguồn ý tưởng, ưu tiên: dòng “Ý tưởng / cảm giác / phong cách” trong brief hoặc Đơn edit → ghi chú clip → lời thoại → hình (sheet.jpg).
   Người dùng tả cảm giác (“mộc mạc như tạp chí kiến trúc”, “vui kiểu hoạt hình”, “sang mà ấm”, “như phim Wes Anderson”) → bám sát.
@@ -183,6 +189,22 @@ kèm lời nói lúc đó + lệnh dựng in sẵn. Không ai phải chỉ chỗ
    Chưa có kiểu hợp → tự viết `chu-fx/<kiểu>.py` (chu-fx/HUONG-DAN.md). XEM `_work/chu-vfx/<tên>.jpg` (`--nen <giây>`) trước khi dùng.
    Đỉnh hiệu ứng chữ trùng đúng từ nhấn giọng (dao_dien.py); không đặt 2 chữ VFX liền nhau < 4 giây.
 Ghi vào bao-cao.md: khoảnh khắc nào, hiệu ứng gì, kiểu nào tự viết.
+
+## 4g. LỚP ÁNH SÁNG + VÒNG XEM LẠI — để đồ hoạ thường cũng "xịn"
+LỚP ÁNH SÁNG (`light` trên khối, LopSang.tsx) — không cần cảnh riêng, thêm 1 dòng vào khối là có:
+- Chữ (`text`): `"light": "sweep"` vệt sáng chéo lướt qua đúng nét chữ lúc vừa hiện (+ loé quanh nét) · `"glow"` quầng màu nhấn thở nhẹ ·
+  `"sparkle"` 3–5 ngôi sao lấp lánh quanh chữ · `"burst"` chùm hạt bung ra lúc chữ bật · `"auto"` = sweep + sparkle + glow · `"max"` = tất cả ·
+  ghép `"sweep+burst"`. `"lightColor"` = màu quầng / sao (mặc định hlColor của phong cách). Khối chữ dài > 4 giây: vệt sáng chạy lại lần 2.
+- MỌI khối khác (chip, cta, thẻ, bảng giá, theNha, logo, sticker…): `"light": "sweep" | "glow" | "sweep+glow"` — vệt sáng cắt đúng hình khối.
+- Dùng: hook (`max` hoặc `auto`), con số / giá (`auto`, lightColor vàng), CTA (`sweep+glow`), tên thương hiệu / dự án (`sweep`). Chữ thường
+  ở giữa video: KHÔNG bật (sáng hết = không gì nổi). Phong cách sang / tối giản: chỉ `sweep` hoặc `glow`, màu ánh kim nhạt.
+- Cả phong cách: `style.text.light` (ít dùng — chỉ khi phong cách là neon / lễ hội).
+VÒNG XEM LẠI (bắt buộc ở chế độ sáng tạo, như cách làm VFX):
+1. Dựng xong plan → `render.py --check` tại hook (1–3 s), con số chính, cao trào, CTA (giây đỉnh hiệu ứng, không phải giây đầu khối).
+2. XEM từng ảnh và tự chấm: có chỗ nào "phẳng / nhạt / như template" không? chữ có hoà vào cảnh (màu, bóng, vị trí theo bố cục hình)
+   không? khoảnh khắc chữ ký có đủ mạnh không? có gì lặp video trước không?
+3. Sửa ít nhất 1 lượt (đổi bố cục, thêm lớp sáng / behind / chữ VFX, đổi kiểu hiện, bỏ bớt thứ thừa) rồi check lại. Ghi điều đã sửa vào
+   bao-cao.md. Sai thì sửa — không dừng ở bản đầu tiên "đúng luật".
 
 ## 5. Luật cứng vẫn giữ nguyên (không được “sáng tạo” phá)
 Chữ nổi rõ trên nền (tuong_phan.py) · không đè mặt người nói (tranh_mat.py) · không đè phụ đề / logo / vùng TikTok che (y > 1550) ·

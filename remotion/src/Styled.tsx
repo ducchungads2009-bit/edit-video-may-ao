@@ -6,6 +6,7 @@ import * as Icons from 'lucide-react';
 import {Marker} from './Graphics2';
 import {Img, staticFile} from 'remotion';
 import {EASES, S, TextAnim, TextOut, TextStyle, animStyle, fontCss, fontWeight, shadowCss, splitHl} from './style';
+import {LopSang, lightParts} from './LopSang';
 
 /** kiểu chữ động từng ký tự / từ (kinetic typography) */
 export const KINETIC = ['stagger', 'wave', 'flip3d', 'maskUp', 'typeCursor', 'glitch', 'scramble', 'rise', 'spoken'];
@@ -302,7 +303,11 @@ export const StyledText: React.FC<TextProps> = (p) => {
             ) : fillCss && lookCss.background ? (
               <div style={{...lookCss, display: 'inline-block'}}><div style={{...block, ...fillCss, textShadow: 'none'}}>{children}</div></div>
             ) : (
-              <div style={{...block, ...lookCss, ...(fillCss ? {...fillCss, textShadow: 'none', filter: shadow !== 'none' && look !== 'neon' ? 'drop-shadow(0 1px 1px rgba(0,0,0,0.7)) drop-shadow(0 3px 4px rgba(0,0,0,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.5))' : undefined} : {})}}>{children}</div>
+              <LopSang parts={lightParts(P.light ?? (d as any).light)} f={f} fps={fps} dur={p.dur} color={P.lightColor || (d as any).lightColor || hlColor} size={size} seed={text}
+                boxed={!!lookCss.background} radius={typeof lookCss.borderRadius === 'number' ? lookCss.borderRadius : radius}
+                overlay={lookCss.background ? undefined : <div style={{...block, ...lookCss, background: 'none', boxShadow: 'none', border: 'none', textShadow: 'none', WebkitTextStroke: '0px', filter: 'none'} as any}>{children}</div>}>
+                <div style={{...block, ...lookCss, ...(fillCss ? {...fillCss, textShadow: 'none', filter: shadow !== 'none' && look !== 'neon' ? 'drop-shadow(0 1px 1px rgba(0,0,0,0.7)) drop-shadow(0 3px 4px rgba(0,0,0,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.5))' : undefined} : {})}}>{children}</div>
+              </LopSang>
             )}
           </div>
         </div>
