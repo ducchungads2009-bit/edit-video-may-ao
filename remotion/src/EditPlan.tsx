@@ -673,7 +673,18 @@ const accentOf = (t: Theme) => S.style.accent || (skinDef()?.accent(t) ?? t.ligh
 const inkOf = (t: Theme) => skinDef()?.ink(t) ?? 'white';
 const isFlat = () => skinOf() !== '3d';
 const isLight = () => !!skinDef()?.light;
-const rad = (n: number) => skinDef()?.radius(n) ?? n;
+// GÓC khung: style.goc = "vuong" (0) | "nhe" (≤ 6px) | số px tối đa — bớt kiểu viên thuốc bo tròn "nhìn là biết AI" (SANG-TAO.md 4c)
+export const gocCap = (n: number) => {
+  const g = (S.style as any).goc;
+  if (g == null || g === '') return n;
+  const cap = g === 'vuong' ? 0 : g === 'nhe' ? 6 : Number(g);
+  return Number.isFinite(cap) ? Math.min(n, cap) : n;
+};
+const rad = (n: number) => {
+  const r = skinDef()?.radius(n) ?? n;
+  const g = (S.style as any).goc;
+  return typeof r === 'number' ? gocCap(r) : g == null || g === '' ? r : gocCap(n);
+};
 const labelCss = (): React.CSSProperties => skinDef()?.label || {};
 
 // Huy hiệu tròn 3D chứa icon: gradient tỏa, viền sáng, vệt bóng phía trên
@@ -838,7 +849,7 @@ const PriceHook: React.FC<{price: string; sub: string; dur: number; y?: number}>
           fontWeight: 800,
           fontSize: 58,
           padding: '14px 38px',
-          borderRadius: 999,
+          borderRadius: gocCap(999),
         }}
       >
         {sub}
@@ -1018,7 +1029,7 @@ const CTA: React.FC<{icon: string; text: string; dur: number; y?: number}> = ({i
           alignItems: 'center',
           gap: 18,
           background: `linear-gradient(135deg, ${t.light} 0%, ${t.mid} 50%, ${t.dark} 100%)`,
-          borderRadius: 999,
+          borderRadius: gocCap(999),
           padding: '14px 46px 14px 14px',
           border: '3px solid rgba(255,255,255,0.6)',
           boxShadow: `inset 0 4px 0 rgba(255,255,255,0.45), 0 10px 0 ${t.dark}, 0 30px 50px rgba(0,0,0,0.5)`,
@@ -1039,14 +1050,14 @@ const FreeText: React.FC<{text: string; y: number; size: number; look: string; c
   const base: React.CSSProperties = {fontFamily: headFont(), fontWeight: 900, fontSize: size, lineHeight: text.includes('\n') ? 1.35 : 1.2, textAlign: 'center', whiteSpace: 'pre-wrap'};
   const looks: Record<string, React.CSSProperties> = {
     plain: {color: color || 'white', WebkitTextStroke: `${Math.round(size / 7)}px ${t.dark}`, paintOrder: 'stroke fill', textShadow: '0 8px 24px rgba(0,0,0,0.6)'} as any,
-    box: {color: color || 'white', padding: '18px 40px', borderRadius: 32, ...glass(t), textShadow: '0 3px 8px rgba(0,0,0,0.4)'},
+    box: {color: color || 'white', padding: '18px 40px', borderRadius: gocCap(32), ...glass(t), textShadow: '0 3px 8px rgba(0,0,0,0.4)'},
     // chừa chỗ phía trên cho dấu tiếng Việt (vùng tô vàng chỉ phủ trong khung chữ)
     gold: {...text3D(t, 6), lineHeight: 1.35, padding: `${Math.round(size * 0.22)}px 12px ${Math.round(size * 0.06)}px`},
-    tag: {color: color || t.dark, background: `linear-gradient(180deg, ${t.gold1}, ${t.gold2})`, padding: '10px 34px', borderRadius: 18, boxShadow: `0 6px 0 #B07D0E, 0 14px 24px rgba(0,0,0,0.35)`},
+    tag: {color: color || t.dark, background: `linear-gradient(180deg, ${t.gold1}, ${t.gold2})`, padding: '10px 34px', borderRadius: gocCap(18), boxShadow: `0 6px 0 #B07D0E, 0 14px 24px rgba(0,0,0,0.35)`},
   };
   if (isFlat()) {
     looks.gold = {...text3D(t, 1), lineHeight: 1.3};
-    looks.tag = {color: isLight() ? 'white' : '#0B1220', background: accentOf(t), padding: '10px 32px', borderRadius: 14};
+    looks.tag = {color: isLight() ? 'white' : '#0B1220', background: accentOf(t), padding: '10px 32px', borderRadius: gocCap(14)};
     looks.plain = {color: color || 'white', textShadow: '0 4px 18px rgba(0,0,0,0.55)', WebkitTextStroke: `${Math.round(size / 18)}px rgba(0,0,0,0.65)`, paintOrder: 'stroke fill'} as any;
   }
   return (

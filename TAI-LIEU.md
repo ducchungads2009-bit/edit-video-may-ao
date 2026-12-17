@@ -675,6 +675,8 @@ Quy tắc:
 - `bubble` (bong bóng câu hỏi tu từ): `text` (`**bôi**`), `side` l|r, `x`, `y`.   `spark` (sao lấp lánh điểm xuyết): `x`, `y`, `size`.
 - Chữ `text` thêm `hlStyle`: color (đổi màu từ khóa, mặc định) | marker (bôi vàng bút dạ quang + 2 thanh đen + chấm tay cầm) |
   box (ô đen chữ trắng). Đặt chung cho phong cách ở `style.text.hlStyle`.
+- GÓC KHUNG `style.goc`: "vuong" (0) | "nhe" (≤ 6px) | số px tối đa — áp cho chip, cta, hộp chữ (solid / skew / pill2 / chat / box / tag), thẻ
+  theo skin. Mặc định phong cách tự sáng tạo: "vuong" hoặc "nhe" (bớt kiểu bo tròn viên thuốc của AI).
 - LỚP ÁNH SÁNG `"light"` (mọi khối): chữ `text` — sweep (vệt sáng theo nét + loé) | glow (quầng thở) | sparkle (sao lấp lánh) | burst
   (hạt bung) | auto | max | ghép "sweep+burst"; khối khác (chip, cta, thẻ, bảng giá…) — sweep | glow | "sweep+glow". `"lightColor"`.
   Dùng cho hook, con số, CTA (SANG-TAO.md mục 4g). Ví dụ: `{"type": "text", …, "light": "auto", "lightColor": "#ffd27a"}`.

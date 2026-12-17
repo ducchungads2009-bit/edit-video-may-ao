@@ -66,6 +66,11 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
 ## 4c. CHỮ & NHÃN — đừng để "nhìn là biết AI dựng", và ĐỪNG GIỐNG VIDEO TRƯỚC
 ⚠ Lỗi đã gặp (16/12): nhiều video tự sáng tạo liền nhau cùng Noto Serif Display + Hanken Grotesk, cùng kiểu chữ bật từng ký tự
 (chu-tap-chi mặc định) → nhìn như 1 bộ mẫu. "Tự sáng tạo" mà lặp lại là SAI. Luật:
+- ⚠ KHUNG BO TRÒN KIỂU VIÊN THUỐC = dấu hiệu "AI dựng" (người dùng nhắc 17/12): chip kính mờ bo tròn, nút bo tròn, hộp chữ bo tròn
+  đặt khắp video. HẠN CHẾ: đặt `style.goc` = "vuong" (góc vuông) hoặc "nhe" (≤ 6px) cho mọi phong cách tự sáng tạo (trừ phong cách cố ý
+  mềm: trẻ em, dễ thương, mẹ & bé). Ưu tiên nhãn KHÔNG khung: chữ trần có bóng / viền, gạch chân, vạch dọc bên trái, số to + chú thích
+  nhỏ, chữ tạp chí, bút dạ quang (`hlStyle: marker`), dải băng chéo (`look: skew`/`tape`), góc khung chữ L. Chip / CTA chỉ khi thật cần
+  (≤ 2 mỗi video), và dùng góc vuông. Không dùng `look: pill2` / `chat` trừ khi ý tưởng đòi (bong bóng tin nhắn thật).
 - TRƯỚC KHI CHỌN FONT: đọc dòng "GỢI Ý NGẪU NHIÊN" (và "ĐÃ DÙNG GẦN ĐÂY" nếu có) mà `./chay.sh phongcach.py tron` in ra. Máy ảo mỗi
   lần là máy mới nên không nhớ video trước → KHÔNG dùng Noto Serif Display / Hanken Grotesk / Fraunces trừ khi người dùng yêu cầu
   hoặc đề bài thiết kế thật sự cần (ghi lý do vào ghi-chu.md). Gợi ý ngẫu nhiên là điểm xuất phát, đổi được nếu không hợp ý tưởng.

@@ -109,7 +109,7 @@ Tiêu đề để trống font = Cormorant Garamond (mặc định của bộ). 
    và chữ khó đọc (bộ chữ trơn: sửa bằng lớp che sáng / dời chữ, không đặt hộp).
 2. XEM khung hình thật: `render.py --check` (máy tính: `nho_may.py check`) 6 mốc mỗi lần, phủ cả mở đầu, giữa, kết. Mở ảnh
    ra xem bằng mắt. Không xem được ảnh thì nói rõ với người dùng.
-3. Đối chiếu danh sách KHÔNG ĐƯỢC CÓ: ảnh nhỏ giữa nền màu · khung tự vẽ quanh ảnh · chữ ghi nguồn giữa màn hình · ảnh dự án
+3. Đối chiếu danh sách KHÔNG ĐƯỢC CÓ: khung / chip / nút bo tròn kiểu viên thuốc rải khắp video (dấu hiệu AI — dùng `style.goc`) · ảnh nhỏ giữa nền màu · khung tự vẽ quanh ảnh · chữ ghi nguồn giữa màn hình · ảnh dự án
    bị thay bằng cảnh chung chung · ảnh tĩnh không chuyển động > 6 giây · hộp màu sặc sỡ ở dự án sang · chữ đè mặt · không nhạc ·
    ảnh mờ vỡ (ảnh gốc thấp hơn 1300 px).
 4. Xuất xong ghi bao-cao.md: ảnh lấy từ đâu (link), nhạc + nguồn, giả định đã đặt, việc người dùng nên bổ sung.
