@@ -1,0 +1,2194 @@
+[
+ {
+  "family": "Be Vietnam Pro",
+  "id": "be-vietnam-pro",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Montserrat",
+  "id": "montserrat",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Inter",
+  "id": "inter",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Roboto",
+  "id": "roboto",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Lexend",
+  "id": "lexend",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Nunito",
+  "id": "nunito",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Josefin Sans",
+  "id": "josefin-sans",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Chakra Petch",
+  "id": "chakra-petch",
+  "kind": "sans",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Oswald",
+  "id": "oswald",
+  "kind": "condensed",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Barlow Condensed",
+  "id": "barlow-condensed",
+  "kind": "condensed",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Saira Condensed",
+  "id": "saira-condensed",
+  "kind": "condensed",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Anton",
+  "id": "anton",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Bungee",
+  "id": "bungee",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Paytone One",
+  "id": "paytone-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Baloo 2",
+  "id": "baloo-2",
+  "kind": "display",
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": []
+ },
+ {
+  "family": "Playfair Display",
+  "id": "playfair-display",
+  "kind": "serif",
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Merriweather",
+  "id": "merriweather",
+  "kind": "serif",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Cormorant Garamond",
+  "id": "cormorant-garamond",
+  "kind": "serif",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Great Vibes",
+  "id": "great-vibes",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Imperial Script",
+  "id": "imperial-script",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Lobster",
+  "id": "lobster",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Pacifico",
+  "id": "pacifico",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Dancing Script",
+  "id": "dancing-script",
+  "kind": "script",
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Patrick Hand",
+  "id": "patrick-hand",
+  "kind": "hand",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Dela Gothic One",
+  "id": "dela-gothic-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Noto Serif Display",
+  "id": "noto-serif-display",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Imbue",
+  "id": "imbue",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Fraunces",
+  "id": "fraunces",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Prata",
+  "id": "prata",
+  "kind": "serif",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Yeseva One",
+  "id": "yeseva-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Geologica",
+  "id": "geologica",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Hanken Grotesk",
+  "id": "hanken-grotesk",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Onest",
+  "id": "onest",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Space Grotesk",
+  "id": "space-grotesk",
+  "kind": "sans",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Big Shoulders Display",
+  "id": "big-shoulders-display",
+  "kind": "display",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Archivo",
+  "id": "archivo",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Epilogue",
+  "id": "epilogue",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Moon Dance",
+  "id": "moon-dance",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Birthstone",
+  "id": "birthstone",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Hurricane",
+  "id": "hurricane",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Playfair",
+  "id": "playfair",
+  "kind": "serif",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "EB Garamond",
+  "id": "eb-garamond",
+  "kind": "serif",
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ]
+ },
+ {
+  "family": "Spectral",
+  "id": "spectral",
+  "kind": "serif",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ]
+ },
+ {
+  "family": "Literata",
+  "id": "literata",
+  "kind": "serif",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Newsreader",
+  "id": "newsreader",
+  "kind": "serif",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ]
+ },
+ {
+  "family": "Petrona",
+  "id": "petrona",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Source Serif 4",
+  "id": "source-serif-4",
+  "kind": "serif",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Alegreya",
+  "id": "alegreya",
+  "kind": "serif",
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Crimson Pro",
+  "id": "crimson-pro",
+  "kind": "serif",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Noto Serif",
+  "id": "noto-serif",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Montagu Slab",
+  "id": "montagu-slab",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Bitter",
+  "id": "bitter",
+  "kind": "serif",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Gideon Roman",
+  "id": "gideon-roman",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Luxurious Roman",
+  "id": "luxurious-roman",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Viaoda Libre",
+  "id": "viaoda-libre",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Inter Tight",
+  "id": "inter-tight",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Lexend Deca",
+  "id": "lexend-deca",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Lexend Exa",
+  "id": "lexend-exa",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Mulish",
+  "id": "mulish",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Nunito Sans",
+  "id": "nunito-sans",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Raleway",
+  "id": "raleway",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Work Sans",
+  "id": "work-sans",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Public Sans",
+  "id": "public-sans",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Kanit",
+  "id": "kanit",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Prompt",
+  "id": "prompt",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Mitr",
+  "id": "mitr",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "K2D",
+  "id": "k2d",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ]
+ },
+ {
+  "family": "Krub",
+  "id": "krub",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Jura",
+  "id": "jura",
+  "kind": "sans",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Saira",
+  "id": "saira",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Quicksand",
+  "id": "quicksand",
+  "kind": "sans",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Comfortaa",
+  "id": "comfortaa",
+  "kind": "display",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Mona Sans",
+  "id": "mona-sans",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Hubot Sans",
+  "id": "hubot-sans",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Geist",
+  "id": "geist",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Google Sans",
+  "id": "google-sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Wix Madefor Display",
+  "id": "wix-madefor-display",
+  "kind": "sans",
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": []
+ },
+ {
+  "family": "Afacad",
+  "id": "afacad",
+  "kind": "sans",
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "SUSE",
+  "id": "suse",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Commissioner",
+  "id": "commissioner",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Chivo",
+  "id": "chivo",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Encode Sans",
+  "id": "encode-sans",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Barlow",
+  "id": "barlow",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Barlow Semi Condensed",
+  "id": "barlow-semi-condensed",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Roboto Condensed",
+  "id": "roboto-condensed",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Francois One",
+  "id": "francois-one",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "League Gothic",
+  "id": "league-gothic",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Jaro",
+  "id": "jaro",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Lalezar",
+  "id": "lalezar",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Alumni Sans",
+  "id": "alumni-sans",
+  "kind": "sans",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Calistoga",
+  "id": "calistoga",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Chonburi",
+  "id": "chonburi",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Sigmar",
+  "id": "sigmar",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Rowdies",
+  "id": "rowdies",
+  "kind": "display",
+  "weights": [
+   300,
+   400,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Protest Strike",
+  "id": "protest-strike",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Protest Riot",
+  "id": "protest-riot",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Tektur",
+  "id": "tektur",
+  "kind": "display",
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Goldman",
+  "id": "goldman",
+  "kind": "display",
+  "weights": [
+   400,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Grandstander",
+  "id": "grandstander",
+  "kind": "display",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "Agbalumo",
+  "id": "agbalumo",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Black Ops One",
+  "id": "black-ops-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Potta One",
+  "id": "potta-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Phudu",
+  "id": "phudu",
+  "kind": "display",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Vina Sans",
+  "id": "vina-sans",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Unica One",
+  "id": "unica-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Charm",
+  "id": "charm",
+  "kind": "script",
+  "weights": [
+   400,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Allura",
+  "id": "allura",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Alex Brush",
+  "id": "alex-brush",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Ballet",
+  "id": "ballet",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Corinthia",
+  "id": "corinthia",
+  "kind": "script",
+  "weights": [
+   400,
+   700
+  ],
+  "italic": []
+ },
+ {
+  "family": "Ephesis",
+  "id": "ephesis",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Mea Culpa",
+  "id": "mea-culpa",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Licorice",
+  "id": "licorice",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Pattaya",
+  "id": "pattaya",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Playball",
+  "id": "playball",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Sansita Swashed",
+  "id": "sansita-swashed",
+  "kind": "display",
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Bungee Shade",
+  "id": "bungee-shade",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Bungee Inline",
+  "id": "bungee-inline",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Saira Stencil",
+  "id": "saira-stencil",
+  "kind": "display",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ {
+  "family": "JetBrains Mono",
+  "id": "jetbrains-mono",
+  "kind": "mono",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ]
+ },
+ {
+  "family": "Manrope",
+  "id": "manrope",
+  "kind": "sans",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": []
+ },
+ {
+  "family": "Space Mono",
+  "id": "space-mono",
+  "kind": "mono",
+  "weights": [
+   400,
+   700
+  ],
+  "italic": [
+   400,
+   700
+  ]
+ },
+ {
+  "family": "VT323",
+  "id": "vt323",
+  "kind": "mono",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "IBM Plex Mono",
+  "id": "ibm-plex-mono",
+  "kind": "mono",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Alfa Slab One",
+  "id": "alfa-slab-one",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Bangers",
+  "id": "bangers",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "italic": []
+ },
+ {
+  "family": "Grenze Gotisch",
+  "id": "grenze-gotisch",
+  "kind": "display",
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ {
+  "family": "Mali",
+  "id": "mali",
+  "kind": "hand",
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ]
+ },
+ {
+  "family": "Lora",
+  "id": "lora",
+  "kind": "serif",
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": [
+   400,
+   500,
+   600,
+   700
+  ]
+ }
+]

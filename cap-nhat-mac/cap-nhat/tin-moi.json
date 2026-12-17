@@ -1,0 +1,307 @@
+[
+ {
+  "ver": "2026.12.17",
+  "title": "129 mẫu đồ hoạ kiểu kênh explainer lớn (Vox, Kurzgesagt, Fern, LEMMiNO…)",
+  "items": [
+   {
+    "icon": "🎚",
+    "title": "Mức chủ động 1–5",
+    "text": "Chọn cách AI làm việc cho từng dự án (ngắn lẫn dài): 1 Nhanh · 2 Chuẩn · 3 Sáng tạo · 4 Đạo diễn · 5 Editor chuyên nghiệp. Mức cao: AI xem hết cảnh quay, viết ý đồ dựng trước, tự chế cả những hiệu ứng tool chưa có, xem lại nhiều vòng — lâu hơn nhưng như editor thật. Chọn khi tạo dự án, đổi ở trang dự án (cạnh nút Copy lệnh), mặc định ở ⚙ Cài đặt."
+   },
+   {
+    "icon": "🎬",
+    "title": "Thư viện 129 mẫu explainer",
+    "text": "Cảnh vẽ bằng code theo phong cách các kênh lớn: biểu đồ số liệu, bản đồ lịch sử, hiện trường 3D, mặt cắt máy móc, hồ sơ nhân vật, sơ đồ tâm lý… Dùng cho mọi chủ đề, video dài ngang lẫn video ngắn dọc; một video dùng được nhiều mẫu."
+   },
+   {
+    "icon": "🔤",
+    "title": "Đủ dấu tiếng Việt",
+    "text": "Font hệ thống trong mẫu gốc (Georgia, Arial, Impact, Comic Sans…) tự đổi sang font có dấu của tool. Claude viết lại chữ, số theo kịch bản của bạn."
+   },
+   {
+    "icon": "✒️",
+    "title": "Ảnh thường thành tranh khắc",
+    "text": "Chân dung, đồ vật, căn nhà trong dự án được tự khắc thành nét mực kiểu hồ sơ báo cũ; chữ vẽ tay của các mẫu cũng đã có dấu tiếng Việt."
+   },
+   {
+    "icon": "🧩",
+    "title": "Điền brief theo mẫu",
+    "text": "Hộp Dự án mới (video ngắn) có nút “Điền theo mẫu brief”: ý tưởng, cảm giác, mức đồ hoạ, khoảnh khắc cần nhấn, kỹ thuật muốn thử, video tham chiếu chỉ lấy nhịp. Ô nào trống Claude tự quyết, mỗi video tự nghĩ hình riêng."
+   }
+  ]
+ },
+ {
+  "ver": "2026.12.16",
+  "title": "Hiệu ứng bám theo đồ vật kiểu \"AI edit VFX\" + đổi áo trong video",
+  "items": [
+   {
+    "icon": "🔥",
+    "title": "Bám theo đồ vật",
+    "text": "Người nói cầm ly, tung bóng, cầm quả cam… Claude dò vật qua từng khung rồi gắn hiệu ứng đi theo: quả cầu lửa có đuôi sao chổi, khung ngắm, thẻ giá dính vào ly, hơi nóng bốc lên."
+   },
+   {
+    "icon": "✍️",
+    "title": "Viết chữ trên không",
+    "text": "Dò đầu ngón tay: ngón tay thành que pháo sáng, nét mực sáng hiện ở khoảng trống cạnh người (tự lật cho đọc được), rồi thành chữ in đẹp."
+   },
+   {
+    "icon": "👕",
+    "title": "Đổi áo trong video",
+    "text": "Áo trắng thành áo len Noel, polo đen, navy… vẫn giữ nếp vải và bóng; đổi kiểu bằng vạch sáng quét từ cổ xuống. Chạy trên máy, không tốn tiền."
+   },
+   {
+    "icon": "🎬",
+    "title": "Chế độ sáng tạo tự làm VFX",
+    "text": "Claude tự xem video tìm lúc bạn cầm, tung, chỉ hay viết vào không khí, đối chiếu với lời nói rồi tự chọn hiệu ứng hợp nghĩa câu — có thêm tia sét, hologram, băng giá, lưới mặt quét, và Claude tự viết hiệu ứng mới khi cần."
+   },
+   {
+    "icon": "🔤",
+    "title": "Chữ VFX",
+    "text": "Chữ tiếng Việt có hiệu ứng thật cho câu đắt nhất: hạt tụ thành chữ, vệt sáng quét, chữ cháy, chữ điện, glitch, neon, chữ tan thành hạt — chữ còn đi theo được đồ vật đang cầm."
+   }
+  ]
+ },
+ {
+  "ver": "2026.12.15",
+  "title": "Video dài khung ngang: MC + giọng đọc + kịch bản, đồ hoạ AI viết riêng cho từng truyện, chạy trên Windows",
+  "items": [
+   {
+    "icon": "🎬",
+    "title": "Video dài khung ngang 16:9",
+    "text": "Thả kịch bản, giọng đọc (kèm .srt nếu có) và video MC vào thẻ \"Video dài ngang\" trong trang dự án. Claude ghép giọng với kịch bản, lên bảng dựng cả video 20–40 phút rồi xuất một lần."
+   },
+   {
+    "icon": "✨",
+    "title": "Đồ hoạ AI viết riêng cho từng truyện",
+    "text": "Tin nhắn, ngày tháng, sơ đồ… do Claude vẽ riêng theo nội dung, màu và font theo phong cách video, chồng lên cảnh quay với chuyển động mềm."
+   },
+   {
+    "icon": "🌫",
+    "title": "Cảnh quay thành nền không khí",
+    "text": "Cảnh Pixabay được làm chậm, chỉnh màu ấm/lạnh theo phong cách, thêm hạt phim, viền tối; cảnh nằm dưới đồ hoạ tự làm mờ để không lộ chữ nước ngoài. Có kho cảnh riêng theo cảm xúc và xem ứng viên để chọn bằng mắt."
+   },
+   {
+    "icon": "🪟",
+    "title": "Bản Windows",
+    "text": "Bộ dựng HyperFrames chạy thẳng bằng Node trên Windows; cảnh AI tự tìm Chrome / Edge / trình duyệt của bộ dựng; cài trên máy mới tự đặt lại thư mục dự án."
+   }
+  ]
+ },
+ {
+  "ver": "2026.12.14",
+  "title": "Chuyển cảnh AI tự sáng tạo, học chuyển cảnh từ video mẫu, xuất nhanh hơn",
+  "items": [
+   {
+    "icon": "🌊",
+    "title": "Chuyển cảnh bằng chính hình — AI tự sáng tạo",
+    "text": "Hai cảnh tự nối vào nhau không cần màn che: lao xuyên, lia máy, sóng dâng, mở cửa sổ, lỗ tròn, rèm, chớp sáng… Claude tự nghĩ kiểu chuyển mới hợp nội dung từng video (video biển thì sóng, chân trời; dự án sang thì lỗ tròn chậm, chớp vàng). Gửi video mẫu thì Claude học luôn chuyển cảnh của mẫu, so từng khung với bản gốc tới khi khớp, rồi lưu kèm bộ phong cách để dùng lại."
+   },
+   {
+    "icon": "🎞",
+    "title": "Chuyển cảnh đồ hoạ",
+    "text": "Ở điểm nối quan trọng: dải chéo quét qua, đốm tròn nở ra, rèm sập — màu theo phong cách video."
+   },
+   {
+    "icon": "⚡",
+    "title": "Xuất nhanh hơn",
+    "text": "Hiệu ứng Blender dựng nhanh gấp 1,5–2,5 lần (chữ vỡ, bụi vàng)."
+   },
+   {
+    "icon": "🛠",
+    "title": "Sửa lỗi",
+    "text": "Cảnh AI và hiệu ứng Blender không còn bị sai thời lượng."
+   }
+  ]
+ },
+ {
+  "ver": "2026.12.13",
+  "title": "AI tự sáng tạo làm mặc định, hiệu ứng Blender, 519 font, tiếng hiệu ứng thật, chạy được bằng Antigravity",
+  "items": [
+   {
+    "icon": "⚡",
+    "title": "Vẽ bằng GPU thay Chrome",
+    "text": "Đoạn nào chỉ có chữ, zoom, ảnh/video trám và hiệu ứng Blender thì tool vẽ thẳng bằng card đồ hoạ (fframes) thay vì mở Chrome. Video chữ + zoom 60 giây xuất trong ~33 giây thay vì ~76 giây; hình y như cũ. Video nhiều cảnh AI vẫn dựng bằng Chrome (tool tự chọn cách nhanh hơn)."
+   },
+   {
+    "icon": "💥",
+    "title": "Hiệu ứng Blender",
+    "text": "Chữ 3D kim loại vỡ vụn, bụi vàng lấp lánh có chiều sâu, nổ hạt sáng, mô hình nhà tự lắp ráp — Claude dựng bằng Blender và đè lên video, kịch bản cần thứ mới thì tự viết hiệu ứng mới."
+   },
+   {
+    "icon": "🔤",
+    "title": "Font không giới hạn",
+    "text": "Claude tự tìm và cài thêm trong 533 font Google có tiếng Việt (dùng thương mại được), tự kiểm đủ dấu trước khi dùng."
+   },
+   {
+    "icon": "🎬",
+    "title": "Đạo diễn theo kịch bản",
+    "text": "Phong cách AI tự sáng tạo lập bảng nhịp: mỗi câu nói chọn kỹ thuật riêng, hiệu ứng mạnh rơi đúng chữ khoá, có chỗ nghỉ để video không bị rối."
+   },
+   {
+    "icon": "🎬",
+    "title": "Tự phân tích lời nói",
+    "text": "Claude tìm từ được nhấn giọng, câu số liệu, câu liệt kê, chỗ ngắt — đặt zoom, chữ, hiệu ứng đúng chỗ thay vì rải đều."
+   },
+   {
+    "icon": "🔊",
+    "title": "Tiếng hiệu ứng thật",
+    "text": "Thư viện tiếng thay bằng bản ghi thật, mỗi tiếng 3 biến thể tự xoay vòng; thêm vỡ kính, bass rơi, reverse, đồng xu."
+   },
+   {
+    "icon": "🪐",
+    "title": "Chạy bằng Google Antigravity",
+    "text": "⚙ Cài đặt → chọn Google Antigravity: nút copy lệnh soạn sẵn cho Agent của Antigravity."
+   },
+   {
+    "icon": "✂",
+    "title": "Trình chỉnh sửa",
+    "text": "Xem trước được hiệu ứng Blender và font mới."
+   }
+  ]
+ },
+ {
+  "ver": "2026.12.04",
+  "title": "Sửa trên timeline cả cảnh AI, học kỹ phong cách mặc định, chữ không bị TikTok che",
+  "items": [
+   {
+    "icon": "✂",
+    "title": "Trình chỉnh sửa đọc mọi khối mới",
+    "text": "Cảnh AI, bản đồ BĐS, thẻ căn nhà, lưới mực loang, hiệu ứng quanh người giờ xem trước và sửa được trên timeline (video chỉ có giọng đọc cũng mở được)."
+   },
+   {
+    "icon": "🎓",
+    "title": "Mặc định học kỹ phong cách",
+    "text": "Sau khi máy phân tích video mẫu, Claude dò đúng font, màu chữ, bố cục, icon, chuyển động, 3D và dựng lại hiệu ứng đặc trưng, rồi dựng demo so với mẫu."
+   },
+   {
+    "icon": "📱",
+    "title": "Chữ phía trên không bị che",
+    "text": "Chữ và thẻ đầu video tự nằm dưới thanh tìm kiếm TikTok và tai thỏ iPhone."
+   }
+  ]
+ },
+ {
+  "ver": "2026.12.01",
+  "title": "AI tự sáng tạo phong cách, bản đồ BĐS vệ tinh, hiệu ứng mới",
+  "items": [
+   {
+    "icon": "✨",
+    "title": "AI tự sáng tạo",
+    "text": "Ô “✨ AI tự sáng tạo” trong bảng Phong cách: Claude tự nghĩ phong cách riêng theo ý tưởng video, mượn từng mục từ các bộ có sẵn khi hợp."
+   },
+   {
+    "icon": "🛰",
+    "title": "Bản đồ BĐS vệ tinh",
+    "text": "Tô ranh giới phường, ghim thẻ ảnh căn nhà, đường tới tiện ích, radar và vòng bán kính km — cùng thẻ thông tin căn nhà."
+   },
+   {
+    "icon": "🎨",
+    "title": "Hiệu ứng mới",
+    "text": "Chuyển cảnh lưới mực loang, hiệu ứng quanh người nói (bước ra khỏi khung, zoom kỹ thuật số, chữ sau người)."
+   },
+   {
+    "icon": "🎓",
+    "title": "Học chuyển động từ video mẫu",
+    "text": "Gửi video / GIF mẫu, Claude đo font, màu và chuyển động rồi dựng lại hiệu ứng giống mẫu."
+   }
+  ]
+ },
+ {
+  "ver": "2026.11.26",
+  "title": "Hiệu ứng 3D thật: chữ kim loại, ảnh bay, màn hình hologram theo cử chỉ tay",
+  "items": [
+   {
+    "icon": "🥇",
+    "title": "Chữ 3D thật",
+    "text": "Chữ kim loại vàng / bạc / chrome dày có vát cạnh, từng chữ lật rơi xuống, vệt sáng chạy qua, bóng đổ lên video. Trình chỉnh sửa → Đồ hoạ → mục 3D."
+   },
+   {
+    "icon": "🖼",
+    "title": "Ảnh bay 3D quanh người",
+    "text": "Ảnh dự án bay vào, xoay vòng quanh người nói (nửa sau nằm sau người), một ảnh phóng ra trước mặt đúng lúc bạn nhắc tới phòng đó."
+   },
+   {
+    "icon": "📍",
+    "title": "Vật thể 3D trên cảnh",
+    "text": "Ghim vị trí rơi nảy, ngôi nhà mọc lên, bảng giá nổi — có bóng đổ, bám theo cảnh khi máy quay di chuyển. Thêm được mô hình .glb."
+   },
+   {
+    "icon": "🖐",
+    "title": "Màn hình 3D theo cử chỉ tay",
+    "text": "Hologram / khung kính / máy tính bảng cạnh người nói, chiếu video, ảnh, trang chữ. Bấm Dò cử chỉ tay: vuốt là lật trang, chạm là loé sáng, bàn tay đè lên kính."
+   },
+   {
+    "icon": "🎨",
+    "title": "Màn hình 3D tự thiết kế",
+    "text": "9 kiểu sẵn (hologram, điện thoại, màn hình cong, neon, TV, bảng LED, thẻ nổi…) hoặc mô tả ý tưởng để Claude tự thiết kế khung: độ cong, viền kim loại, phát sáng, neon, màu & font trang."
+   },
+   {
+    "icon": "🃏",
+    "title": "Ảnh 3D xếp nhiều kiểu",
+    "text": "Vòng quay, xoè quạt, xấp ảnh lật, tường ảnh nghiêng, xoắn ốc — chọn ở khối Ảnh bay 3D."
+   }
+  ]
+ },
+ {
+  "ver": "2026.11.19",
+  "title": "Chat với Claude ngay trong tool, nhạc nền tự chọn, làm đẹp xem trực tiếp",
+  "items": [
+   {
+    "icon": "⬆",
+    "title": "Cập nhật ngay trong app (cả Windows)",
+    "text": "Lần sau có bản mới: ⚙ Cài đặt → Cập nhật bản mới → chọn file cập nhật người bán gửi. App tự tắt, cập nhật rồi tự mở lại — không cần tìm thư mục cài.",
+    "open": "settings"
+   },
+   {
+    "icon": "🔍",
+    "title": "Xuất chất lượng cao cho TikTok / Facebook",
+    "text": "Mặc định bật: làm nét nhẹ phần video quay (chữ, phụ đề giữ nguyên) và nén ít hơn để lên mạng vẫn sắc nét. Tắt ở ⚙ Cài đặt → Chất lượng xuất.",
+    "open": "settings"
+   },
+   {
+    "icon": "✳️",
+    "title": "Chạy AI ngay trong tool (Claude API)",
+    "text": "Nhập API key trong Cài đặt, bấm Edit là tool tự chạy tới khi xuất video — không cần copy lệnh. Khung chat bên phải hiện từng bước, giờ gửi và chi phí mỗi video.",
+    "open": "settings"
+   },
+   {
+    "icon": "🤝",
+    "title": "Chế độ Tự phối tiết kiệm chi phí",
+    "text": "Sonnet lên kế hoạch, Haiku thi công, tự gọi model mạnh hơn khi cần. Chọn model riêng cho từng dự án ngay lúc tạo dự án."
+   },
+   {
+    "icon": "🎶",
+    "title": "Nhạc nền: AI tự chọn hoặc bạn chọn bài",
+    "text": "Hộp Dự án mới có thêm dòng Nhạc nền: theo brief, không nhạc, để AI tự tìm nhạc miễn phí bản quyền, hoặc tìm & nghe thử rồi chọn bài.",
+    "open": "new"
+   },
+   {
+    "icon": "🎵",
+    "title": "Dựng theo nhịp nhạc + 6 phong cách Nhịp",
+    "text": "Cắt chuyển cảnh trùng nhịp nhạc, học cả cách video mẫu chỉ dồn nhịp ở đoạn cao trào rồi nhẹ lại.",
+    "open": "styles"
+   },
+   {
+    "icon": "✂",
+    "title": "Tự cắt chỗ nói lặp, đọc lại",
+    "text": "Câu đọc vấp rồi đọc lại, cụm từ lặp được tự bỏ, luôn giữ lần nói sau."
+   },
+   {
+    "icon": "✅",
+    "title": "Tự kiểm tra kỹ trước khi báo xong",
+    "text": "AI chỉ báo xong khi video đủ chữ, đủ zoom và minh hoạ theo phong cách, có âm thanh, đúng lựa chọn nhạc và không còn chỗ nói lặp."
+   },
+   {
+    "icon": "✨",
+    "title": "Làm đẹp xem trực tiếp",
+    "text": "Mịn da, sáng da, độ nét hiện ngay trên khung xem của trình chỉnh sửa (chạy bằng card đồ hoạ), xuất ra giống hệt và nhanh hơn trước."
+   },
+   {
+    "icon": "⚙",
+    "title": "Thêm lựa chọn ChatGPT / Codex",
+    "text": "Dùng Codex trong app ChatGPT để dựng: chọn trong Cài đặt, các nút sẽ copy lệnh soạn sẵn cho Codex.",
+    "open": "settings"
+   }
+  ]
+ }
+]

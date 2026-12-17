@@ -1,0 +1,716 @@
+{
+ "whoosh": {
+  "ten": "whoosh.wav",
+  "tacgia": "LloydEvans09",
+  "nguon": "https://freesound.org/people/LloydEvans09/sounds/332003",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh~2": {
+  "ten": "Whoosh Bamboo 4",
+  "tacgia": "Sadiquecat",
+  "nguon": "https://freesound.org/people/Sadiquecat/sounds/706679",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh~3": {
+  "ten": "Deep Whoosh #1",
+  "tacgia": "Kinoton",
+  "nguon": "https://freesound.org/people/Kinoton/sounds/351256",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh-nhe": {
+  "ten": "Swishes_1_short_fast.wav",
+  "tacgia": "videofueralle",
+  "nguon": "https://freesound.org/people/videofueralle/sounds/614159",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh-nhe~2": {
+  "ten": "digital_whoosh_soft.wav",
+  "tacgia": "ludvique",
+  "nguon": "https://freesound.org/people/ludvique/sounds/71852",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh-nhe~3": {
+  "ten": "Swishes_3_gentle_Double.wav",
+  "tacgia": "videofueralle",
+  "nguon": "https://freesound.org/people/videofueralle/sounds/614165",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh-manh": {
+  "ten": "hi speed electronic whoosh 1.wav",
+  "tacgia": "martian",
+  "nguon": "https://freesound.org/people/martian/sounds/19307",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh-manh~2": {
+  "ten": "Fast swipe.wav",
+  "tacgia": "ParadoxTheSock",
+  "nguon": "https://freesound.org/people/ParadoxTheSock/sounds/412595",
+  "giayphep": "CC0 1.0"
+ },
+ "whoosh-manh~3": {
+  "ten": "whip01.wav",
+  "tacgia": "snowflakes",
+  "nguon": "https://freesound.org/people/snowflakes/sounds/72189",
+  "giayphep": "CC0 1.0"
+ },
+ "swoosh": {
+  "ten": "Transition Swoosh",
+  "tacgia": "adh.dreaming",
+  "nguon": "https://freesound.org/people/adh.dreaming/sounds/632763",
+  "giayphep": "CC0 1.0"
+ },
+ "swoosh~2": {
+  "ten": "Space Swoosh - brighter",
+  "tacgia": "GameAudio",
+  "nguon": "https://freesound.org/people/GameAudio/sounds/220191",
+  "giayphep": "CC0 1.0"
+ },
+ "swoosh~3": {
+  "ten": "Funny Swish",
+  "tacgia": "deleted_user_6479820",
+  "nguon": "https://freesound.org/people/deleted_user_6479820/sounds/388005",
+  "giayphep": "CC0 1.0"
+ },
+ "swipe": {
+  "ten": "Whoosh #1",
+  "tacgia": "Kinoton",
+  "nguon": "https://freesound.org/people/Kinoton/sounds/427823",
+  "giayphep": "CC0 1.0"
+ },
+ "swipe~2": {
+  "ten": "Swipe Whoosh",
+  "tacgia": "qubodup",
+  "nguon": "https://freesound.org/people/qubodup/sounds/60007",
+  "giayphep": "CC0 1.0"
+ },
+ "swipe~3": {
+  "ten": "clap and swipe",
+  "tacgia": "nezbednik",
+  "nguon": "https://freesound.org/people/nezbednik/sounds/649079",
+  "giayphep": "CC0 1.0"
+ },
+ "riser": {
+  "ten": "Dark riser",
+  "tacgia": "xkeril",
+  "nguon": "https://freesound.org/people/xkeril/sounds/609764",
+  "giayphep": "CC0 1.0"
+ },
+ "riser~2": {
+  "ten": "Riser",
+  "tacgia": "Rizzard",
+  "nguon": "https://freesound.org/people/Rizzard/sounds/561207",
+  "giayphep": "CC0 1.0"
+ },
+ "riser~3": {
+  "ten": "Long Panned Riser",
+  "tacgia": "gerainsan",
+  "nguon": "https://freesound.org/people/gerainsan/sounds/354171",
+  "giayphep": "CC0 1.0"
+ },
+ "impact": {
+  "ten": "Impacts.wav",
+  "tacgia": "Anuj_Shrestha1",
+  "nguon": "https://freesound.org/people/Anuj_Shrestha1/sounds/555637",
+  "giayphep": "CC0 1.0"
+ },
+ "boom": {
+  "ten": "Bright Cinematic Boom (Slow Reverb)",
+  "tacgia": "cookies+policy",
+  "nguon": "https://freesound.org/people/cookies+policy/sounds/555243",
+  "giayphep": "CC0 1.0"
+ },
+ "boom~2": {
+  "ten": "Bright Cinematic Boom (Fast Reverb)",
+  "tacgia": "cookies+policy",
+  "nguon": "https://freesound.org/people/cookies+policy/sounds/555245",
+  "giayphep": "CC0 1.0"
+ },
+ "boom~3": {
+  "ten": "Bass Boom",
+  "tacgia": "LordHannes",
+  "nguon": "https://freesound.org/people/LordHannes/sounds/268084",
+  "giayphep": "CC0 1.0"
+ },
+ "hit": {
+  "ten": "PUNCH-BOXING-01.wav",
+  "tacgia": "newagesoup",
+  "nguon": "https://freesound.org/people/newagesoup/sounds/348244",
+  "giayphep": "CC0 1.0"
+ },
+ "hit~2": {
+  "ten": "PUNCH-BOXING-04.wav",
+  "tacgia": "newagesoup",
+  "nguon": "https://freesound.org/people/newagesoup/sounds/348241",
+  "giayphep": "CC0 1.0"
+ },
+ "hit~3": {
+  "ten": "Punch Hit 1.wav",
+  "tacgia": "joe_anderson22",
+  "nguon": "https://freesound.org/people/joe_anderson22/sounds/439747",
+  "giayphep": "CC0 1.0"
+ },
+ "pop": {
+  "ten": "Pop (made by DuffyBro)",
+  "tacgia": "DuffyBro",
+  "nguon": "https://freesound.org/people/DuffyBro/sounds/319107",
+  "giayphep": "CC0 1.0"
+ },
+ "pop~2": {
+  "ten": "Mouth pop 1",
+  "tacgia": "hollandm",
+  "nguon": "https://freesound.org/people/hollandm/sounds/691906",
+  "giayphep": "CC0 1.0"
+ },
+ "pop~3": {
+  "ten": "Pop Sound",
+  "tacgia": "ConarB13",
+  "nguon": "https://freesound.org/people/ConarB13/sounds/401542",
+  "giayphep": "CC0 1.0"
+ },
+ "bubble": {
+  "ten": "Soap bubble pop - Mouth perc.wav",
+  "tacgia": "Duisterwho",
+  "nguon": "https://freesound.org/people/Duisterwho/sounds/644759",
+  "giayphep": "CC0 1.0"
+ },
+ "bubble~2": {
+  "ten": "bubbles-03.aif",
+  "tacgia": "kijjaz",
+  "nguon": "https://freesound.org/people/kijjaz/sounds/16738",
+  "giayphep": "CC0 1.0"
+ },
+ "bubble~3": {
+  "ten": "The Best Bubble Pop Sound For Game and UI",
+  "tacgia": "el_boss",
+  "nguon": "https://freesound.org/people/el_boss/sounds/669918",
+  "giayphep": "CC0 1.0"
+ },
+ "click": {
+  "ten": "UI Button Click",
+  "tacgia": "benzix2",
+  "nguon": "https://freesound.org/people/benzix2/sounds/467951",
+  "giayphep": "CC0 1.0"
+ },
+ "click~2": {
+  "ten": "Tic Toc Click",
+  "tacgia": "Breviceps",
+  "nguon": "https://freesound.org/people/Breviceps/sounds/448081",
+  "giayphep": "CC0 1.0"
+ },
+ "click~3": {
+  "ten": "Menu Scroll/ Selection Sound",
+  "tacgia": "CS279",
+  "nguon": "https://freesound.org/people/CS279/sounds/198448",
+  "giayphep": "CC0 1.0"
+ },
+ "tick": {
+  "ten": "Tap 1",
+  "tacgia": "SpiceProgram",
+  "nguon": "https://freesound.org/people/SpiceProgram/sounds/387219",
+  "giayphep": "CC0 1.0"
+ },
+ "tick~2": {
+  "ten": "soft snare.wav",
+  "tacgia": "zinzan_101",
+  "nguon": "https://freesound.org/people/zinzan_101/sounds/91794",
+  "giayphep": "CC0 1.0"
+ },
+ "tick~3": {
+  "ten": "Amplifier Snap Button 1_4",
+  "tacgia": "Joao_Janz",
+  "nguon": "https://freesound.org/people/Joao_Janz/sounds/477510",
+  "giayphep": "CC0 1.0"
+ },
+ "typing": {
+  "ten": "Keyboard Typing Tapping.wav",
+  "tacgia": "Psykophobia",
+  "nguon": "https://freesound.org/people/Psykophobia/sounds/250390",
+  "giayphep": "CC0 1.0"
+ },
+ "typing~2": {
+  "ten": "Keyboard Typing 001.wav",
+  "tacgia": "ristooooo1",
+  "nguon": "https://freesound.org/people/ristooooo1/sounds/539146",
+  "giayphep": "CC0 1.0"
+ },
+ "boing": {
+  "ten": "jharp2.wav",
+  "tacgia": "CaptainSiberia",
+  "nguon": "https://freesound.org/people/CaptainSiberia/sounds/82545",
+  "giayphep": "CC0 1.0"
+ },
+ "boing~2": {
+  "ten": "Funny Boing",
+  "tacgia": "se2001",
+  "nguon": "https://freesound.org/people/se2001/sounds/543641",
+  "giayphep": "CC0 1.0"
+ },
+ "boing~3": {
+  "ten": "Boing 2",
+  "tacgia": "magnuswaker",
+  "nguon": "https://freesound.org/people/magnuswaker/sounds/540790",
+  "giayphep": "CC0 1.0"
+ },
+ "tada": {
+  "ten": "TaDa!.aif",
+  "tacgia": "jimhancock",
+  "nguon": "https://freesound.org/people/jimhancock/sounds/256128",
+  "giayphep": "CC0 1.0"
+ },
+ "tada~2": {
+  "ten": "Game Success Fanfare Short",
+  "tacgia": "el_boss",
+  "nguon": "https://freesound.org/people/el_boss/sounds/677858",
+  "giayphep": "CC0 1.0"
+ },
+ "tada~3": {
+  "ten": "WinHarpsichord.wav",
+  "tacgia": "Fupicat",
+  "nguon": "https://freesound.org/people/Fupicat/sounds/521642",
+  "giayphep": "CC0 1.0"
+ },
+ "ding": {
+  "ten": "Thin bell ding 4",
+  "tacgia": "Khrinx",
+  "nguon": "https://freesound.org/people/Khrinx/sounds/333693",
+  "giayphep": "CC0 1.0"
+ },
+ "ding~2": {
+  "ten": "pling sound effect ui interface ding ting sound.wav",
+  "tacgia": "Leonardmedia.nl",
+  "nguon": "https://freesound.org/people/Leonardmedia.nl/sounds/627794",
+  "giayphep": "CC0 1.0"
+ },
+ "ding~3": {
+  "ten": "Thin bell ding 1",
+  "tacgia": "Khrinx",
+  "nguon": "https://freesound.org/people/Khrinx/sounds/333696",
+  "giayphep": "CC0 1.0"
+ },
+ "bell": {
+  "ten": "Desk Bell 1.wav",
+  "tacgia": "NicholasJudy567",
+  "nguon": "https://freesound.org/people/NicholasJudy567/sounds/672186",
+  "giayphep": "CC0 1.0"
+ },
+ "bell~2": {
+  "ten": "Desk bell 1 second",
+  "tacgia": "MaoDin204",
+  "nguon": "https://freesound.org/people/MaoDin204/sounds/722813",
+  "giayphep": "CC0 1.0"
+ },
+ "bell~3": {
+  "ten": "Bell.wav",
+  "tacgia": "Salsero_classic",
+  "nguon": "https://freesound.org/people/Salsero_classic/sounds/705459",
+  "giayphep": "CC0 1.0"
+ },
+ "notify": {
+  "ten": "Doorbell Notification",
+  "tacgia": "TheBuilder15",
+  "nguon": "https://freesound.org/people/TheBuilder15/sounds/415763",
+  "giayphep": "CC0 1.0"
+ },
+ "notify~2": {
+  "ten": "Phone Notification",
+  "tacgia": "PearceWilsonKing",
+  "nguon": "https://freesound.org/people/PearceWilsonKing/sounds/413691",
+  "giayphep": "CC0 1.0"
+ },
+ "notify~3": {
+  "ten": "Reward Notification 3_1",
+  "tacgia": "Joao_Janz",
+  "nguon": "https://freesound.org/people/Joao_Janz/sounds/504784",
+  "giayphep": "CC0 1.0"
+ },
+ "success": {
+  "ten": "correct.mp3",
+  "tacgia": "lionelmatthew001",
+  "nguon": "https://freesound.org/people/lionelmatthew001/sounds/538333",
+  "giayphep": "CC0 1.0"
+ },
+ "success~2": {
+  "ten": "Game Success Fanfare Short",
+  "tacgia": "el_boss",
+  "nguon": "https://freesound.org/people/el_boss/sounds/677858",
+  "giayphep": "CC0 1.0"
+ },
+ "success~3": {
+  "ten": "Game Success Fanfare",
+  "tacgia": "el_boss",
+  "nguon": "https://freesound.org/people/el_boss/sounds/677859",
+  "giayphep": "CC0 1.0"
+ },
+ "cash": {
+  "ten": "cash register chching",
+  "tacgia": "disman",
+  "nguon": "https://freesound.org/people/disman/sounds/728224",
+  "giayphep": "CC0 1.0"
+ },
+ "sparkle": {
+  "ten": "Shimmer",
+  "tacgia": "adh.dreaming",
+  "nguon": "https://freesound.org/people/adh.dreaming/sounds/632344",
+  "giayphep": "CC0 1.0"
+ },
+ "sparkle~2": {
+  "ten": "Sparkling Star 04.wav",
+  "tacgia": "MATRIXXX_",
+  "nguon": "https://freesound.org/people/MATRIXXX_/sounds/462092",
+  "giayphep": "CC0 1.0"
+ },
+ "sparkle~3": {
+  "ten": "SPARKLE",
+  "tacgia": "magnuswaker",
+  "nguon": "https://freesound.org/people/magnuswaker/sounds/697825",
+  "giayphep": "CC0 1.0"
+ },
+ "glitch": {
+  "ten": "Glitch 01",
+  "tacgia": "JacksonMiller0",
+  "nguon": "https://freesound.org/people/JacksonMiller0/sounds/237607",
+  "giayphep": "CC0 1.0"
+ },
+ "glitch~2": {
+  "ten": "VHS Glitch",
+  "tacgia": "Sassaby",
+  "nguon": "https://freesound.org/people/Sassaby/sounds/264935",
+  "giayphep": "CC0 1.0"
+ },
+ "glitch~3": {
+  "ten": "glitched sound 2.wav",
+  "tacgia": "Elnosos",
+  "nguon": "https://freesound.org/people/Elnosos/sounds/424374",
+  "giayphep": "CC0 1.0"
+ },
+ "camera": {
+  "ten": "Vintage Camera Flash Powder and Shutter",
+  "tacgia": "Werra",
+  "nguon": "https://freesound.org/people/Werra/sounds/232130",
+  "giayphep": "CC0 1.0"
+ },
+ "camera~2": {
+  "ten": "C220 camera shutter release.wav",
+  "tacgia": "adeluc4",
+  "nguon": "https://freesound.org/people/adeluc4/sounds/125318",
+  "giayphep": "CC0 1.0"
+ },
+ "camera~3": {
+  "ten": "Huawei P20 Pro Camera Shutter Sound",
+  "tacgia": "michx123",
+  "nguon": "https://freesound.org/people/michx123/sounds/483382",
+  "giayphep": "CC0 1.0"
+ },
+ "error": {
+  "ten": "Wrong",
+  "tacgia": "TheBuilder15",
+  "nguon": "https://freesound.org/people/TheBuilder15/sounds/415764",
+  "giayphep": "CC0 1.0"
+ },
+ "error~2": {
+  "ten": "DenyMachine.wav",
+  "tacgia": "deoking",
+  "nguon": "https://freesound.org/people/deoking/sounds/411695",
+  "giayphep": "CC0 1.0"
+ },
+ "error~3": {
+  "ten": "buzzer2.wav",
+  "tacgia": "hypocore",
+  "nguon": "https://freesound.org/people/hypocore/sounds/164089",
+  "giayphep": "CC0 1.0"
+ },
+ "vo-kinh": {
+  "ten": "Slow Motion Glass Shatter",
+  "tacgia": "bevibeldesign",
+  "nguon": "https://freesound.org/people/bevibeldesign/sounds/349905",
+  "giayphep": "CC0 1.0"
+ },
+ "vo-kinh~2": {
+  "ten": "Glass Shattering and Falling",
+  "tacgia": "221Beimesche",
+  "nguon": "https://freesound.org/people/221Beimesche/sounds/336425",
+  "giayphep": "CC0 1.0"
+ },
+ "vo-kinh~3": {
+  "ten": "Bottle Shattering.wav",
+  "tacgia": "spookymodem",
+  "nguon": "https://freesound.org/people/spookymodem/sounds/202093",
+  "giayphep": "CC0 1.0"
+ },
+ "bass-drop": {
+  "ten": "Sine Bass Drop",
+  "tacgia": "josheb_policarpio",
+  "nguon": "https://freesound.org/people/josheb_policarpio/sounds/612930",
+  "giayphep": "CC0 1.0"
+ },
+ "bass-drop~2": {
+  "ten": "Bass Drop - Nasty 001",
+  "tacgia": "GnoteSoundz",
+  "nguon": "https://freesound.org/people/GnoteSoundz/sounds/169713",
+  "giayphep": "CC0 1.0"
+ },
+ "bass-drop~3": {
+  "ten": "SUB OCEANO C.wav",
+  "tacgia": "uzerx",
+  "nguon": "https://freesound.org/people/uzerx/sounds/81147",
+  "giayphep": "CC0 1.0"
+ },
+ "reverse": {
+  "ten": "cymbal-reversed-glassy-resonance.wav",
+  "tacgia": "burnttoys",
+  "nguon": "https://freesound.org/people/burnttoys/sounds/9523",
+  "giayphep": "CC0 1.0"
+ },
+ "reverse~2": {
+  "ten": "Reverse Splash Cymbal",
+  "tacgia": "deleted_user_7146007",
+  "nguon": "https://freesound.org/people/deleted_user_7146007/sounds/383902",
+  "giayphep": "CC0 1.0"
+ },
+ "reverse~3": {
+  "ten": "Rev Cymb 18 reverb.wav",
+  "tacgia": "JarredGibb",
+  "nguon": "https://freesound.org/people/JarredGibb/sounds/244868",
+  "giayphep": "CC0 1.0"
+ },
+ "thud": {
+  "ten": "Metal Thud",
+  "tacgia": "BennettFilmTeacher",
+  "nguon": "https://freesound.org/people/BennettFilmTeacher/sounds/585575",
+  "giayphep": "CC0 1.0"
+ },
+ "thud~2": {
+  "ten": "Light Thud 1",
+  "tacgia": "sgrowe",
+  "nguon": "https://freesound.org/people/sgrowe/sounds/342533",
+  "giayphep": "CC0 1.0"
+ },
+ "thud~3": {
+  "ten": "Heavy Metal Thud on Ground",
+  "tacgia": "7of9Designs",
+  "nguon": "https://freesound.org/people/7of9Designs/sounds/640204",
+  "giayphep": "CC0 1.0"
+ },
+ "coin": {
+  "ten": "Quarter Inserted, falls into coin return",
+  "tacgia": "bassmosphere",
+  "nguon": "https://freesound.org/people/bassmosphere/sounds/384700",
+  "giayphep": "CC0 1.0"
+ },
+ "coin~2": {
+  "ten": "coin fall 1.wav",
+  "tacgia": "FenrirFangs",
+  "nguon": "https://freesound.org/people/FenrirFangs/sounds/213987",
+  "giayphep": "CC0 1.0"
+ },
+ "coin~3": {
+  "ten": "Retro, Coin 04.wav",
+  "tacgia": "MATRIXXX_",
+  "nguon": "https://freesound.org/people/MATRIXXX_/sounds/402766",
+  "giayphep": "CC0 1.0"
+ },
+ "impact~2": {
+  "ten": "Low Metal Hit 3.wav",
+  "tacgia": "zazz.sound.design",
+  "nguon": "https://freesound.org/people/zazz.sound.design/sounds/359139",
+  "giayphep": "CC0 1.0"
+ },
+ "impact~3": {
+  "ten": "Low Metal Hit 2.wav",
+  "tacgia": "zazz.sound.design",
+  "nguon": "https://freesound.org/people/zazz.sound.design/sounds/359140",
+  "giayphep": "CC0 1.0"
+ },
+ "go-cua": {
+  "ten": "Cautious Door Knocking 03.wav",
+  "tacgia": "MATRIXXX_",
+  "nguon": "https://freesound.org/people/MATRIXXX_/sounds/519482",
+  "giayphep": "CC0 1.0"
+ },
+ "go-cua~2": {
+  "ten": "Door Knock - 41.wav",
+  "tacgia": "Ligidium",
+  "nguon": "https://freesound.org/people/Ligidium/sounds/193870",
+  "giayphep": "CC0 1.0"
+ },
+ "go-cua~3": {
+  "ten": "door knock 2.wav",
+  "tacgia": "ripper351",
+  "nguon": "https://freesound.org/people/ripper351/sounds/151089",
+  "giayphep": "CC0 1.0"
+ },
+ "dong-cua": {
+  "ten": "Door closing, door closed",
+  "tacgia": "steinhyrningur",
+  "nguon": "https://freesound.org/people/steinhyrningur/sounds/466864",
+  "giayphep": "CC0 1.0"
+ },
+ "dong-cua~2": {
+  "ten": "Fire door closing",
+  "tacgia": "wlabarron",
+  "nguon": "https://freesound.org/people/wlabarron/sounds/475313",
+  "giayphep": "CC0 1.0"
+ },
+ "dong-cua~3": {
+  "ten": "Door shut",
+  "tacgia": "TiesWijnen",
+  "nguon": "https://freesound.org/people/TiesWijnen/sounds/455541",
+  "giayphep": "CC0 1.0"
+ },
+ "dong-ho": {
+  "ten": "Clock ticking",
+  "tacgia": "olver",
+  "nguon": "https://freesound.org/people/olver/sounds/130388",
+  "giayphep": "CC0 1.0"
+ },
+ "dong-ho~2": {
+  "ten": "Ticking Clock 15 Sec.wav",
+  "tacgia": "MATRIXXX_",
+  "nguon": "https://freesound.org/people/MATRIXXX_/sounds/485405",
+  "giayphep": "CC0 1.0"
+ },
+ "dong-ho~3": {
+  "ten": "Old clock tick-tock",
+  "tacgia": "Duasun",
+  "nguon": "https://freesound.org/people/Duasun/sounds/323626",
+  "giayphep": "CC0 1.0"
+ },
+ "chuong-dien-thoai": {
+  "ten": "Cell Phone Ring 2 High Tones(1).mp3",
+  "tacgia": "mrrap4food",
+  "nguon": "https://freesound.org/people/mrrap4food/sounds/619063",
+  "giayphep": "CC0 1.0"
+ },
+ "chuong-dien-thoai~2": {
+  "ten": "Phone Ringing Sound.wav",
+  "tacgia": "fspera",
+  "nguon": "https://freesound.org/people/fspera/sounds/528111",
+  "giayphep": "CC0 1.0"
+ },
+ "chuong-dien-thoai~3": {
+  "ten": "Phone Old Landline Ringing",
+  "tacgia": "robotjay",
+  "nguon": "https://freesound.org/people/robotjay/sounds/275163",
+  "giayphep": "CC0 1.0"
+ },
+ "cho-sua": {
+  "ten": "Mad_Barking_Dog.wav",
+  "tacgia": "ivolipa",
+  "nguon": "https://freesound.org/people/ivolipa/sounds/328728",
+  "giayphep": "CC0 1.0"
+ },
+ "cho-sua~2": {
+  "ten": "Barking_Dog_2.wav",
+  "tacgia": "ivolipa",
+  "nguon": "https://freesound.org/people/ivolipa/sounds/328730",
+  "giayphep": "CC0 1.0"
+ },
+ "cho-sua~3": {
+  "ten": "Small Dog Barking",
+  "tacgia": "Jofae",
+  "nguon": "https://freesound.org/people/Jofae/sounds/361544",
+  "giayphep": "CC0 1.0"
+ },
+ "tho-dai": {
+  "ten": "Long Sigh 1.wav",
+  "tacgia": "EverydayEldritch.com",
+  "nguon": "https://freesound.org/people/EverydayEldritch.com/sounds/615223",
+  "giayphep": "CC0 1.0"
+ },
+ "tho-dai~2": {
+  "ten": "female sigh- medium distance",
+  "tacgia": "morganveilleux",
+  "nguon": "https://freesound.org/people/morganveilleux/sounds/389992",
+  "giayphep": "CC0 1.0"
+ },
+ "tho-dai~3": {
+  "ten": "Sad sigh",
+  "tacgia": "SkyRaeVoicing",
+  "nguon": "https://freesound.org/people/SkyRaeVoicing/sounds/363587",
+  "giayphep": "CC0 1.0"
+ },
+ "khoc-nu": {
+  "ten": "fear crying 3.mp3",
+  "tacgia": "aebttny",
+  "nguon": "https://freesound.org/people/aebttny/sounds/569076",
+  "giayphep": "CC0 1.0"
+ },
+ "khoc-nu~2": {
+  "ten": "fear crying 1.mp3",
+  "tacgia": "aebttny",
+  "nguon": "https://freesound.org/people/aebttny/sounds/569078",
+  "giayphep": "CC0 1.0"
+ },
+ "khoc-nu~3": {
+  "ten": "Woman crying",
+  "tacgia": "akoecreative",
+  "nguon": "https://freesound.org/people/akoecreative/sounds/790620",
+  "giayphep": "CC0 1.0"
+ },
+ "coi-cuu-thuong": {
+  "ten": "AMB_Siren_Police_Pass_004.wav",
+  "tacgia": "conleec",
+  "nguon": "https://freesound.org/people/conleec/sounds/159744",
+  "giayphep": "CC0 1.0"
+ },
+ "coi-cuu-thuong~2": {
+  "ten": "AMB_Siren_Police_Pass_002.wav",
+  "tacgia": "conleec",
+  "nguon": "https://freesound.org/people/conleec/sounds/159742",
+  "giayphep": "CC0 1.0"
+ },
+ "coi-cuu-thuong~3": {
+  "ten": "Ambulence Siren",
+  "tacgia": "sounddesigndillon",
+  "nguon": "https://freesound.org/people/sounddesigndillon/sounds/735102",
+  "giayphep": "CC0 1.0"
+ },
+ "sam": {
+  "ten": "Thunder, Close",
+  "tacgia": "Fission9",
+  "nguon": "https://freesound.org/people/Fission9/sounds/505113",
+  "giayphep": "CC0 1.0"
+ },
+ "sam~2": {
+  "ten": "Thunder Clap",
+  "tacgia": "DaniloSFX",
+  "nguon": "https://freesound.org/people/DaniloSFX/sounds/672776",
+  "giayphep": "CC0 1.0"
+ },
+ "xe-may": {
+  "ten": "Sportsbike Flyby",
+  "tacgia": "richwise",
+  "nguon": "https://freesound.org/people/richwise/sounds/361403",
+  "giayphep": "CC0 1.0"
+ },
+ "xe-may~2": {
+  "ten": "MOTORCYCLE - 2",
+  "tacgia": "SamuelGremaud",
+  "nguon": "https://freesound.org/people/SamuelGremaud/sounds/545760",
+  "giayphep": "CC0 1.0"
+ },
+ "xe-may~3": {
+  "ten": "auto horn honk real nice and throaty motorcycle pass medium speed deep India.flac",
+  "tacgia": "kyles",
+  "nguon": "https://freesound.org/people/kyles/sounds/451320",
+  "giayphep": "CC0 1.0"
+ },
+ "khoc-nam": {
+  "ten": "Male Crying",
+  "tacgia": "",
+  "nguon": "YouTube Audio Library",
+  "giayphep": "YouTube Audio Library (không cần ghi công)"
+ },
+ "buoc-chan-trong-nha": {
+  "ten": "Footsteps solid wood",
+  "tacgia": "",
+  "nguon": "YouTube Audio Library",
+  "giayphep": "YouTube Audio Library (không cần ghi công)"
+ },
+ "buoc-chan-ngoai-duong": {
+  "ten": "Footsteps concrete",
+  "tacgia": "",
+  "nguon": "YouTube Audio Library",
+  "giayphep": "YouTube Audio Library (không cần ghi công)"
+ }
+}

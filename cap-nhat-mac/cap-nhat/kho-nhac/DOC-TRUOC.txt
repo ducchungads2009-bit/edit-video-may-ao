@@ -1,0 +1,8 @@
+KHO NHẠC NỀN CHO VIDEO DÀI
+
+1. Tải nhạc từ YouTube Studio → Thư viện âm thanh (Audio Library) — chọn bộ lọc "Không yêu cầu ghi công" cho gọn.
+   KHÔNG lấy nhạc từ kênh đăng lại trên YouTube hay trang khác.
+2. Bỏ mỗi bài vào đúng thư mục cảm xúc (buồn, căng thẳng, bí ẩn…). Nên có 3–6 bài / thư mục, mỗi bài ≥ 2 phút, KHÔNG có lời hát.
+3. Bài có giấy phép Creative Commons (CC BY): tạo file .txt CÙNG TÊN với bài (vd "Bai A.mp3" + "Bai A.txt"),
+   dán dòng ghi công copy từ Studio vào — tool tự đưa vào mô tả YouTube.
+Tool tự chỉnh âm lượng đều nhau, giảm dải tần trùng giọng nói, nhạc nhỏ lại khi có lời; bài dùng trong 30 ngày được xếp sau.

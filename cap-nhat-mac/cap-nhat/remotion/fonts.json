@@ -1,0 +1,1225 @@
+[
+ {
+  "id": "be-vietnam-pro",
+  "family": "Be Vietnam Pro",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "hiện đại, đậm, rõ — mặc định"
+ },
+ {
+  "id": "montserrat",
+  "family": "Montserrat",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "hình học, sang, phổ biến trên TikTok"
+ },
+ {
+  "id": "inter",
+  "family": "Inter",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "gọn gàng, trung tính"
+ },
+ {
+  "id": "roboto",
+  "family": "Roboto",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "trung tính, kiểu Android"
+ },
+ {
+  "id": "lexend",
+  "family": "Lexend",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "tròn, dễ đọc, thân thiện"
+ },
+ {
+  "id": "nunito",
+  "family": "Nunito",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "bo tròn mềm, vui"
+ },
+ {
+  "id": "josefin-sans",
+  "family": "Josefin Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thanh, hình học, cổ điển"
+ },
+ {
+  "id": "chakra-petch",
+  "family": "Chakra Petch",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "góc cạnh, công nghệ"
+ },
+ {
+  "id": "oswald",
+  "family": "Oswald",
+  "kind": "condensed",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "cao hẹp, mạnh — tiêu đề tin tức"
+ },
+ {
+  "id": "barlow-condensed",
+  "family": "Barlow Condensed",
+  "kind": "condensed",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "hẹp, hiện đại, nhiều độ đậm"
+ },
+ {
+  "id": "saira-condensed",
+  "family": "Saira Condensed",
+  "kind": "condensed",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "hẹp, thể thao"
+ },
+ {
+  "id": "anton",
+  "family": "Anton",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "rất đậm, hẹp — chữ to giật tít"
+ },
+ {
+  "id": "bungee",
+  "family": "Bungee",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "khối vuông, đường phố"
+ },
+ {
+  "id": "paytone-one",
+  "family": "Paytone One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "tròn đậm, vui, quảng cáo"
+ },
+ {
+  "id": "baloo-2",
+  "family": "Baloo 2",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "tròn béo, dễ thương"
+ },
+ {
+  "id": "playfair-display",
+  "family": "Playfair Display",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "có chân, sang trọng, tạp chí"
+ },
+ {
+  "id": "merriweather",
+  "family": "Merriweather",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "có chân, đọc tốt, nghiêm túc"
+ },
+ {
+  "id": "cormorant-garamond",
+  "family": "Cormorant Garamond",
+  "kind": "serif",
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "note": "có chân thanh mảnh, cao cấp, bay bổng — tiêu đề dự án sang trọng (có nghiêng: italic)"
+ },
+ {
+  "id": "great-vibes",
+  "family": "Great Vibes",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "chữ ký thư pháp mềm mại, sang chảnh — điểm nhấn 1–3 chữ (tên dự án), cỡ to ≥ 90"
+ },
+ {
+  "id": "imperial-script",
+  "family": "Imperial Script",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thư pháp chữ hoa uốn lượn kiểu thiệp cưới, nữ tính sang trọng — chữ nhấn mạnh 1–4 chữ, viết Hoa Đầu Mỗi Chữ, cỡ ≥ 100"
+ },
+ {
+  "id": "lobster",
+  "family": "Lobster",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "viết tay đậm, retro"
+ },
+ {
+  "id": "pacifico",
+  "family": "Pacifico",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "viết tay tròn, vui"
+ },
+ {
+  "id": "dancing-script",
+  "family": "Dancing Script",
+  "kind": "script",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "viết tay thanh, mềm mại"
+ },
+ {
+  "id": "patrick-hand",
+  "family": "Patrick Hand",
+  "kind": "hand",
+  "weights": [
+   400
+  ],
+  "note": "chữ viết tay kiểu ghi chú"
+ },
+ {
+  "id": "dela-gothic-one",
+  "family": "Dela Gothic One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "khối đậm vuông, tiêu đề kiểu poster / CapCut"
+ },
+ {
+  "id": "noto-serif-display",
+  "family": "Noto Serif Display",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "Didone tương phản cao — tiêu đề sang, thời trang, BĐS cao cấp"
+ },
+ {
+  "id": "imbue",
+  "family": "Imbue",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "Didone hẹp cao — tạp chí thời trang, chữ lớn chồng lớp"
+ },
+ {
+  "id": "fraunces",
+  "family": "Fraunces",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "serif mềm có cá tính, đậm/nhạt đều đẹp — ấm, thủ công, ẩm thực"
+ },
+ {
+  "id": "prata",
+  "family": "Prata",
+  "kind": "serif",
+  "weights": [
+   400
+  ],
+  "note": "Didone mảnh nhẹ — tiêu đề thanh lịch"
+ },
+ {
+  "id": "yeseva-one",
+  "family": "Yeseva One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "Didone đậm nữ tính — tiêu đề nổi bật"
+ },
+ {
+  "id": "geologica",
+  "family": "Geologica",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "grotesk hiện đại, rõ, nhiều độ đậm — thân chữ / nhãn"
+ },
+ {
+  "id": "hanken-grotesk",
+  "family": "Hanken Grotesk",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "grotesk Thuỵ Sĩ gọn, sang — nhãn nhỏ giãn chữ"
+ },
+ {
+  "id": "onest",
+  "family": "Onest",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "sans tròn thân thiện, rõ ở cỡ nhỏ"
+ },
+ {
+  "id": "space-grotesk",
+  "family": "Space Grotesk",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   700
+  ],
+  "note": "grotesk kỹ thuật có cá tính — công nghệ, số liệu"
+ },
+ {
+  "id": "big-shoulders-display",
+  "family": "Big Shoulders Display",
+  "kind": "display",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "sans hẹp cao kiểu Chicago — chữ lớn, số to"
+ },
+ {
+  "id": "archivo",
+  "family": "Archivo",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "grotesk có độ rộng thay đổi — tiêu đề khối, poster"
+ },
+ {
+  "id": "epilogue",
+  "family": "Epilogue",
+  "kind": "sans",
+  "weights": [
+   300,
+   500,
+   800
+  ],
+  "note": "sans hình học đậm — tiêu đề mạnh"
+ },
+ {
+  "id": "moon-dance",
+  "family": "Moon Dance",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "viết tay thanh mảnh dễ đọc — chữ ký, chữ nhấn ngắn"
+ },
+ {
+  "id": "birthstone",
+  "family": "Birthstone",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "viết tay hiện đại gọn — chữ nhấn ngắn"
+ },
+ {
+  "id": "hurricane",
+  "family": "Hurricane",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "bút lông nghiêng phóng khoáng — tên dự án, cảm xúc"
+ },
+ {
+  "id": "playfair",
+  "family": "Playfair",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "eb-garamond",
+  "family": "EB Garamond",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "spectral",
+  "family": "Spectral",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "literata",
+  "family": "Literata",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "newsreader",
+  "family": "Newsreader",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "petrona",
+  "family": "Petrona",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "source-serif-4",
+  "family": "Source Serif 4",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "alegreya",
+  "family": "Alegreya",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "crimson-pro",
+  "family": "Crimson Pro",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "noto-serif",
+  "family": "Noto Serif",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "montagu-slab",
+  "family": "Montagu Slab",
+  "kind": "serif",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "bitter",
+  "family": "Bitter",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "gideon-roman",
+  "family": "Gideon Roman",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "luxurious-roman",
+  "family": "Luxurious Roman",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "viaoda-libre",
+  "family": "Viaoda Libre",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "inter-tight",
+  "family": "Inter Tight",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "lexend-deca",
+  "family": "Lexend Deca",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "lexend-exa",
+  "family": "Lexend Exa",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "mulish",
+  "family": "Mulish",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "nunito-sans",
+  "family": "Nunito Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "raleway",
+  "family": "Raleway",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "work-sans",
+  "family": "Work Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "public-sans",
+  "family": "Public Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "kanit",
+  "family": "Kanit",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "prompt",
+  "family": "Prompt",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "mitr",
+  "family": "Mitr",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "k2d",
+  "family": "K2D",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "krub",
+  "family": "Krub",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "jura",
+  "family": "Jura",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "saira",
+  "family": "Saira",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "quicksand",
+  "family": "Quicksand",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "comfortaa",
+  "family": "Comfortaa",
+  "kind": "display",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "mona-sans",
+  "family": "Mona Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "hubot-sans",
+  "family": "Hubot Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "geist",
+  "family": "Geist",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "google-sans",
+  "family": "Google Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "wix-madefor-display",
+  "family": "Wix Madefor Display",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "afacad",
+  "family": "Afacad",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "suse",
+  "family": "SUSE",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "commissioner",
+  "family": "Commissioner",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "chivo",
+  "family": "Chivo",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "encode-sans",
+  "family": "Encode Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "barlow",
+  "family": "Barlow",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "barlow-semi-condensed",
+  "family": "Barlow Semi Condensed",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "roboto-condensed",
+  "family": "Roboto Condensed",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "francois-one",
+  "family": "Francois One",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "league-gothic",
+  "family": "League Gothic",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "jaro",
+  "family": "Jaro",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "lalezar",
+  "family": "Lalezar",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "alumni-sans",
+  "family": "Alumni Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "calistoga",
+  "family": "Calistoga",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "chonburi",
+  "family": "Chonburi",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "sigmar",
+  "family": "Sigmar",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "rowdies",
+  "family": "Rowdies",
+  "kind": "display",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "protest-strike",
+  "family": "Protest Strike",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "protest-riot",
+  "family": "Protest Riot",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "tektur",
+  "family": "Tektur",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "goldman",
+  "family": "Goldman",
+  "kind": "display",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "grandstander",
+  "family": "Grandstander",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "agbalumo",
+  "family": "Agbalumo",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "black-ops-one",
+  "family": "Black Ops One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "potta-one",
+  "family": "Potta One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "phudu",
+  "family": "Phudu",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "vina-sans",
+  "family": "Vina Sans",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "unica-one",
+  "family": "Unica One",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "charm",
+  "family": "Charm",
+  "kind": "script",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "allura",
+  "family": "Allura",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "alex-brush",
+  "family": "Alex Brush",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "ballet",
+  "family": "Ballet",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "corinthia",
+  "family": "Corinthia",
+  "kind": "script",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "ephesis",
+  "family": "Ephesis",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "mea-culpa",
+  "family": "Mea Culpa",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "licorice",
+  "family": "Licorice",
+  "kind": "script",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (handwriting)"
+ },
+ {
+  "id": "pattaya",
+  "family": "Pattaya",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "playball",
+  "family": "Playball",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "sansita-swashed",
+  "family": "Sansita Swashed",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "bungee-shade",
+  "family": "Bungee Shade",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "bungee-inline",
+  "family": "Bungee Inline",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "saira-stencil",
+  "family": "Saira Stencil",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "jetbrains-mono",
+  "family": "JetBrains Mono",
+  "kind": "mono",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (monospace)"
+ }
+]

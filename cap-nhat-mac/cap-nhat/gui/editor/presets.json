@@ -1,0 +1,3290 @@
+{
+ "textCats": [
+  [
+   "hook",
+   "🔥 Tiêu đề / hook"
+  ],
+  [
+   "gia",
+   "💰 Giá & con số"
+  ],
+  [
+   "nhan",
+   "✏️ Nhấn từ khoá"
+  ],
+  [
+   "trich",
+   "💬 Trích dẫn"
+  ],
+  [
+   "cta",
+   "👉 Kêu gọi"
+  ],
+  [
+   "tin",
+   "📰 Tin tức"
+  ],
+  [
+   "sang",
+   "✨ Sang trọng"
+  ],
+  [
+   "nangdong",
+   "⚡ Năng động"
+  ],
+  [
+   "chill",
+   "☕ Chill · thơ"
+  ],
+  [
+   "tech",
+   "🤖 Neon · công nghệ"
+  ],
+  [
+   "note",
+   "📝 Chú thích nhỏ"
+  ],
+  [
+   "combo",
+   "🎨 Phối nhiều font"
+  ]
+ ],
+ "text": [
+  {
+   "id": "h-vang",
+   "name": "Khối vàng bật ký tự",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 360,
+     "sfx": "pop",
+     "text": "CĂN HỘ GIÁ TỐT\nNHẤT QUẬN",
+     "look": "solid",
+     "bg": "#FFE600",
+     "color": "#111111",
+     "font": "Anton",
+     "size": 96,
+     "upper": true,
+     "anim": "stagger",
+     "out": "pop",
+     "ease": "bouncy",
+     "mblur": true,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "h-vien",
+   "name": "Viền đen bật nảy",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 360,
+     "sfx": "pop",
+     "text": "ĐỪNG MUA NHÀ\nKHI CHƯA XEM",
+     "look": "outline",
+     "color": "#FFFFFF",
+     "font": "Anton",
+     "size": 108,
+     "upper": true,
+     "anim": "pop",
+     "out": "pop",
+     "ease": "bouncy",
+     "hl": [
+      "ĐỪNG"
+     ],
+     "hlColor": "#FFE600",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "h-do",
+   "name": "Khối đỏ rơi xuống",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 380,
+     "sfx": "boom",
+     "text": "SỰ THẬT VỀ\nGIÁ NHÀ",
+     "look": "solid",
+     "bg": "#FF3B30",
+     "color": "#FFFFFF",
+     "font": "Bungee",
+     "size": 84,
+     "upper": true,
+     "anim": "drop",
+     "out": "up",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "h-trailer",
+   "name": "Trailer trồi từ khe",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 420,
+     "sfx": "whoosh",
+     "text": "MỘT CĂN HỘ\nTHAY ĐỔI CẢ GIA ĐÌNH",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Oswald",
+     "size": 86,
+     "spacing": 6,
+     "upper": true,
+     "anim": "maskUp",
+     "out": "blur",
+     "ease": "smooth",
+     "mblur": true,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "h-giaima",
+   "name": "Giải mã ký tự",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 400,
+     "sfx": "typing",
+     "text": "BÍ MẬT MÀ\nMÔI GIỚI KHÔNG NÓI",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Chakra Petch",
+     "size": 82,
+     "upper": true,
+     "anim": "scramble",
+     "out": "fade",
+     "hl": [
+      "BÍ MẬT"
+     ],
+     "hlColor": "#00E5FF",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "h-gophim",
+   "name": "Gõ phím + con trỏ",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 420,
+     "sfx": "typing",
+     "text": "3 điều cần biết\ntrước khi xuống tiền",
+     "look": "solid",
+     "bg": "#111111",
+     "color": "#FFFFFF",
+     "font": "Inter",
+     "size": 72,
+     "anim": "typeCursor",
+     "out": "fade",
+     "radius": 14,
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "h-no",
+   "name": "Bùng nổ phóng ra",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 520,
+     "sfx": "boom",
+     "text": "CHỈ 1 TỶ!",
+     "look": "plain",
+     "color": "#FFFFFF",
+     "font": "Paytone One",
+     "size": 150,
+     "stroke": 18,
+     "strokeColor": "#E63946",
+     "upper": true,
+     "anim": "zoomOut",
+     "out": "zoom",
+     "ease": "snappy",
+     "mblur": true,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "h-lat",
+   "name": "Lật 3D từng chữ",
+   "cat": "hook",
+   "els": [
+    {
+     "type": "text",
+     "y": 480,
+     "sfx": "swoosh",
+     "text": "BẠN CÓ BIẾT?",
+     "look": "outline",
+     "color": "#FFFFFF",
+     "font": "Anton",
+     "size": 120,
+     "upper": true,
+     "anim": "flip3d",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "g-vang",
+   "name": "Giá chữ vàng",
+   "cat": "gia",
+   "els": [
+    {
+     "type": "text",
+     "y": 560,
+     "sfx": "cash",
+     "text": "2,55 TỶ",
+     "look": "gold",
+     "size": 150,
+     "anim": "bounce",
+     "out": "pop",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "g-khoido",
+   "name": "Giá trên khối đỏ",
+   "cat": "gia",
+   "els": [
+    {
+     "type": "text",
+     "y": 600,
+     "sfx": "cash",
+     "text": "CHỈ 35 TRIỆU/m²",
+     "look": "solid",
+     "bg": "#E63946",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 84,
+     "upper": true,
+     "anim": "left",
+     "out": "right",
+     "ease": "snappy",
+     "mblur": true,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "g-neon",
+   "name": "Số neon",
+   "cat": "gia",
+   "els": [
+    {
+     "type": "text",
+     "y": 560,
+     "sfx": "sparkle",
+     "text": "72 m²",
+     "look": "neon",
+     "color": "#00E5FF",
+     "font": "Saira Condensed",
+     "size": 160,
+     "anim": "blur",
+     "out": "blur",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "g-tag",
+   "name": "Nhãn giá vàng",
+   "cat": "gia",
+   "els": [
+    {
+     "type": "text",
+     "y": 620,
+     "sfx": "pop",
+     "text": "GIÁ GỐC CĐT",
+     "look": "tag",
+     "size": 80,
+     "anim": "pop",
+     "out": "pop",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "g-hl",
+   "name": "Giá viền + nhấn số",
+   "cat": "gia",
+   "els": [
+    {
+     "type": "text",
+     "y": 620,
+     "sfx": "click",
+     "text": "Trả trước chỉ 30%",
+     "look": "outline",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 92,
+     "anim": "words",
+     "out": "fade",
+     "hl": [
+      "30%"
+     ],
+     "hlColor": "#FFE600",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "g-giam",
+   "name": "Giảm giá đen vàng",
+   "cat": "gia",
+   "els": [
+    {
+     "type": "text",
+     "y": 640,
+     "sfx": "tada",
+     "text": "-15% CHIẾT KHẤU",
+     "look": "solid",
+     "bg": "#111111",
+     "color": "#FFE600",
+     "font": "Bungee",
+     "size": 80,
+     "anim": "spin",
+     "out": "pop",
+     "ease": "bouncy",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-marker",
+   "name": "Bút dạ quang vẽ",
+   "cat": "nhan",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "Pháp lý đầy đủ, sổ hồng riêng",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Be Vietnam Pro",
+     "weight": 800,
+     "size": 78,
+     "hl": [
+      "sổ hồng riêng"
+     ],
+     "hlStyle": "marker",
+     "hlColor": "#FFE066",
+     "anim": "fade",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-box",
+   "name": "Từ khoá ô đen",
+   "cat": "nhan",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "Gần trường, gần chợ, gần bệnh viện",
+     "look": "solid",
+     "bg": "#FFFFFF",
+     "color": "#111111",
+     "font": "Montserrat",
+     "weight": 800,
+     "size": 70,
+     "hl": [
+      "gần bệnh viện"
+     ],
+     "hlStyle": "box",
+     "anim": "up",
+     "out": "fade",
+     "radius": 10,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-damquang",
+   "name": "Vệt dạ quang",
+   "cat": "nhan",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "swipe",
+     "text": "View sông trực diện",
+     "look": "highlight",
+     "bg": "#FFE066",
+     "color": "#111111",
+     "font": "Patrick Hand",
+     "size": 96,
+     "anim": "wipe",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-tungtu",
+   "name": "Bật từng từ",
+   "cat": "nhan",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "click",
+     "text": "Ở đây có tất cả mọi thứ bạn cần",
+     "look": "plain",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 80,
+     "anim": "words",
+     "out": "fade",
+     "hl": [
+      "tất cả"
+     ],
+     "hlColor": "#FFE600",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-song",
+   "name": "Sóng lượn",
+   "cat": "nhan",
+   "els": [
+    {
+     "type": "text",
+     "y": 680,
+     "sfx": "swoosh",
+     "text": "Siêu phẩm view hồ",
+     "look": "outline",
+     "color": "#FFFFFF",
+     "font": "Baloo 2",
+     "weight": 800,
+     "size": 100,
+     "anim": "wave",
+     "out": "fade",
+     "ease": "bouncy",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-rise",
+   "name": "Nổi lên mờ → nét",
+   "cat": "nhan",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "whoosh-nhe",
+     "text": "Không gian sống xanh",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Lexend",
+     "weight": 700,
+     "size": 84,
+     "anim": "rise",
+     "out": "blur",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "t-serif",
+   "name": "Câu nói in nghiêng",
+   "cat": "trich",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "whoosh-nhe",
+     "text": "“Nhà là nơi để trở về”",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Playfair Display",
+     "size": 84,
+     "italic": true,
+     "anim": "rise",
+     "out": "fade",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "t-viettay",
+   "name": "Viết tay phát sáng",
+   "cat": "trich",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "An cư mới lạc nghiệp",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Dancing Script",
+     "size": 110,
+     "shadow": "glow",
+     "anim": "fade",
+     "out": "fade",
+     "inDur": 0.8,
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "t-merri",
+   "name": "Trích dẫn cổ điển",
+   "cat": "trich",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "Đất lành chim đậu",
+     "look": "shadow",
+     "color": "#FFF6E5",
+     "strokeColor": "#5B3A1A",
+     "font": "Merriweather",
+     "size": 90,
+     "anim": "up",
+     "out": "fade",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "t-ngoac",
+   "name": "Lời khách hàng",
+   "cat": "trich",
+   "els": [
+    {
+     "type": "text",
+     "y": 720,
+     "sfx": "bubble",
+     "text": "Mình đã chốt căn này\nsau 2 lần đi xem",
+     "look": "solid",
+     "bg": "#FFFFFF",
+     "color": "#1D2433",
+     "font": "Nunito",
+     "weight": 800,
+     "size": 66,
+     "radius": 26,
+     "anim": "pop",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "c-follow",
+   "name": "Nút follow nảy",
+   "cat": "cta",
+   "els": [
+    {
+     "type": "text",
+     "y": 1150,
+     "sfx": "bell",
+     "text": "FOLLOW ĐỂ XEM TẬP SAU 👉",
+     "look": "solid",
+     "bg": "#FF2D55",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 66,
+     "radius": 999,
+     "upper": true,
+     "anim": "bounce",
+     "out": "pop",
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-inbox",
+   "name": "Inbox neon",
+   "cat": "cta",
+   "els": [
+    {
+     "type": "text",
+     "y": 1120,
+     "sfx": "notify",
+     "text": "INBOX NHẬN BẢNG GIÁ",
+     "look": "neon",
+     "color": "#7CFF6B",
+     "font": "Saira Condensed",
+     "size": 92,
+     "upper": true,
+     "anim": "blur",
+     "out": "fade",
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-goi",
+   "name": "Gọi ngay khối xanh",
+   "cat": "cta",
+   "els": [
+    {
+     "type": "text",
+     "y": 1150,
+     "sfx": "pop",
+     "text": "📞 GỌI NGAY: 09xx xxx xxx",
+     "look": "solid",
+     "bg": "#1F6FC0",
+     "color": "#FFFFFF",
+     "font": "Be Vietnam Pro",
+     "weight": 900,
+     "size": 64,
+     "radius": 16,
+     "anim": "up",
+     "out": "down",
+     "ease": "snappy",
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-link",
+   "name": "Link ở bio",
+   "cat": "cta",
+   "els": [
+    {
+     "type": "text",
+     "y": 1150,
+     "sfx": "click",
+     "text": "Chi tiết ở link bio ⬇",
+     "look": "outline",
+     "color": "#FFFFFF",
+     "font": "Lexend",
+     "weight": 800,
+     "size": 72,
+     "anim": "stagger",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-nhando",
+   "name": "Nhãn tin đỏ quét",
+   "cat": "tin",
+   "els": [
+    {
+     "type": "text",
+     "y": 300,
+     "sfx": "swipe",
+     "text": "TIN NÓNG BẤT ĐỘNG SẢN",
+     "look": "solid",
+     "bg": "#E10600",
+     "color": "#FFFFFF",
+     "font": "Oswald",
+     "size": 70,
+     "radius": 4,
+     "upper": true,
+     "anim": "wipe",
+     "out": "wipe",
+     "x": 0.5,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-glitch",
+   "name": "Breaking glitch",
+   "cat": "tin",
+   "els": [
+    {
+     "type": "text",
+     "y": 320,
+     "sfx": "glitch",
+     "text": "BREAKING NEWS",
+     "look": "solid",
+     "bg": "#111111",
+     "color": "#FFFFFF",
+     "font": "Oswald",
+     "size": 86,
+     "radius": 4,
+     "upper": true,
+     "anim": "glitch",
+     "out": "fade",
+     "hl": [
+      "BREAKING"
+     ],
+     "hlColor": "#FF2D55",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "n-tieude",
+   "name": "Tiêu đề bản tin",
+   "cat": "tin",
+   "els": [
+    {
+     "type": "text",
+     "y": 1180,
+     "sfx": "pop",
+     "text": "Lãi suất vay mua nhà\ngiảm xuống 6%/năm",
+     "look": "solid",
+     "bg": "#FFFFFF",
+     "color": "#0B0F17",
+     "font": "Roboto",
+     "weight": 900,
+     "size": 64,
+     "radius": 6,
+     "anim": "left",
+     "out": "left",
+     "ease": "snappy",
+     "hl": [
+      "6%/năm"
+     ],
+     "hlColor": "#E10600",
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "n-nguon",
+   "name": "Dòng nguồn tin",
+   "cat": "tin",
+   "els": [
+    {
+     "type": "text",
+     "y": 1320,
+     "text": "Nguồn: Bộ Xây dựng",
+     "look": "clean",
+     "color": "#DDDDDD",
+     "font": "Inter",
+     "weight": 600,
+     "size": 40,
+     "anim": "fade",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "s-vang",
+   "name": "Serif vàng giãn chữ",
+   "cat": "sang",
+   "els": [
+    {
+     "type": "text",
+     "y": 520,
+     "sfx": "whoosh-nhe",
+     "text": "THE RIVERSIDE",
+     "look": "clean",
+     "color": "#E6C27A",
+     "font": "Playfair Display",
+     "size": 96,
+     "spacing": 14,
+     "upper": true,
+     "anim": "fade",
+     "out": "fade",
+     "inDur": 0.9,
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "s-josefin",
+   "name": "Mảnh thanh lịch",
+   "cat": "sang",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "Sống đẳng cấp giữa lòng thành phố",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Josefin Sans",
+     "weight": 400,
+     "size": 64,
+     "spacing": 4,
+     "upper": true,
+     "anim": "rise",
+     "out": "fade",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "s-denvang",
+   "name": "Đen nhám chữ vàng",
+   "cat": "sang",
+   "els": [
+    {
+     "type": "text",
+     "y": 560,
+     "sfx": "pop",
+     "text": "PENTHOUSE",
+     "look": "solid",
+     "bg": "#0D0D0D",
+     "color": "#E6C27A",
+     "font": "Montserrat",
+     "weight": 300,
+     "size": 90,
+     "spacing": 18,
+     "radius": 0,
+     "anim": "maskUp",
+     "out": "fade",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "s-hoang",
+   "name": "Hoàng gia trồi lên",
+   "cat": "sang",
+   "els": [
+    {
+     "type": "text",
+     "y": 520,
+     "sfx": "pop",
+     "text": "Biệt thự\ntân cổ điển",
+     "look": "shadow",
+     "color": "#FFF3D6",
+     "strokeColor": "#7A1F2B",
+     "font": "Playfair Display",
+     "size": 104,
+     "anim": "maskUp",
+     "out": "blur",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "d-paytone",
+   "name": "Viền dày bật ký tự",
+   "cat": "nangdong",
+   "els": [
+    {
+     "type": "text",
+     "y": 420,
+     "sfx": "pop",
+     "text": "ĐI XEM NHÀ\nCÙNG MÌNH NHÉ!",
+     "look": "outline",
+     "color": "#FFE600",
+     "font": "Paytone One",
+     "size": 96,
+     "upper": true,
+     "anim": "stagger",
+     "out": "pop",
+     "ease": "elastic",
+     "mblur": true,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "d-baloo",
+   "name": "Khối pastel nảy",
+   "cat": "nangdong",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "boing",
+     "text": "Siêu xinh luôn 😍",
+     "look": "solid",
+     "bg": "#FF9EC7",
+     "color": "#FFFFFF",
+     "font": "Baloo 2",
+     "weight": 800,
+     "size": 90,
+     "radius": 30,
+     "anim": "bounce",
+     "out": "pop",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "d-xoay",
+   "name": "Xoay vào nảy",
+   "cat": "nangdong",
+   "els": [
+    {
+     "type": "text",
+     "y": 600,
+     "sfx": "boing",
+     "text": "WOW!",
+     "look": "plain",
+     "color": "#FFFFFF",
+     "font": "Bungee",
+     "size": 160,
+     "stroke": 16,
+     "strokeColor": "#7B2FF7",
+     "anim": "spin",
+     "out": "zoom",
+     "ease": "bouncy",
+     "at": 0,
+     "dur": 2
+    }
+   ],
+   "dur": 2
+  },
+  {
+   "id": "d-truot",
+   "name": "Trượt nhanh nhòe",
+   "cat": "nangdong",
+   "els": [
+    {
+     "type": "text",
+     "y": 720,
+     "sfx": "whoosh-manh",
+     "text": "Đi thôi →",
+     "look": "solid",
+     "bg": "#00C2A8",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 84,
+     "radius": 18,
+     "anim": "right",
+     "out": "left",
+     "ease": "snappy",
+     "mblur": 1.5,
+     "at": 0,
+     "dur": 2.5
+    }
+   ],
+   "dur": 2.5
+  },
+  {
+   "id": "ch-tho",
+   "name": "Thơ nổi lên như sương",
+   "cat": "chill",
+   "els": [
+    {
+     "type": "text",
+     "y": 600,
+     "text": "Chiều nay nắng nhạt\nbên thềm nhà xưa",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Dancing Script",
+     "size": 92,
+     "shadow": "glow",
+     "anim": "rise",
+     "out": "blur",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "ch-viettay",
+   "name": "Viết tay dạ quang",
+   "cat": "chill",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "Một ngày bình yên",
+     "look": "highlight",
+     "bg": "#FFD6E0",
+     "color": "#2B2D42",
+     "font": "Patrick Hand",
+     "size": 96,
+     "anim": "fade",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "ch-pacifico",
+   "name": "Chữ lượn sóng mềm",
+   "cat": "chill",
+   "els": [
+    {
+     "type": "text",
+     "y": 700,
+     "sfx": "pop",
+     "text": "Chill cùng căn hộ",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Pacifico",
+     "size": 96,
+     "anim": "wave",
+     "out": "fade",
+     "ease": "smooth",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "ch-nunito",
+   "name": "Nhẹ nhàng tối giản",
+   "cat": "chill",
+   "els": [
+    {
+     "type": "text",
+     "y": 1100,
+     "sfx": "pop",
+     "text": "cà phê sáng ở ban công",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Nunito",
+     "weight": 600,
+     "size": 64,
+     "anim": "blur",
+     "out": "blur",
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "te-cyan",
+   "name": "Neon cyan glitch",
+   "cat": "tech",
+   "els": [
+    {
+     "type": "text",
+     "y": 520,
+     "sfx": "glitch",
+     "text": "NHÀ THÔNG MINH",
+     "look": "neon",
+     "color": "#00E5FF",
+     "font": "Chakra Petch",
+     "size": 96,
+     "upper": true,
+     "anim": "glitch",
+     "out": "blur",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "te-hong",
+   "name": "Neon hồng",
+   "cat": "tech",
+   "els": [
+    {
+     "type": "text",
+     "y": 560,
+     "sfx": "sparkle",
+     "text": "Night view",
+     "look": "neon",
+     "color": "#FF2BD6",
+     "font": "Pacifico",
+     "size": 110,
+     "anim": "blur",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "te-ma",
+   "name": "Mã hoá công nghệ",
+   "cat": "tech",
+   "els": [
+    {
+     "type": "text",
+     "y": 600,
+     "sfx": "typing",
+     "text": "AI ĐỊNH GIÁ: 2,4 TỶ",
+     "look": "solid",
+     "bg": "#05060F",
+     "color": "#9BF6FF",
+     "font": "Chakra Petch",
+     "size": 76,
+     "radius": 8,
+     "anim": "scramble",
+     "out": "fade",
+     "hl": [
+      "2,4 TỶ"
+     ],
+     "hlColor": "#FF2BD6",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "no-trai",
+   "name": "Chú thích căn trái",
+   "cat": "note",
+   "els": [
+    {
+     "type": "text",
+     "y": 1240,
+     "sfx": "tick",
+     "text": "Phòng khách 32m²",
+     "look": "solid",
+     "bg": "rgba(0,0,0,0.55)",
+     "color": "#FFFFFF",
+     "font": "Be Vietnam Pro",
+     "weight": 700,
+     "size": 48,
+     "radius": 12,
+     "align": "left",
+     "x": 0.32,
+     "width": 600,
+     "anim": "left",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "no-goc",
+   "name": "Nhãn góc trên",
+   "cat": "note",
+   "els": [
+    {
+     "type": "text",
+     "y": 250,
+     "sfx": "tick",
+     "text": "📍 Quận 7, TP.HCM",
+     "look": "clean",
+     "color": "#FFFFFF",
+     "font": "Lexend",
+     "weight": 700,
+     "size": 46,
+     "x": 0.3,
+     "width": 560,
+     "align": "left",
+     "anim": "down",
+     "out": "up",
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "no-phude",
+   "name": "Dòng phụ đề to",
+   "cat": "note",
+   "els": [
+    {
+     "type": "text",
+     "y": 1250,
+     "sfx": "pop",
+     "text": "Hướng Đông Nam đón gió",
+     "look": "plain",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 800,
+     "size": 60,
+     "anim": "up",
+     "out": "fade",
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "c-script",
+   "name": "Chữ ký + chữ đậm",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "wipe",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "Tổ ấm",
+     "font": "Dancing Script",
+     "weight": 700,
+     "size": 110,
+     "color": "#FFE066",
+     "shadow": "soft",
+     "rotate": -6,
+     "x": 0.4,
+     "y": 420,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "outline",
+     "anim": "pop",
+     "out": "fade",
+     "text": "ĐẦU TIÊN",
+     "font": "Anton",
+     "size": 150,
+     "color": "#FFFFFF",
+     "ease": "bouncy",
+     "y": 538,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "của vợ chồng trẻ",
+     "font": "Montserrat",
+     "weight": 400,
+     "size": 46,
+     "spacing": 4,
+     "color": "#FFFFFF",
+     "y": 727,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-serif",
+   "name": "Serif sang + chữ mảnh",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "rise",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "Sống chuẩn",
+     "font": "Playfair Display",
+     "weight": 400,
+     "italic": true,
+     "size": 84,
+     "color": "#F5E6C8",
+     "ease": "smooth",
+     "y": 440,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "maskUp",
+     "out": "fade",
+     "text": "RESORT",
+     "font": "Playfair Display",
+     "weight": 900,
+     "size": 150,
+     "color": "#FFFFFF",
+     "spacing": 10,
+     "ease": "smooth",
+     "mblur": true,
+     "y": 548,
+     "at": 0.15,
+     "dur": 3.85
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "GIỮA LÒNG THÀNH PHỐ",
+     "font": "Josefin Sans",
+     "weight": 400,
+     "size": 40,
+     "spacing": 12,
+     "color": "#D4AF37",
+     "y": 743,
+     "at": 0.3,
+     "dur": 3.7
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "c-gia",
+   "name": "Giá: nhỏ – TO – nhỏ",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "Giá chỉ từ",
+     "font": "Lexend",
+     "weight": 400,
+     "size": 52,
+     "color": "#FFFFFF",
+     "y": 520,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "gold",
+     "anim": "bounce",
+     "out": "fade",
+     "sfx": "cash",
+     "text": "2,55 TỶ",
+     "size": 160,
+     "y": 585,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "up",
+     "out": "fade",
+     "text": "/ căn 2 phòng ngủ",
+     "font": "Be Vietnam Pro",
+     "weight": 700,
+     "size": 46,
+     "color": "#FFE600",
+     "y": 829,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-tin",
+   "name": "Tin nóng: nhãn + tít",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "solid",
+     "anim": "left",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "TIN NÓNG",
+     "bg": "#E63946",
+     "color": "#FFFFFF",
+     "font": "Oswald",
+     "weight": 700,
+     "size": 46,
+     "spacing": 4,
+     "radius": 6,
+     "x": 0.24,
+     "y": 360,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "maskUp",
+     "out": "fade",
+     "text": "GIÁ NHÀ QUẬN 7\nTĂNG 20%",
+     "font": "Oswald",
+     "weight": 700,
+     "size": 96,
+     "color": "#FFFFFF",
+     "hl": [
+      "20%"
+     ],
+     "hlColor": "#FFE600",
+     "align": "left",
+     "width": 900,
+     "x": 0.5,
+     "y": 456,
+     "at": 0.2,
+     "dur": 3.8
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "Nguồn: khảo sát thị trường Q3",
+     "font": "Inter",
+     "weight": 400,
+     "size": 34,
+     "color": "#CBD5E1",
+     "align": "left",
+     "width": 900,
+     "x": 0.5,
+     "y": 696,
+     "at": 0.4,
+     "dur": 3.6
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "c-tho",
+   "name": "Thơ: chữ tay + chữ thường",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "rise",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "mỗi sáng thức dậy",
+     "font": "Dancing Script",
+     "weight": 400,
+     "size": 88,
+     "color": "#FFFFFF",
+     "shadow": "soft",
+     "ease": "smooth",
+     "y": 620,
+     "at": 0,
+     "dur": 4.5
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "rise",
+     "out": "fade",
+     "text": "là một ô cửa đầy nắng",
+     "font": "Lexend",
+     "weight": 400,
+     "size": 54,
+     "color": "#FFFFFF",
+     "ease": "smooth",
+     "y": 733,
+     "at": 0.55,
+     "dur": 3.95
+    }
+   ],
+   "dur": 4.5
+  },
+  {
+   "id": "c-hoi",
+   "name": "Câu hỏi: nhỏ + TO + dấu?",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "Bạn có biết",
+     "font": "Patrick Hand",
+     "size": 70,
+     "color": "#FFFFFF",
+     "rotate": -4,
+     "y": 460,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "solid",
+     "anim": "pop",
+     "out": "fade",
+     "text": "VÌ SAO RẺ",
+     "font": "Anton",
+     "size": 140,
+     "bg": "#FFE600",
+     "color": "#111111",
+     "ease": "bouncy",
+     "radius": 12,
+     "y": 551,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "drop",
+     "out": "fade",
+     "text": "???",
+     "font": "Bungee",
+     "size": 90,
+     "color": "#FF3B30",
+     "y": 752,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-neon",
+   "name": "Neon + mono công nghệ",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "scramble",
+     "out": "fade",
+     "sfx": "typing",
+     "text": "// SMART HOME",
+     "font": "Chakra Petch",
+     "weight": 400,
+     "size": 44,
+     "spacing": 6,
+     "color": "#00E5FF",
+     "y": 460,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "neon",
+     "anim": "blur",
+     "out": "fade",
+     "text": "NHÀ THÔNG MINH",
+     "font": "Saira Condensed",
+     "weight": 900,
+     "size": 120,
+     "color": "#00E5FF",
+     "y": 520,
+     "at": 0.25,
+     "dur": 3.25
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "điều khiển mọi thứ bằng giọng nói",
+     "font": "Inter",
+     "weight": 400,
+     "size": 40,
+     "color": "#E2E8F0",
+     "y": 682,
+     "at": 0.5,
+     "dur": 3
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-sale",
+   "name": "Siêu SALE",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "pop",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "Siêu",
+     "font": "Pacifico",
+     "size": 110,
+     "color": "#FFE600",
+     "rotate": -8,
+     "x": 0.36,
+     "ease": "bouncy",
+     "y": 440,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "plain",
+     "anim": "zoomOut",
+     "out": "fade",
+     "sfx": "boom",
+     "text": "SALE",
+     "font": "Bungee",
+     "size": 200,
+     "color": "#FFFFFF",
+     "stroke": 14,
+     "strokeColor": "#E63946",
+     "ease": "snappy",
+     "y": 520,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "solid",
+     "anim": "up",
+     "out": "fade",
+     "text": "CHIẾT KHẤU ĐẾN 15%",
+     "bg": "#111111",
+     "color": "#FFE600",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 52,
+     "radius": 10,
+     "y": 770,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-quote",
+   "name": "Trích dẫn serif + tên",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "“",
+     "font": "Playfair Display",
+     "weight": 900,
+     "size": 200,
+     "color": "#D4AF37",
+     "y": 460,
+     "at": 0,
+     "dur": 4.5
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "words",
+     "out": "fade",
+     "text": "Mua nhà là mua\ncả hàng xóm",
+     "font": "Playfair Display",
+     "weight": 700,
+     "italic": true,
+     "size": 80,
+     "color": "#FFFFFF",
+     "y": 600,
+     "at": 0.15,
+     "dur": 4.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "— CHỊ LAN, CƯ DÂN TOÀ A",
+     "font": "Josefin Sans",
+     "weight": 700,
+     "size": 36,
+     "spacing": 6,
+     "color": "#D4AF37",
+     "y": 811,
+     "at": 0.3,
+     "dur": 4.2
+    }
+   ],
+   "dur": 4.5
+  },
+  {
+   "id": "c-ngay",
+   "name": "Đếm ngày NGÀY 07/30",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "NGÀY",
+     "font": "Oswald",
+     "weight": 700,
+     "size": 60,
+     "spacing": 14,
+     "color": "#FFFFFF",
+     "y": 380,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "pop",
+     "out": "fade",
+     "text": "7",
+     "font": "Anton",
+     "size": 260,
+     "color": "#FFE600",
+     "count": 7,
+     "countDur": 0.8,
+     "y": 439,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "up",
+     "out": "fade",
+     "text": "/ 30 ngày thử thách",
+     "font": "Dancing Script",
+     "weight": 700,
+     "size": 64,
+     "color": "#FFFFFF",
+     "y": 776,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-tapchi",
+   "name": "Tạp chí: tít serif + phụ đề",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "THE",
+     "font": "Josefin Sans",
+     "weight": 700,
+     "size": 40,
+     "spacing": 18,
+     "color": "#FFFFFF",
+     "y": 420,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "maskUp",
+     "out": "fade",
+     "text": "Penthouse",
+     "font": "Playfair Display",
+     "weight": 900,
+     "italic": true,
+     "size": 140,
+     "color": "#FFFFFF",
+     "ease": "smooth",
+     "y": 465,
+     "at": 0.15,
+     "dur": 3.85
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "ISSUE 01 · SKY VILLA 280m²",
+     "font": "Barlow Condensed",
+     "weight": 700,
+     "size": 40,
+     "spacing": 8,
+     "color": "#F5E6C8",
+     "y": 642,
+     "at": 0.3,
+     "dur": 3.7
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "c-vlog",
+   "name": "Vlog: tay + khối tròn",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "một ngày ở",
+     "font": "Patrick Hand",
+     "size": 72,
+     "color": "#FFFFFF",
+     "rotate": -3,
+     "y": 480,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "solid",
+     "anim": "bounce",
+     "out": "fade",
+     "text": "CĂN STUDIO 30m²",
+     "bg": "#FF8FAB",
+     "color": "#FFFFFF",
+     "font": "Baloo 2",
+     "weight": 800,
+     "size": 88,
+     "radius": 40,
+     "ease": "bouncy",
+     "y": 574,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "up",
+     "out": "fade",
+     "text": "☁︎ nhỏ mà xinh",
+     "font": "Nunito",
+     "weight": 700,
+     "size": 46,
+     "color": "#FFFFFF",
+     "y": 721,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-cta",
+   "name": "Kêu gọi: TO + nhỏ + nút",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "outline",
+     "anim": "pop",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "CÒN 2 CĂN",
+     "font": "Anton",
+     "size": 130,
+     "color": "#FFFFFF",
+     "hl": [
+      "2"
+     ],
+     "hlColor": "#FFE600",
+     "y": 820,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "wipe",
+     "out": "fade",
+     "text": "giá gốc chủ đầu tư",
+     "font": "Dancing Script",
+     "weight": 700,
+     "size": 70,
+     "color": "#FFE066",
+     "y": 971,
+     "at": 0.15,
+     "dur": 3.85
+    },
+    {
+     "type": "text",
+     "look": "solid",
+     "anim": "bounce",
+     "out": "fade",
+     "sfx": "bell",
+     "text": "INBOX NGAY 👇",
+     "bg": "#22C55E",
+     "color": "#FFFFFF",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 56,
+     "radius": 40,
+     "y": 1072,
+     "at": 0.3,
+     "dur": 3.7
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "c-diadiem",
+   "name": "Địa điểm: nhãn + tên",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "left",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "📍 VỊ TRÍ",
+     "font": "Barlow Condensed",
+     "weight": 700,
+     "size": 44,
+     "spacing": 8,
+     "color": "#FFE600",
+     "y": 420,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "rise",
+     "out": "fade",
+     "text": "Thủ Thiêm",
+     "font": "Playfair Display",
+     "weight": 900,
+     "size": 130,
+     "color": "#FFFFFF",
+     "ease": "smooth",
+     "y": 480,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "5 phút tới Quận 1",
+     "font": "Lexend",
+     "weight": 400,
+     "size": 46,
+     "color": "#FFFFFF",
+     "y": 644,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-luxury",
+   "name": "Luxury vàng: mảnh – đậm – ký",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "B S T",
+     "font": "Josefin Sans",
+     "weight": 400,
+     "size": 40,
+     "spacing": 22,
+     "color": "#D4AF37",
+     "y": 440,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "text",
+     "look": "gold",
+     "anim": "maskUp",
+     "out": "fade",
+     "text": "GOLDEN",
+     "font": "Playfair Display",
+     "weight": 900,
+     "size": 140,
+     "spacing": 8,
+     "ease": "smooth",
+     "mblur": true,
+     "y": 499,
+     "at": 0.15,
+     "dur": 3.85
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "wipe",
+     "out": "fade",
+     "text": "Signature",
+     "font": "Dancing Script",
+     "weight": 700,
+     "size": 96,
+     "color": "#FFFFFF",
+     "rotate": -6,
+     "x": 0.62,
+     "y": 652,
+     "at": 0.3,
+     "dur": 3.7
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "c-tre",
+   "name": "Trẻ trung: tròn + viền",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "pop",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "Gen Z",
+     "font": "Pacifico",
+     "size": 90,
+     "color": "#7CF7C4",
+     "rotate": -6,
+     "ease": "bouncy",
+     "x": 0.34,
+     "y": 400,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "plain",
+     "anim": "stagger",
+     "out": "fade",
+     "text": "MUA NHÀ\nKHÔNG KHÓ",
+     "font": "Paytone One",
+     "size": 116,
+     "color": "#FFFFFF",
+     "stroke": 12,
+     "strokeColor": "#6D28D9",
+     "ease": "bouncy",
+     "y": 516,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "up",
+     "out": "fade",
+     "text": "nếu biết 3 mẹo này",
+     "font": "Nunito",
+     "weight": 700,
+     "size": 50,
+     "color": "#FFFFFF",
+     "y": 805,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "c-sosanh",
+   "name": "So sánh: trước / sau",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "left",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "TRƯỚC",
+     "font": "Oswald",
+     "weight": 700,
+     "size": 52,
+     "spacing": 6,
+     "color": "#94A3B8",
+     "y": 420,
+     "at": 0,
+     "dur": 4.5
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "fade",
+     "out": "fade",
+     "text": "thuê 8 triệu/tháng",
+     "font": "Merriweather",
+     "weight": 400,
+     "italic": true,
+     "size": 60,
+     "color": "#CBD5E1",
+     "y": 489,
+     "at": 0.15,
+     "dur": 4.35
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "left",
+     "out": "fade",
+     "text": "SAU",
+     "font": "Oswald",
+     "weight": 700,
+     "size": 52,
+     "spacing": 6,
+     "color": "#FFE600",
+     "y": 599,
+     "at": 0.7,
+     "dur": 3.8
+    },
+    {
+     "type": "text",
+     "look": "outline",
+     "anim": "pop",
+     "out": "fade",
+     "sfx": "tada",
+     "text": "CÓ NHÀ RIÊNG",
+     "font": "Anton",
+     "size": 110,
+     "color": "#FFFFFF",
+     "ease": "bouncy",
+     "y": 676,
+     "at": 0.85,
+     "dur": 3.65
+    }
+   ],
+   "dur": 4.5
+  },
+  {
+   "id": "c-meo",
+   "name": "Mẹo số: số TO + chữ",
+   "cat": "combo",
+   "els": [
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "drop",
+     "out": "fade",
+     "sfx": "pop",
+     "text": "03",
+     "font": "Bungee",
+     "size": 180,
+     "color": "#FFE600",
+     "y": 420,
+     "at": 0,
+     "dur": 3.5
+    },
+    {
+     "type": "text",
+     "look": "clean",
+     "anim": "wipe",
+     "out": "fade",
+     "text": "mẹo",
+     "font": "Dancing Script",
+     "weight": 700,
+     "size": 90,
+     "color": "#FFFFFF",
+     "x": 0.66,
+     "rotate": -6,
+     "y": 616,
+     "at": 0.15,
+     "dur": 3.35
+    },
+    {
+     "type": "text",
+     "look": "solid",
+     "anim": "up",
+     "out": "fade",
+     "text": "ÉP GIÁ CHỦ NHÀ",
+     "bg": "#FFFFFF",
+     "color": "#111111",
+     "font": "Montserrat",
+     "weight": 900,
+     "size": 70,
+     "radius": 10,
+     "y": 741,
+     "at": 0.3,
+     "dur": 3.2
+    }
+   ],
+   "dur": 3.5
+  }
+ ],
+ "gfxCats": [
+  [
+   "chi",
+   "👉 Chỉ & nhấn"
+  ],
+  [
+   "the",
+   "🏷 Thẻ & nhãn"
+  ],
+  [
+   "3d",
+   "🧊 3D"
+  ],
+  [
+   "canh",
+   "▦ Cảnh dựng sẵn"
+  ],
+  [
+   "vui",
+   "😄 Vui nhộn"
+  ]
+ ],
+ "gfx": [
+  {
+   "id": "g-gach",
+   "name": "Chữ + gạch chân vẽ",
+   "cat": "chi",
+   "els": [
+    {
+     "type": "text",
+     "text": "Pháp lý chuẩn",
+     "look": "outline",
+     "size": 96,
+     "font": "Anton",
+     "upper": true,
+     "anim": "pop",
+     "y": 620,
+     "at": 0,
+     "dur": 3
+    },
+    {
+     "type": "shape",
+     "kind": "underline",
+     "x": 260,
+     "y": 790,
+     "w": 560,
+     "wave": true,
+     "color": "#FFE600",
+     "width": 12,
+     "at": 0.35,
+     "dur": 2.65,
+     "sfx": "swipe"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-khoanh",
+   "name": "Khoanh tròn + chữ",
+   "cat": "chi",
+   "els": [
+    {
+     "type": "shape",
+     "kind": "circle",
+     "x": 540,
+     "y": 900,
+     "w": 420,
+     "h": 260,
+     "color": "#FF3B30",
+     "width": 12,
+     "at": 0,
+     "dur": 3,
+     "sfx": "swipe"
+    },
+    {
+     "type": "text",
+     "text": "Chỗ này nè!",
+     "look": "solid",
+     "bg": "#FF3B30",
+     "color": "#FFFFFF",
+     "size": 64,
+     "radius": 14,
+     "anim": "pop",
+     "y": 1080,
+     "at": 0.5,
+     "dur": 2.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-muiten",
+   "name": "Mũi tên cong + nhãn",
+   "cat": "chi",
+   "els": [
+    {
+     "type": "shape",
+     "kind": "arrow",
+     "x": 240,
+     "y": 1150,
+     "x2": 520,
+     "y2": 900,
+     "bend": -0.3,
+     "color": "#FFE600",
+     "width": 12,
+     "at": 0,
+     "dur": 3,
+     "sfx": "swoosh"
+    },
+    {
+     "type": "text",
+     "text": "Ban công rộng",
+     "look": "solid",
+     "bg": "#FFE600",
+     "color": "#111111",
+     "size": 58,
+     "radius": 12,
+     "anim": "pop",
+     "x": 0.3,
+     "width": 520,
+     "y": 1180,
+     "at": 0.4,
+     "dur": 2.6
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-chuthich",
+   "name": "Chú thích chấm nháy",
+   "cat": "chi",
+   "els": [
+    {
+     "type": "shape",
+     "kind": "callout",
+     "x": 420,
+     "y": 900,
+     "x2": 700,
+     "y2": 760,
+     "text": "Bếp mở 8m²",
+     "at": 0,
+     "dur": 3.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-dungsai",
+   "name": "Đúng ✓ / Sai ✕",
+   "cat": "chi",
+   "els": [
+    {
+     "type": "shape",
+     "kind": "check",
+     "x": 300,
+     "y": 820,
+     "w": 240,
+     "color": "#22C55E",
+     "width": 16,
+     "at": 0,
+     "dur": 3,
+     "sfx": "success"
+    },
+    {
+     "type": "shape",
+     "kind": "cross",
+     "x": 780,
+     "y": 820,
+     "w": 240,
+     "color": "#FF3B30",
+     "width": 16,
+     "at": 0.5,
+     "dur": 2.5,
+     "sfx": "error"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-ngoac",
+   "name": "Khung ngoặc + chữ",
+   "cat": "chi",
+   "els": [
+    {
+     "type": "shape",
+     "kind": "bracket",
+     "x": 540,
+     "y": 700,
+     "w": 820,
+     "h": 220,
+     "color": "#FFFFFF",
+     "width": 8,
+     "at": 0,
+     "dur": 3
+    },
+    {
+     "type": "text",
+     "text": "ĐIỂM CỘNG",
+     "look": "clean",
+     "font": "Oswald",
+     "size": 100,
+     "spacing": 8,
+     "upper": true,
+     "anim": "maskUp",
+     "y": 625,
+     "at": 0.3,
+     "dur": 2.7
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-gia",
+   "name": "Giá + lóa sáng",
+   "cat": "the",
+   "els": [
+    {
+     "type": "priceHook",
+     "price": "2,55 TỶ",
+     "sub": "Căn 2PN · 72m²",
+     "at": 0,
+     "dur": 4,
+     "sfx": "cash"
+    },
+    {
+     "type": "overlay",
+     "kind": "flare",
+     "amount": 70,
+     "at": 0,
+     "dur": 2.5
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "g-chip3",
+   "name": "3 nhãn ưu điểm",
+   "cat": "the",
+   "els": [
+    {
+     "type": "chip",
+     "icon": "FileCheck",
+     "text": "Sổ hồng riêng",
+     "y": 320,
+     "at": 0,
+     "dur": 4,
+     "sfx": "tick"
+    },
+    {
+     "type": "chip",
+     "icon": "Trees",
+     "text": "Công viên 2ha",
+     "y": 440,
+     "at": 0.6,
+     "dur": 3.4,
+     "sfx": "tick"
+    },
+    {
+     "type": "chip",
+     "icon": "School",
+     "text": "Gần trường quốc tế",
+     "y": 560,
+     "at": 1.2,
+     "dur": 2.8,
+     "sfx": "tick"
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "g-dem",
+   "name": "Số đếm lên",
+   "cat": "the",
+   "els": [
+    {
+     "type": "counter",
+     "label": "Diện tích",
+     "to": "72,5",
+     "suffix": "m²",
+     "y": 420,
+     "at": 0,
+     "dur": 3,
+     "sfx": "riser"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-dau",
+   "name": "Dấu ĐÃ BÁN",
+   "cat": "the",
+   "els": [
+    {
+     "type": "stamp",
+     "icon": "check",
+     "text": "ĐÃ BÁN",
+     "x": 0.5,
+     "y": 620,
+     "at": 0,
+     "dur": 2.5,
+     "sfx": "impact"
+    }
+   ],
+   "dur": 2.5
+  },
+  {
+   "id": "g-hoi",
+   "name": "Bong bóng câu hỏi",
+   "cat": "the",
+   "els": [
+    {
+     "type": "bubble",
+     "text": "Giá này **có hời** không?",
+     "side": "r",
+     "y": 380,
+     "at": 0,
+     "dur": 3,
+     "sfx": "bubble"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-3dvang",
+   "name": "Chữ 3D vàng + lấp lánh",
+   "cat": "3d",
+   "els": [
+    {
+     "type": "text3d",
+     "text": "2,5 TỶ",
+     "face": "gold",
+     "motion": "swing",
+     "size": 160,
+     "y": 560,
+     "at": 0,
+     "dur": 3.5,
+     "sfx": "whoosh"
+    },
+    {
+     "type": "overlay",
+     "kind": "sparkle",
+     "amount": 80,
+     "at": 0,
+     "dur": 3.5
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-3dbac",
+   "name": "Chữ 3D bạc bay tới",
+   "cat": "3d",
+   "els": [
+    {
+     "type": "text3d",
+     "text": "SIÊU PHẨM",
+     "face": "chrome",
+     "motion": "zoom",
+     "size": 150,
+     "y": 560,
+     "at": 0,
+     "dur": 3,
+     "sfx": "whoosh-manh"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-3dmau",
+   "name": "Chữ 3D màu xoay",
+   "cat": "3d",
+   "els": [
+    {
+     "type": "text3d",
+     "text": "SALE",
+     "face": "solid",
+     "color": "#FF3B30",
+     "side": "#7A0A0A",
+     "motion": "spin",
+     "size": 200,
+     "y": 520,
+     "at": 0,
+     "dur": 3,
+     "sfx": "boom"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-intro",
+   "name": "Mở đầu tiêu đề",
+   "cat": "canh",
+   "els": [
+    {
+     "type": "scene",
+     "kind": "intro",
+     "title": "Review căn hộ view sông",
+     "kicker": "Tập 1",
+     "sub": "Quận 7 · 2PN · 72m²",
+     "y": 640,
+     "at": 0,
+     "dur": 3.5,
+     "sfx": "riser"
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-bang",
+   "name": "Bảng giá",
+   "cat": "canh",
+   "els": [
+    {
+     "type": "scene",
+     "kind": "pricetable",
+     "title": "Bảng giá",
+     "rows": "Căn 1PN: 1,85 tỷ | Căn 2PN: 2,55 tỷ | Căn 3PN: 3,4 tỷ",
+     "y": 300,
+     "at": 0,
+     "dur": 5,
+     "sfx": "cash"
+    }
+   ],
+   "dur": 5
+  },
+  {
+   "id": "g-sosanh",
+   "name": "So sánh A – B",
+   "cat": "canh",
+   "els": [
+    {
+     "type": "scene",
+     "kind": "compare",
+     "title": "Mua hay thuê?",
+     "a": {
+      "name": "Mua",
+      "items": [
+       "Tài sản riêng",
+       "- Vốn lớn"
+      ]
+     },
+     "b": {
+      "name": "Thuê",
+      "items": [
+       "Linh hoạt",
+       "- Mất tiền hằng tháng"
+      ]
+     },
+     "win": "a",
+     "y": 300,
+     "at": 0,
+     "dur": 5,
+     "sfx": "whoosh"
+    }
+   ],
+   "dur": 5
+  },
+  {
+   "id": "g-tienich",
+   "name": "Tiện ích + khoảng cách",
+   "cat": "canh",
+   "els": [
+    {
+     "type": "scene",
+     "kind": "amenities",
+     "title": "Tiện ích quanh dự án",
+     "rows": [
+      {
+       "icon": "School",
+       "text": "Trường liên cấp",
+       "dist": "500m"
+      },
+      {
+       "icon": "Hospital",
+       "text": "Bệnh viện",
+       "dist": "2km"
+      },
+      {
+       "icon": "ShoppingCart",
+       "text": "Trung tâm thương mại",
+       "dist": "5 phút"
+      }
+     ],
+     "y": 300,
+     "at": 0,
+     "dur": 5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5
+  },
+  {
+   "id": "g-so",
+   "name": "Ô số liệu",
+   "cat": "canh",
+   "els": [
+    {
+     "type": "scene",
+     "kind": "stats",
+     "title": "",
+     "rows": "Diện tích: 72 m² | Tầng: 18 | Giá/m²: 35 tr | Hướng: ĐN",
+     "y": 320,
+     "at": 0,
+     "dur": 4.5,
+     "sfx": "riser"
+    }
+   ],
+   "dur": 4.5
+  },
+  {
+   "id": "g-ket",
+   "name": "Kết · follow",
+   "cat": "canh",
+   "els": [
+    {
+     "type": "scene",
+     "kind": "outro",
+     "title": "Follow để xem tập sau",
+     "sub": "Mỗi ngày 1 căn",
+     "handle": "@kenh.cua.ban",
+     "y": 640,
+     "at": 0,
+     "dur": 4,
+     "sfx": "bell"
+    },
+    {
+     "type": "overlay",
+     "kind": "confetti",
+     "at": 0.3,
+     "dur": 3.5
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "g-emoji",
+   "name": "Emoji + chữ ngạc nhiên",
+   "cat": "vui",
+   "els": [
+    {
+     "type": "sticker",
+     "icon": "😱",
+     "size": 220,
+     "x": 0.5,
+     "y": 420,
+     "loop": "shake",
+     "at": 0,
+     "dur": 2.5,
+     "sfx": "boing"
+    },
+    {
+     "type": "text",
+     "text": "KHÔNG THỂ TIN NỔI",
+     "look": "outline",
+     "size": 84,
+     "font": "Anton",
+     "upper": true,
+     "anim": "stagger",
+     "y": 680,
+     "at": 0.2,
+     "dur": 2.3
+    }
+   ],
+   "dur": 2.5
+  },
+  {
+   "id": "g-muitenxuong",
+   "name": "Mũi tên chỉ xuống",
+   "cat": "vui",
+   "els": [
+    {
+     "type": "sticker",
+     "icon": "👇",
+     "size": 180,
+     "x": 0.5,
+     "y": 1000,
+     "loop": "bob",
+     "at": 0,
+     "dur": 3,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "Bấm vào đây",
+     "look": "solid",
+     "bg": "#FF2D55",
+     "color": "#FFFFFF",
+     "size": 60,
+     "radius": 999,
+     "anim": "pop",
+     "y": 880,
+     "at": 0.2,
+     "dur": 2.8
+    }
+   ],
+   "dur": 3.5
+  },
+  {
+   "id": "g-lua",
+   "name": "Lửa HOT",
+   "cat": "vui",
+   "els": [
+    {
+     "type": "sticker",
+     "icon": "🔥",
+     "size": 170,
+     "x": 0.22,
+     "y": 470,
+     "loop": "pulse",
+     "at": 0,
+     "dur": 3
+    },
+    {
+     "type": "text",
+     "text": "HOT NHẤT TUẦN",
+     "look": "solid",
+     "bg": "#FF6B00",
+     "color": "#FFFFFF",
+     "font": "Bungee",
+     "size": 70,
+     "x": 0.6,
+     "width": 700,
+     "anim": "right",
+     "y": 480,
+     "at": 0.15,
+     "dur": 2.85,
+     "sfx": "whoosh"
+    }
+   ],
+   "dur": 3.5
+  }
+ ],
+ "fx": [
+  {
+   "id": "f-bungno",
+   "name": "Mở đầu bùng nổ",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "fx",
+     "style": "flash",
+     "amount": 60,
+     "at": 0,
+     "dur": 0.5
+    },
+    {
+     "type": "overlay",
+     "kind": "flare",
+     "amount": 80,
+     "at": 0,
+     "dur": 2
+    },
+    {
+     "type": "zoom",
+     "style": "punch",
+     "scale": 1.25,
+     "at": 0,
+     "dur": 1,
+     "sfx": "boom"
+    }
+   ],
+   "dur": 2
+  },
+  {
+   "id": "f-mo",
+   "name": "Mơ màng",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "fx",
+     "style": "dreamy",
+     "amount": 60,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "overlay",
+     "kind": "bokeh",
+     "amount": 55,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "f-phimcu",
+   "name": "Phim cũ",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "grain",
+     "amount": 90,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "overlay",
+     "kind": "dust",
+     "amount": 80,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "fx",
+     "style": "vhs",
+     "amount": 40,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "f-chay",
+   "name": "Cháy phim chuyển cảnh",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "filmburn",
+     "amount": 90,
+     "at": 0,
+     "dur": 1.2,
+     "sfx": "whoosh-nhe"
+    }
+   ],
+   "dur": 1.2
+  },
+  {
+   "id": "f-glitch",
+   "name": "Glitch nhanh",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "fx",
+     "style": "glitch",
+     "amount": 80,
+     "at": 0,
+     "dur": 0.5,
+     "sfx": "glitch"
+    }
+   ],
+   "dur": 0.5
+  },
+  {
+   "id": "f-loa",
+   "name": "Lóa sáng toả",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "lightleak",
+     "amount": 80,
+     "at": 0,
+     "dur": 3
+    },
+    {
+     "type": "fx",
+     "style": "glow",
+     "amount": 50,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "f-lehoi",
+   "name": "Lễ hội pháo giấy",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "confetti",
+     "amount": 100,
+     "at": 0,
+     "dur": 3,
+     "sfx": "tada"
+    }
+   ],
+   "dur": 3
+  },
+  {
+   "id": "f-tuyet",
+   "name": "Tuyết rơi",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "snow",
+     "amount": 80,
+     "at": 0,
+     "dur": 5
+    }
+   ],
+   "dur": 5
+  },
+  {
+   "id": "f-sangbay",
+   "name": "Hạt sáng bay",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "particles",
+     "amount": 70,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "f-tia",
+   "name": "Tia nắng chiếu",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "overlay",
+     "kind": "rays",
+     "amount": 70,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  },
+  {
+   "id": "f-rung",
+   "name": "Rung sốc",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "zoom",
+     "style": "shake",
+     "scale": 1.15,
+     "at": 0,
+     "dur": 0.8,
+     "sfx": "impact"
+    },
+    {
+     "type": "fx",
+     "style": "rgb",
+     "amount": 60,
+     "at": 0,
+     "dur": 0.6
+    }
+   ],
+   "dur": 0.8
+  },
+  {
+   "id": "f-nhip",
+   "name": "Nảy theo nhịp",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "fx",
+     "style": "beat",
+     "amount": 60,
+     "at": 0,
+     "dur": 6
+    }
+   ],
+   "dur": 6
+  },
+  {
+   "id": "f-dentrang",
+   "name": "Đen trắng hồi tưởng",
+   "cat": "fx",
+   "els": [
+    {
+     "type": "fx",
+     "style": "bw",
+     "amount": 70,
+     "at": 0,
+     "dur": 4
+    },
+    {
+     "type": "overlay",
+     "kind": "grain",
+     "amount": 70,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "dur": 4
+  }
+ ],
+ "trans": [
+  {
+   "id": "tr-lia",
+   "name": "Lia nhanh + vút",
+   "v": {
+    "transition": "whip",
+    "exit": "whip",
+    "sfx": "whoosh-manh",
+    "sfxOff": -0.12
+   }
+  },
+  {
+   "id": "tr-chop",
+   "name": "Chớp trắng + máy ảnh",
+   "v": {
+    "transition": "flash",
+    "exit": "flash",
+    "sfx": "camera"
+   }
+  },
+  {
+   "id": "tr-phong",
+   "name": "Phóng mượt",
+   "v": {
+    "transition": "zoom",
+    "exit": "fade",
+    "sfx": "whoosh-nhe"
+   }
+  },
+  {
+   "id": "tr-glitch",
+   "name": "Glitch",
+   "v": {
+    "transition": "glitch",
+    "exit": "cut",
+    "sfx": "glitch"
+   }
+  },
+  {
+   "id": "tr-quet",
+   "name": "Quét ngang",
+   "v": {
+    "transition": "wipe",
+    "exit": "wipe",
+    "sfx": "swipe"
+   }
+  },
+  {
+   "id": "tr-cheo",
+   "name": "Quét chéo",
+   "v": {
+    "transition": "diag",
+    "exit": "fade",
+    "sfx": "swoosh"
+   }
+  },
+  {
+   "id": "tr-tron",
+   "name": "Mở tròn",
+   "v": {
+    "transition": "circle",
+    "exit": "circle",
+    "sfx": "pop"
+   }
+  },
+  {
+   "id": "tr-roi",
+   "name": "Rơi nảy",
+   "v": {
+    "transition": "drop",
+    "exit": "up",
+    "sfx": "boing"
+   }
+  },
+  {
+   "id": "tr-nhoe",
+   "name": "Mờ nhòe êm",
+   "v": {
+    "transition": "blur",
+    "exit": "blur",
+    "sfx": "whoosh-nhe"
+   }
+  },
+  {
+   "id": "tr-xoay",
+   "name": "Xoay vào",
+   "v": {
+    "transition": "spin",
+    "exit": "zoomout",
+    "sfx": "swoosh"
+   }
+  },
+  {
+   "id": "tr-giua",
+   "name": "Mở từ giữa",
+   "v": {
+    "transition": "split",
+    "exit": "fade",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "id": "tr-cat",
+   "name": "Cắt thẳng (không tiếng)",
+   "v": {
+    "transition": "cut",
+    "exit": "cut"
+   }
+  }
+ ]
+}
