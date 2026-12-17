@@ -10,6 +10,9 @@ Khác track.py (bám 1 ĐIỂM để dời khối có sẵn): bam_vat.py biết 
         --vung: chỉ tìm trong vùng này (bỏ chữ / thẻ màu trùng ở chỗ khác).
   ./chay.sh bam_vat.py do "<folder>" <tên> --tu 27 --den 40 --tay
         dò ĐẦU NGÓN TRỎ (MediaPipe, tay giơ cao nhất) — dùng cho viết chữ trên không, chỉ tay.
+  ./chay.sh bam_vat.py do "<folder>" <tên> --tu 88 --den 100 --mat
+        dò KHUÔN MẶT: hộp + 478 điểm (lưới mặt, quét biểu cảm, mặt nạ ánh sáng…).
+  Chưa biết vật nào / lúc nào? -> ./chay.sh san_vfx.py "<folder>" (tự săn khoảnh khắc + in sẵn lệnh).
   Mọi giây là giây VIDEO GỐC (_work/info.json "video"), không phải giây sau khi cắt.
 
 2) DỰNG HIỆU ỨNG — chuỗi khung nền đen fx/bam-<tên>-<kiểu>/ (+ fx.json, blend screen) cho khối blenderFx
@@ -20,6 +23,9 @@ Khác track.py (bám 1 ĐIỂM để dời khối có sẵn): bam_vat.py biết 
               hoi       hơi nóng bốc lên từ miệng vật (ly cà phê, tô phở, nồi)
               muc       (sau --tay) ngón tay thành que pháo sáng + nét mực sáng; --vung + --lat: chép nét ra vùng đó, LẬT NGANG cho
                         đọc được (người viết trước máy quay thì chữ bị ngược)
+              + hiệu ứng TỰ VIẾT trong bam-fx/<kiểu>.py (có sẵn: set = tia sét, holo = vòng hologram quét, bang = băng giá,
+                luoi-mat = lưới mặt quét (sau --mat)). Viết mới: bam-fx/HUONG-DAN.md.
+  ./chay.sh bam_vat.py thu "<folder>" <tên> <kiểu> [--tu --den …] -> _work/bam/thu-<tên>-<kiểu>.jpg (4 khung ghép sẵn — XEM trước)
   In ra dòng khối gợi ý (start/end theo giây VIDEO XUẤT nếu plan.json có segments). Đặt khối:
     {"type": "blenderFx", "fx": "fx/bam-bong-lua", "start": 5.2, "end": 9.8, "fadeOut": 0.2, "z": 36}
   Chữ / thẻ đi theo vật: dùng khối chip / text / sticker bình thường + lệnh 3.
@@ -45,9 +51,46 @@ PRESET = {  # HSV opencv (H 0-179): [(h1, h2)], s tối thiểu, v tối thiểu
     "hong": ([(150, 172)], 80, 120), "trang": ([(0, 179)], 0, 215),
 }
 FX_FPS = 30
+ROOT = Path(__file__).resolve().parent.parent
+FXDIR = ROOT / "bam-fx"   # hiệu ứng tự viết: bam-fx/<kiểu>.py có hàm ve(c) — bam-fx/HUONG-DAN.md
+BUILTIN = ("lua", "nangluong", "ngam", "hoi", "muc")
+FACE_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task"
+
+
+def load_plugin(kind):
+    import importlib.util
+    f = FXDIR / f"{kind}.py"
+    if not f.is_file():
+        have = sorted(x.stem for x in FXDIR.glob("*.py")) if FXDIR.is_dir() else []
+        raise SystemExit(f"Kiểu không có: {kind}. Có sẵn: {', '.join(BUILTIN)}" + (f" | tự viết: {', '.join(have)}" if have else "")
+                         + " — viết mới: bam-fx/HUONG-DAN.md")
+    spec = importlib.util.spec_from_file_location(f"bamfx_{kind.replace('-', '_')}", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    if not hasattr(m, "ve"):
+        raise SystemExit(f"bam-fx/{kind}.py thiếu hàm ve(c)")
+    return m
 
 
 # ---------------------------------------------------------------- chung
+def imwrite_u(path, img, params=()):
+    """cv2.imwrite an toàn với đường dẫn có dấu tiếng Việt (Windows: cv2.imwrite không mở được đường dẫn Unicode)"""
+    import cv2
+    ok, buf = cv2.imencode(Path(str(path)).suffix or ".jpg", img, list(params))
+    if ok:
+        Path(str(path)).write_bytes(buf.tobytes())
+    return ok
+
+
+def imread_u(path, flags=None):
+    import cv2
+    try:
+        data = np.fromfile(str(path), np.uint8)
+    except OSError:
+        return None
+    return cv2.imdecode(data, cv2.IMREAD_COLOR if flags is None else flags) if data.size else None
+
+
 def frame_size(folder: Path):
     try:
         import khung
@@ -247,6 +290,7 @@ def _track_hand(video, t0, t1, mp_):
             res.append([x - s / 2, y - s / 2, s, s, 1])
         else:
             res.append(None)
+    lm.close()
     # lấp khung mất tay bằng nội suy
     idx = [i for i, r in enumerate(res) if r]
     if not idx:
@@ -254,6 +298,50 @@ def _track_hand(video, t0, t1, mp_):
     arr = np.array([res[i][:4] for i in idx])
     full = np.stack([np.interp(range(len(res)), idx, arr[:, c]) for c in range(4)], 1)
     return [list(map(float, full[i])) + [1 if res[i] else 0] for i in range(len(res))]
+
+
+def _track_face(video, t0, t1, mp_):
+    """khuôn mặt: hộp + 478 điểm (MediaPipe Face Landmarker) mỗi khung"""
+    try:
+        import mediapipe  # noqa: F401
+    except Exception:
+        print("Cài thư viện dò mặt (mediapipe, 1 lần)...", flush=True)
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "mediapipe"])
+    import cv2
+    import urllib.request
+    import mediapipe as mp
+    from mediapipe.tasks.python import BaseOptions, vision
+    model = ROOT / "models" / "face_landmarker.task"
+    if not model.exists():
+        print("Tải mô hình dò mặt (~4MB, 1 lần)...", flush=True)
+        model.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(FACE_URL, model.with_suffix(".tmp"))
+        model.with_suffix(".tmp").replace(model)
+    W, H, vw, vh, fps, k, ox, oy = mp_
+    sw, sh = int(vw * 960 / max(vw, vh)) // 2 * 2, int(vh * 960 / max(vw, vh)) // 2 * 2
+    lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
+        base_options=BaseOptions(model_asset_path=str(model)), running_mode=vision.RunningMode.VIDEO, num_faces=1))
+    boxes, pts = [], []
+    for i, fr in enumerate(read_frames(video, t0, t1, sw, sh)):
+        r = lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(fr, cv2.COLOR_BGR2RGB)), int(i * 1000 / fps))
+        if r.face_landmarks:
+            P = [[int(p.x * vw * k + ox), int(p.y * vh * k + oy)] for p in r.face_landmarks[0]]
+            xs, ys = [p[0] for p in P], [p[1] for p in P]
+            boxes.append([min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys), 1])
+            pts.append(P)
+        else:
+            boxes.append(None)
+            pts.append(None)
+    lm.close()
+    idx = [i for i, b in enumerate(boxes) if b]
+    if not idx:
+        raise SystemExit("Không thấy khuôn mặt trong đoạn này")
+    for i in range(len(boxes)):
+        if not boxes[i]:
+            j = min(idx, key=lambda q: abs(q - i))
+            boxes[i] = boxes[j][:4] + [0]
+            pts[i] = pts[j]
+    return boxes, pts
 
 
 def smooth(boxes, k=5):
@@ -280,8 +368,12 @@ def cmd_do(folder: Path, name: str, a):
     def frames_out():
         for fr in read_frames(video, t0, t1, vf_w // 2 * 2, vf_h // 2 * 2):
             yield fr[cy0:cy0 + fh, cx0:cx0 + fw]
+    pts = None
     if "--tay" in a:
         boxes, cach = _track_hand(video, t0, t1, mp_), "tay"
+    elif "--mat" in a:
+        boxes, pts = _track_face(video, t0, t1, mp_)
+        cach = "mat"
     else:
         frs = list(frames_out())
         if not frs:
@@ -303,6 +395,8 @@ def cmd_do(folder: Path, name: str, a):
     out = folder / "_work" / "bam"
     out.mkdir(parents=True, exist_ok=True)
     data = {"ten": name, "cach": cach, "t0": t0, "fps": fps, "W": W, "H": H, "box": boxes}
+    if pts:
+        data["pts"] = pts
     (out / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     # ảnh soát 8 khung
     pick = set(int(i) for i in np.linspace(0, len(boxes) - 1, 8))
@@ -316,7 +410,7 @@ def cmd_do(folder: Path, name: str, a):
             tiles.append(cv2.resize(fr, (fw // 2, fh // 2)))
     while len(tiles) % 4:
         tiles.append(np.zeros_like(tiles[0]))
-    cv2.imwrite(str(out / f"{name}.jpg"), np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles), 4)]))
+    imwrite_u(str(out / f"{name}.jpg"), np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles), 4)]))
     lost = sum(1 for b in boxes if not b[4])
     print(f"Đã dò '{name}' ({cach}): {len(boxes)} khung, {t0:.2f}–{t1:.2f}s gốc, mất dấu {lost} khung (đã nội suy).")
     print(f"XEM ảnh soát: {out / (name + '.jpg')} (ô xanh = bám được, đỏ = mất dấu)")
@@ -339,6 +433,16 @@ def box_at(d, t):
     return [a[c] * (1 - f) + b[c] * f for c in range(4)]
 
 
+def pts_at(d, t):
+    """điểm mốc (dò mặt: 478 điểm khuôn mặt; dò tay: 21 điểm bàn tay) ở giây t, hoặc None"""
+    P = d.get("pts")
+    if not P:
+        return None
+    i = int(round((t - d["t0"]) * d["fps"]))
+    i = max(0, min(len(P) - 1, i))
+    return P[i]
+
+
 def seen_at(d, t, win=0.1):
     """tỉ lệ khung bám được quanh t (0..1) — vật ra khỏi khung / bị che thì hiệu ứng tắt dần"""
     i = int(round((t - d["t0"]) * d["fps"]))
@@ -357,9 +461,11 @@ COLORS = {"cam": ((0, 60, 230), (30, 150, 255), (90, 210, 255), (200, 245, 255))
           "tim": ((200, 0, 140), (255, 60, 200), (255, 160, 240), (255, 235, 255))}
 
 
-def cmd_ve(folder: Path, name: str, kind: str, a):
+def cmd_ve(folder: Path, name: str, kind: str, a, dst=None, quiet=False):
     import cv2
+    from types import SimpleNamespace
     d = load_track(folder, name)
+    plug = None if kind in BUILTIN else load_plugin(kind)
     W, H = d["W"], d["H"]
     T0 = d["t0"]
     T1 = T0 + (len(d["box"]) - 1) / d["fps"]
@@ -368,12 +474,14 @@ def cmd_ve(folder: Path, name: str, kind: str, a):
     pal = COLORS.get(opt(a, "--mau-lua", str, "cam"), COLORS["cam"])
     vung = nums(opt(a, "--vung")) if opt(a, "--vung") else None
     lat = "--lat" in a
-    dst = folder / "fx" / f"bam-{name}-{kind}"
+    dst = dst or folder / "fx" / f"bam-{name}-{kind}"
     dst.mkdir(parents=True, exist_ok=True)
     for f in dst.glob("[0-9][0-9][0-9][0-9].jpg"):
         f.unlink()
     rnd = random.Random(7)
     parts, hist, ink = [], [], []
+    state = {}
+    mau_chu = opt(a, "--chu", str, "")
     n = int(round((t1 - t0) * FX_FPS)) + 1
     dt = 1 / FX_FPS
     # đường đi ngón tay cho chép mực (--vung)
@@ -404,7 +512,7 @@ def cmd_ve(folder: Path, name: str, kind: str, a):
         sp = np.zeros((H, W, 3), np.uint8)
         fl = 1 + 0.08 * math.sin(t * 47) + 0.05 * math.sin(t * 83)
         intro = ease((t - t0) / 0.3)
-        vis = ease((seen_at(d, t) - 0.2) / 0.6) if kind in ("lua", "nangluong", "ngam") else 1.0
+        vis = ease((seen_at(d, t) - 0.2) / 0.6) if kind in ("lua", "nangluong", "ngam") or (plug and getattr(plug, "TAT_KHI_MAT", True)) else 1.0
         if vis < 0.05:
             kind_now = None
         else:
@@ -473,8 +581,11 @@ def cmd_ve(folder: Path, name: str, kind: str, a):
             cv2.circle(q, (int(cx / 4), int(cy / 4)), 12, pal[0], -1, cv2.LINE_AA)
             cv2.circle(hq, (int(cx / 2), int(cy / 2)), 7, pal[3], -1, cv2.LINE_AA)
             emit(cx, cy, 3, 300, .4, 2)
-        elif kind_now is not None:
-            raise SystemExit("Kiểu không có: lua | nangluong | ngam | hoi | muc")
+        elif kind_now is not None and plug:
+            c = SimpleNamespace(t=t, t0=t0, t1=t1, fi=fi, dt=dt, x=x, y=y, w=w, h=h, cx=cx, cy=cy, R=R, W=W, H=H, q=q, hq=hq, sp=sp,
+                                emit=emit, parts=parts, rnd=rnd, pal=pal, state=state, vis=vis, intro=intro, chu=mau_chu,
+                                box_at=lambda tt: box_at(d, tt), pts_at=lambda tt: pts_at(d, tt), cv2=cv2, np=np, math=math, ease=ease)
+            plug.ve(c)
         alive = []
         for p in parts:
             p[4] += dt
@@ -512,15 +623,17 @@ def cmd_ve(folder: Path, name: str, kind: str, a):
         if q.any():
             img = cv2.add(img, cv2.resize(cv2.GaussianBlur(q, (0, 0), 9 if kind != "muc" else 6), (W, H)))
         if hq.any():
-            sig = 5 if kind == "hoi" else 3.5
+            sig = 5 if kind == "hoi" else getattr(plug, "MO", 3.5) if plug else 3.5
             img = cv2.add(img, cv2.resize(cv2.add(cv2.GaussianBlur(hq, (0, 0), sig), cv2.GaussianBlur(hq, (0, 0), 1.2)), (W, H)))
         if sp.any():
             img = cv2.add(img, cv2.add(sp, cv2.GaussianBlur(sp, (0, 0), 3)))
         if vis < 1:
-            img = (img.astype(np.float32) * max(vis, 0.0) + 0.5).astype(np.uint8) if kind == "ngam" else img
-        cv2.imwrite(str(dst / f"{fi + 1:04d}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+            img = (img.astype(np.float32) * max(vis, 0.0) + 0.5).astype(np.uint8) if kind == "ngam" or plug else img
+        imwrite_u(str(dst / f"{fi + 1:04d}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
     (dst / "fx.json").write_text(json.dumps({"fps": FX_FPS, "w": W, "h": H, "ext": "jpg", "screen": True,
                                              "bam": name, "kieu": kind, "tu": t0, "den": t1}, ensure_ascii=False), encoding="utf-8")
+    if quiet:
+        return dst, t0, t1
     s_out, e_out = src2out(folder, t0), src2out(folder, t1)
     rel = dst.relative_to(folder).as_posix()
     print(f"Đã dựng {n} khung → {rel} ({t0:.2f}–{t1:.2f}s gốc).")
@@ -546,6 +659,33 @@ def src2out(folder: Path, t):
     return None
 
 
+def cmd_thu(folder: Path, name: str, kind: str, a):
+    """xem thử nhanh: dựng hiệu ứng vào thư mục tạm, ghép (screen) lên 4 khung video -> _work/bam/thu-<tên>-<kiểu>.jpg"""
+    import cv2
+    tmp = folder / "_work" / "bam" / f"_thu-{name}-{kind}"
+    dst, t0, t1 = cmd_ve(folder, name, kind, a, dst=tmp, quiet=True)
+    video = main_video(folder)
+    W, H, vw, vh, fps, k, ox, oy = mapper(folder, video)
+    tiles = []
+    for t in np.linspace(t0 + (t1 - t0) * .15, t1 - 0.05, 4):
+        fw_, fh_ = int(round(vw * k)) // 2 * 2, int(round(vh * k)) // 2 * 2
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(video), "-frames:v", "1", "-vf", f"scale={fw_}:{fh_}",
+                              "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        if len(raw) < fw_ * fh_ * 3:
+            continue
+        fr = np.frombuffer(raw, np.uint8)[:fw_ * fh_ * 3].reshape(fh_, fw_, 3)
+        fr = fr[int(-oy):int(-oy) + H, int(-ox):int(-ox) + W]
+        i = int(round((t - t0) * FX_FPS)) + 1
+        fx = imread_u(str(dst / f"{i:04d}.jpg"))
+        if fx is not None and fx.shape == fr.shape:
+            fr = (255 - ((255 - fr.astype(np.uint16)) * (255 - fx.astype(np.uint16)) // 255)).astype(np.uint8)
+        cv2.putText(fr, f"{t:.2f}s", (20, 50), 0, 1.4, (0, 255, 255), 3)
+        tiles.append(cv2.resize(fr, (W // 2, H // 2)))
+    out = folder / "_work" / "bam" / f"thu-{name}-{kind}.jpg"
+    imwrite_u(str(out), np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles) - 1, 2)]))
+    print(f"Xem thử: {out} (4 khung, {t0:.2f}–{t1:.2f}s gốc). Ưng thì chạy: bam_vat.py ve … {kind}")
+
+
 # ---------------------------------------------------------------- 3) GẮN KHỐI
 def cmd_gan(folder: Path, name: str, idx: int, a):
     d = load_track(folder, name)
@@ -566,7 +706,7 @@ def cmd_gan(folder: Path, name: str, idx: int, a):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 3 or a[0] not in ("do", "ve", "gan"):
+    if len(a) < 3 or a[0] not in ("do", "ve", "gan", "thu"):
         sys.exit(__doc__)
     folder = Path(a[1]).resolve()
     try:
@@ -576,10 +716,10 @@ if __name__ == "__main__":
         pass
     if a[0] == "do":
         cmd_do(folder, a[2], a[3:])
-    elif a[0] == "ve":
+    elif a[0] in ("ve", "thu"):
         if len(a) < 4:
             sys.exit(__doc__)
-        cmd_ve(folder, a[2], a[3], a[4:])
+        (cmd_ve if a[0] == "ve" else cmd_thu)(folder, a[2], a[3], a[4:])
     else:
         if len(a) < 4:
             sys.exit(__doc__)

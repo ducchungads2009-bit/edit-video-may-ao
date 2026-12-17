@@ -6,6 +6,7 @@ import * as Icons from 'lucide-react';
 import {Marker} from './Graphics2';
 import {Img, staticFile} from 'remotion';
 import {EASES, S, TextAnim, TextOut, TextStyle, animStyle, fontCss, fontWeight, shadowCss, splitHl} from './style';
+import {LopSang, lightParts} from './LopSang';
 
 /** kiểu chữ động từng ký tự / từ (kinetic typography) */
 export const KINETIC = ['stagger', 'wave', 'flip3d', 'maskUp', 'typeCursor', 'glitch', 'scramble', 'rise', 'spoken'];
@@ -161,7 +162,9 @@ export const StyledText: React.FC<TextProps> = (p) => {
   const upper = p.upper ?? d.upper ?? false;
   const hlColor = p.hlColor || d.hlColor || t.gold1;
   const hlStyle = (p as any).hlStyle || (d as any).hlStyle || 'color';
-  const radius = p.radius ?? d.radius ?? 18;
+  const goc = (S.style as any).goc;
+  const gocMax = goc === 'vuong' ? 0 : goc === 'nhe' ? 6 : goc != null && goc !== '' && Number.isFinite(Number(goc)) ? Number(goc) : 999;
+  const radius = Math.min(p.radius ?? d.radius ?? 18, gocMax);
   const P = p as any;
   let text = upper ? p.text.toUpperCase() : p.text;
   // count: số đầu tiên trong chữ chạy từ 0 lên (countDur giây, mặc định 0.9)
@@ -248,9 +251,9 @@ export const StyledText: React.FC<TextProps> = (p) => {
   const extraLook: Record<string, React.CSSProperties> = {
     skew: {background: bg, padding: `${padV}px ${padH}px ${Math.round(size * 0.1)}px`, transform: 'skewX(-10deg)', borderRadius: 4, boxShadow: `8px 8px 0 ${strokeColor}`},
     tape: {background: bg, padding: `${padV}px ${padH}px ${Math.round(size * 0.1)}px`, transform: 'rotate(-2deg)', borderRadius: 2, boxShadow: '0 6px 14px rgba(0,0,0,0.35)', clipPath: 'polygon(1% 4%, 4% 0, 96% 3%, 100% 0, 99% 96%, 96% 100%, 3% 97%, 0 100%)'},
-    pill2: {background: `linear-gradient(90deg, ${strokeColor} 0 32%, ${bg} 32% 100%)`, padding: `${padV}px ${padH}px ${Math.round(size * 0.1)}px`, borderRadius: 999},
+    pill2: {background: `linear-gradient(90deg, ${strokeColor} 0 32%, ${bg} 32% 100%)`, padding: `${padV}px ${padH}px ${Math.round(size * 0.1)}px`, borderRadius: Math.min(999, gocMax)},
     dashed: {border: `${Math.max(3, Math.round(size / 18))}px dashed ${bg}`, padding: `${padV}px ${padH}px ${Math.round(size * 0.1)}px`, borderRadius: radius},
-    chat: {background: bg, padding: `${padV}px ${padH}px ${Math.round(size * 0.12)}px`, borderRadius: `${size * 0.5}px ${size * 0.5}px ${size * 0.5}px 6px`, boxShadow: '0 8px 20px rgba(0,0,0,0.35)'},
+    chat: {background: bg, padding: `${padV}px ${padH}px ${Math.round(size * 0.12)}px`, borderRadius: gocMax < 999 ? gocMax : `${size * 0.5}px ${size * 0.5}px ${size * 0.5}px 6px`, boxShadow: '0 8px 20px rgba(0,0,0,0.35)'},
   };
   const lookCss: React.CSSProperties = extraLook[look] ? extraLook[look] :
     look === 'solid'
@@ -302,7 +305,11 @@ export const StyledText: React.FC<TextProps> = (p) => {
             ) : fillCss && lookCss.background ? (
               <div style={{...lookCss, display: 'inline-block'}}><div style={{...block, ...fillCss, textShadow: 'none'}}>{children}</div></div>
             ) : (
-              <div style={{...block, ...lookCss, ...(fillCss ? {...fillCss, textShadow: 'none', filter: shadow !== 'none' && look !== 'neon' ? 'drop-shadow(0 1px 1px rgba(0,0,0,0.7)) drop-shadow(0 3px 4px rgba(0,0,0,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.5))' : undefined} : {})}}>{children}</div>
+              <LopSang parts={lightParts(P.light ?? (d as any).light)} f={f} fps={fps} dur={p.dur} color={P.lightColor || (d as any).lightColor || hlColor} size={size} seed={text}
+                boxed={!!lookCss.background} radius={typeof lookCss.borderRadius === 'number' ? lookCss.borderRadius : radius}
+                overlay={lookCss.background ? undefined : <div style={{...block, ...lookCss, background: 'none', boxShadow: 'none', border: 'none', textShadow: 'none', WebkitTextStroke: '0px', filter: 'none'} as any}>{children}</div>}>
+                <div style={{...block, ...lookCss, ...(fillCss ? {...fillCss, textShadow: 'none', filter: shadow !== 'none' && look !== 'neon' ? 'drop-shadow(0 1px 1px rgba(0,0,0,0.7)) drop-shadow(0 3px 4px rgba(0,0,0,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.5))' : undefined} : {})}}>{children}</div>
+              </LopSang>
             )}
           </div>
         </div>

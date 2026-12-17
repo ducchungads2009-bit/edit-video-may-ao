@@ -109,9 +109,11 @@ gửi. Video nói về dự án cụ thể → ảnh THẬT của dự án tìm 
    `<du-an>/giong-mau.<đuôi>` → `--giong "mau:giong-mau.<đuôi>"` (tts.py / video_ai.py). Cần 10–20 giây nói rõ, không nhạc nền (< 3 giây
    thì báo người dùng gửi lại). CHỈ giọng của chính người dùng hoặc người đã đồng ý — không bắt chước giọng người nổi tiếng / người khác;
    nghi ngờ thì hỏi 1 câu. Lỗi → tự đọc bằng vn:Ngọc Huyền và ghi rõ trong báo cáo.
+   Video có người nói: chạy `./chay.sh san_vfx.py "<du-an>"`, xem `_work/san-vfx.jpg` — chọn 1–3 khoảnh khắc khớp lời (SANG-TAO.md 4e).
    Người nói CẦM / TUNG / CHỈ vào một vật (ly, bóng, trái cây, sản phẩm) hoặc viết chữ trên không → hiệu ứng bám theo vật:
    HIEU-UNG-MOI.md mục 5 (`./chay.sh bam_vat.py do …` → xem ảnh soát → `ve …` → khối `blenderFx`; thẻ chữ đi theo vật: `gan`).
    Đổi áo người nói (thử đồ, áo Noel, đổi màu áo): `./chay.sh doi_ao.py …` — HIEU-UNG-MOI.md mục 6.
+   1–3 câu / con số đắt nhất → CHỮ VFX `./chay.sh chu_vfx.py …` (cháy, điện, hạt, neon, quét, glitch) — HIEU-UNG-MOI.md mục 7.
    KHÔNG CÓ VIDEO (người dùng chỉ gửi kịch bản / thông tin, đơn ghi "Video gốc: không có"): `./chay.sh video_ai.py moi "<du-an>"
    --kich-ban kich-ban.txt --giong "vn:Hải Đăng"` rồi làm theo TAI-LIEU.md mục "VIDEO KHÔNG CẦN CLIP GỐC" (bỏ mục 1 câu 1 — không cần video).
 8. `./chay.sh soat.py "<du-an>"`, sửa 1 vòng. `./chay.sh render.py "<du-an>"` (máy ảo ~10 giây dựng / 1 giây video:

@@ -675,6 +675,11 @@ Quy tắc:
 - `bubble` (bong bóng câu hỏi tu từ): `text` (`**bôi**`), `side` l|r, `x`, `y`.   `spark` (sao lấp lánh điểm xuyết): `x`, `y`, `size`.
 - Chữ `text` thêm `hlStyle`: color (đổi màu từ khóa, mặc định) | marker (bôi vàng bút dạ quang + 2 thanh đen + chấm tay cầm) |
   box (ô đen chữ trắng). Đặt chung cho phong cách ở `style.text.hlStyle`.
+- GÓC KHUNG `style.goc`: "vuong" (0) | "nhe" (≤ 6px) | số px tối đa — áp cho chip, cta, hộp chữ (solid / skew / pill2 / chat / box / tag), thẻ
+  theo skin. Mặc định phong cách tự sáng tạo: "vuong" hoặc "nhe" (bớt kiểu bo tròn viên thuốc của AI).
+- LỚP ÁNH SÁNG `"light"` (mọi khối): chữ `text` — sweep (vệt sáng theo nét + loé) | glow (quầng thở) | sparkle (sao lấp lánh) | burst
+  (hạt bung) | auto | max | ghép "sweep+burst"; khối khác (chip, cta, thẻ, bảng giá…) — sweep | glow | "sweep+glow". `"lightColor"`.
+  Dùng cho hook, con số, CTA (SANG-TAO.md mục 4g). Ví dụ: `{"type": "text", …, "light": "auto", "lightColor": "#ffd27a"}`.
 - QUY TẮC THIẾT KẾ (học từ bộ seecut/luancut, soat.py báo phần đo được):
   1. Neo vào lúc NÓI TỪ KHÓA (words.json), không phải đầu câu: khối/tầng chữ hiện 0–0,1s sau âm đầu của từ khóa.
   2. Nhãn / hộp chữ IN HOA, NGẮN 1–3 từ rút từ lời ("SỔ HỒNG", "HÔM NAY") — không chép nguyên cụm lời.
@@ -812,7 +817,10 @@ Mẫu người dùng tự lưu: `mau-cua-toi.json` (gốc tool) — nếu có, �
   đầu ngón tay) qua từng khung → dựng lớp hiệu ứng bám theo vật cho khối `blenderFx`: `lua` (quả cầu lửa + đuôi sao chổi), `nangluong`
   (viền lửa quanh vật đang cầm), `ngam` (khung ngắm), `hoi` (hơi nóng), `muc` (viết chữ trên không). `gan` = ghi trackPts từ hộp đã dò
   vào khối có sẵn (thẻ giá, chip tên món… đi theo vật) — bền hơn track.py khi vật xoay / bị tay che. Dùng khi người nói CẦM / TUNG /
-  CHỈ vào một vật; mỗi video 1–3 lần, đúng câu nhắc tới vật.
+  CHỈ vào một vật; mỗi video 1–3 lần, đúng câu nhắc tới vật. Tự tìm chỗ: `scripts/san_vfx.py` (SANG-TAO.md mục 4e). Thêm kiểu
+  tự viết trong `bam-fx/` (tia sét, hologram, băng giá, lưới mặt `do --mat`; AI viết kiểu mới theo bam-fx/HUONG-DAN.md).
+- CHỮ VFX (`scripts/chu_vfx.py`, HIEU-UNG-MOI.md mục 7): chữ cháy / điện / hạt tụ / tan thành hạt / neon / vệt sáng quét / glitch
+  cho 1–3 câu đắt nhất → khối `blenderFx` z 40; `--bam <vật>` cho chữ đi theo vật; kiểu tự viết ở `chu-fx/`.
 - ĐỔI ÁO (`scripts/doi_ao.py`, HIEU-UNG-MOI.md mục 6): tô lại áo người nói (len Noel, len kẻ, màu trơn, hoạ tiết từ ảnh vải) giữ
   nếp vải, vạch sáng quét khi đổi kiểu → khối `blenderFx` phủ kín đoạn đó. Dùng cho câu "thử đồ / đổi phong cách / mùa Noel…".
 - ẢNH → VIDEO 2.5D (parallax): `python scripts/parallax.py "<folder>" "<ảnh>" [--move dolly|orbit|pan|rise|zoomout] [--dur 4]`

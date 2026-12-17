@@ -21,7 +21,7 @@ echo "== Thư viện Python"
 PKGS="sherpa-onnx soundfile numpy opencv-python-headless onnxruntime pillow brotli gdown fonttools"
 { python3 -m pip install --break-system-packages -q $PKGS 2>/dev/null || python3 -m pip install -q $PKGS; } 2>&1 | grep -v -i "warning\|notice" || true
 echo "== Thư viện dựng (npm)"
-npm ci --no-audit --no-fund --loglevel=error
+npm ci --no-audit --no-fund --loglevel=error || npm install --no-audit --no-fund --loglevel=error   # lock lệch package.json -> vẫn cài được
 python3 scripts/canh_ai.py lib >/dev/null 2>&1 || echo "   (chưa dựng được thư viện cảnh AI — canh_ai.py tự dựng khi cần)"
 echo "== Mô hình nhận giọng tiếng Việt"
 if [ ! -f models/sherpa-onnx-zipformer-vi-2025-04-20/tokens.txt ]; then

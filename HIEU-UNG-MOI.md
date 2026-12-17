@@ -86,11 +86,15 @@ Video người nói 9:16. Render TỰ TÁCH NGƯỜI (như orbit) và tự lấy
 Người nói cầm / tung / chỉ vào một vật → hiệu ứng dính vào vật qua từng khung. Chạy offline, không cần máy mạnh
 (dò ~20 giây cho 10 giây video 60 khung/giây; dựng hiệu ứng ~3 giây / giây).
 
+**Bước 0 — chưa biết chỗ nào?** `./chay.sh san_vfx.py "<du-an>"` tự săn khoảnh khắc (cầm / tung vật, viết / chỉ tay, áo đổi được,
+cận mặt) + in sẵn lệnh dò → `_work/san-vfx.md`, `_work/san-vfx.jpg` (chế độ sáng tạo LUÔN chạy — SANG-TAO.md mục 4e).
+
 **Bước 1 — dò vật** (giây = giây VIDEO GỐC, toạ độ = px khung xuất):
 ```
 ./chay.sh bam_vat.py do "<du-an>" ly   --tu 7 --den 15.8 --hop 795,555,250,280 --luc 7   # vật bất kỳ: khoanh ô quanh vật lúc --luc
 ./chay.sh bam_vat.py do "<du-an>" cam  --tu 51.7 --den 62 --mau cam --vung 700,0,1920,1080 # vật màu nổi: cam|kem|vang|do|xanh-la|xanh-duong|hong|trang
 ./chay.sh bam_vat.py do "<du-an>" tay  --tu 27 --den 40 --tay                              # đầu ngón trỏ (tay giơ cao nhất)
+./chay.sh bam_vat.py do "<du-an>" mat  --tu 88 --den 92 --mat                              # khuôn mặt: hộp + 478 điểm
 ```
 Lấy ô `--hop`: cắt 1 khung (`ffmpeg -ss <giây> -i <video> -frames:v 1 /tmp/k.png`), xem, đọc toạ độ vật. Vật tròn / màu rõ (bóng,
 quả cam) → `--mau` bền hơn (bay nhanh, nhoè vẫn bắt). Màu trùng chữ / đồ vật khác → thêm `--vung`.
@@ -105,6 +109,10 @@ hơn, đổi `--luc` sang lúc vật rõ nhất, hoặc đổi màu / vùng).
 ./chay.sh bam_vat.py ve "<du-an>" ly hoi                                                  # hơi nóng bốc lên
 ./chay.sh bam_vat.py ve "<du-an>" tay muc --tu 28.9 --den 33.3 --vung 1330,150,1870,380 --lat   # viết chữ trên không, chép ra vùng trống, lật cho đọc được
 ```
+Kiểu TỰ VIẾT trong `bam-fx/` (gọi y như trên): `set` (tia sét quanh vật), `holo` (hologram: vòng quay + vạch quét + số liệu,
+`--chu "PHAN TICH"`), `bang` (tinh thể băng + khói lạnh), `luoi-mat` (lưới mặt quét, sau `do --mat`). Viết kiểu mới:
+`bam-fx/HUONG-DAN.md`. XEM THỬ trước khi dựng: `./chay.sh bam_vat.py thu "<du-an>" <tên> <kiểu> [--tu --den]` → 4 khung ghép
+sẵn ở `_work/bam/thu-<tên>-<kiểu>.jpg`.
 Khối: `{"type": "blenderFx", "fx": "fx/bam-bong-lua", "start": …, "end": …, "fadeOut": 0.2, "z": 36}` (nền đen, render.py tự đặt
 blend screen). Vật ra khỏi khung / bị che lâu → hiệu ứng tự tắt dần, quay lại thì hiện lại.
 
@@ -132,6 +140,21 @@ Kiểu: `len-noel` (áo len Noel) · `len-ke:#1f3a5f:#e8e2d0` (len kẻ ngang 2 
 đầu là áo gốc. Lệnh in khối `blenderFx` (z 5, phủ kín đúng đoạn, fadeIn/fadeOut 0) + giây quét trên video xuất → đặt chip / text
 tên kiểu áo và tiếng `whoosh` đúng lúc quét. Đoạn phải nằm trong 1 cảnh liền (không qua điểm cắt). ~9 giây máy / 1 giây video.
 Hạn chế: không đổi được dáng áo (áo thun → vest), không thêm phụ kiện; muốn thay hẳn trang phục cần AI tạo sinh video (tốn phí, chưa có).
+
+## 7. CHỮ VFX — `scripts/chu_vfx.py` (chữ tiếng Việt có hiệu ứng thật, kiểu ở `chu-fx/`)
+
+Chữ cháy, chữ điện, hạt tụ thành chữ, chữ tan thành hạt, neon chập chờn, vệt sáng quét kim loại, glitch — dựng thành chuỗi khung
+trong suốt cho khối `blenderFx` (đặt đúng giây xuất, z 40). Dùng cho 1–3 câu / từ khoá đắt nhất; chữ còn lại vẫn là khối text.
+```
+./chay.sh chu_vfx.py "<du-an>" gia --chu "GIÁ CHỈ 2,4 TỶ" --dong2 "căn góc 2PN" --kieu quet --font "Be Vietnam Pro" --dam 900 \
+    --co 130 --mau "#ffffff" --mau2 "#ffd27a" --x 0.5 --y 420 --dai 2.5 --nen 12.3
+./chay.sh chu_vfx.py "<du-an>" gia-ly --chu "23.000Đ" --kieu quet --x 920 --y 380 --bam ly --tu 8.9   # chữ đi theo vật đã dò
+```
+Kiểu: `hat-vao` (hé lộ, mở đầu) · `quet` (giá, tên, thương hiệu) · `lua` (hot, sale, bùng nổ) · `dien` (công nghệ, AI, sốc) · `glitch`
+(sự thật, bất ngờ) · `neon` (đêm, quán, trẻ trung; `--mau` = màu ống) · `hat-ra` (kết, biến mất) · kiểu tự viết `chu-fx/<kiểu>.py`
+(chu-fx/HUONG-DAN.md). Ảnh xem thử `_work/chu-vfx/<tên>.jpg` (4 khung; `--nen <giây gốc>` = nền là khung video thật). Font tự tải
+.ttf (font_moi.py) lần đầu. ~12 giây máy / 1 giây chữ (máy ảo 2 nhân). Khối in sẵn:
+`{"type": "blenderFx", "fx": "fx/chu-gia", "start": <giây xuất>, "end": <+dai>, "fadeIn": 0, "fadeOut": 0, "z": 40}`.
 
 ## Học chuyển động từ video mẫu
 

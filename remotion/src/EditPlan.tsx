@@ -13,6 +13,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import {lightParts} from './LopSang';
 import * as Icons from 'lucide-react';
 import {BRoll, brollArea, Pip, DayBadge, Captions, mediaSrc, RateCtx, MaskCtx, maskCss, ViewCtx, viewOf} from './Media';
 import {FONTS} from './fonts';
@@ -672,7 +673,18 @@ const accentOf = (t: Theme) => S.style.accent || (skinDef()?.accent(t) ?? t.ligh
 const inkOf = (t: Theme) => skinDef()?.ink(t) ?? 'white';
 const isFlat = () => skinOf() !== '3d';
 const isLight = () => !!skinDef()?.light;
-const rad = (n: number) => skinDef()?.radius(n) ?? n;
+// GÓC khung: style.goc = "vuong" (0) | "nhe" (≤ 6px) | số px tối đa — bớt kiểu viên thuốc bo tròn "nhìn là biết AI" (SANG-TAO.md 4c)
+export const gocCap = (n: number) => {
+  const g = (S.style as any).goc;
+  if (g == null || g === '') return n;
+  const cap = g === 'vuong' ? 0 : g === 'nhe' ? 6 : Number(g);
+  return Number.isFinite(cap) ? Math.min(n, cap) : n;
+};
+const rad = (n: number) => {
+  const r = skinDef()?.radius(n) ?? n;
+  const g = (S.style as any).goc;
+  return typeof r === 'number' ? gocCap(r) : g == null || g === '' ? r : gocCap(n);
+};
 const labelCss = (): React.CSSProperties => skinDef()?.label || {};
 
 // Huy hiệu tròn 3D chứa icon: gradient tỏa, viền sáng, vệt bóng phía trên
@@ -837,7 +849,7 @@ const PriceHook: React.FC<{price: string; sub: string; dur: number; y?: number}>
           fontWeight: 800,
           fontSize: 58,
           padding: '14px 38px',
-          borderRadius: 999,
+          borderRadius: gocCap(999),
         }}
       >
         {sub}
@@ -1017,7 +1029,7 @@ const CTA: React.FC<{icon: string; text: string; dur: number; y?: number}> = ({i
           alignItems: 'center',
           gap: 18,
           background: `linear-gradient(135deg, ${t.light} 0%, ${t.mid} 50%, ${t.dark} 100%)`,
-          borderRadius: 999,
+          borderRadius: gocCap(999),
           padding: '14px 46px 14px 14px',
           border: '3px solid rgba(255,255,255,0.6)',
           boxShadow: `inset 0 4px 0 rgba(255,255,255,0.45), 0 10px 0 ${t.dark}, 0 30px 50px rgba(0,0,0,0.5)`,
@@ -1038,14 +1050,14 @@ const FreeText: React.FC<{text: string; y: number; size: number; look: string; c
   const base: React.CSSProperties = {fontFamily: headFont(), fontWeight: 900, fontSize: size, lineHeight: text.includes('\n') ? 1.35 : 1.2, textAlign: 'center', whiteSpace: 'pre-wrap'};
   const looks: Record<string, React.CSSProperties> = {
     plain: {color: color || 'white', WebkitTextStroke: `${Math.round(size / 7)}px ${t.dark}`, paintOrder: 'stroke fill', textShadow: '0 8px 24px rgba(0,0,0,0.6)'} as any,
-    box: {color: color || 'white', padding: '18px 40px', borderRadius: 32, ...glass(t), textShadow: '0 3px 8px rgba(0,0,0,0.4)'},
+    box: {color: color || 'white', padding: '18px 40px', borderRadius: gocCap(32), ...glass(t), textShadow: '0 3px 8px rgba(0,0,0,0.4)'},
     // chừa chỗ phía trên cho dấu tiếng Việt (vùng tô vàng chỉ phủ trong khung chữ)
     gold: {...text3D(t, 6), lineHeight: 1.35, padding: `${Math.round(size * 0.22)}px 12px ${Math.round(size * 0.06)}px`},
-    tag: {color: color || t.dark, background: `linear-gradient(180deg, ${t.gold1}, ${t.gold2})`, padding: '10px 34px', borderRadius: 18, boxShadow: `0 6px 0 #B07D0E, 0 14px 24px rgba(0,0,0,0.35)`},
+    tag: {color: color || t.dark, background: `linear-gradient(180deg, ${t.gold1}, ${t.gold2})`, padding: '10px 34px', borderRadius: gocCap(18), boxShadow: `0 6px 0 #B07D0E, 0 14px 24px rgba(0,0,0,0.35)`},
   };
   if (isFlat()) {
     looks.gold = {...text3D(t, 1), lineHeight: 1.3};
-    looks.tag = {color: isLight() ? 'white' : '#0B1220', background: accentOf(t), padding: '10px 32px', borderRadius: 14};
+    looks.tag = {color: isLight() ? 'white' : '#0B1220', background: accentOf(t), padding: '10px 32px', borderRadius: gocCap(14)};
     looks.plain = {color: color || 'white', textShadow: '0 4px 18px rgba(0,0,0,0.55)', WebkitTextStroke: `${Math.round(size / 18)}px rgba(0,0,0,0.65)`, paintOrder: 'stroke fill'} as any;
   }
   return (
@@ -1344,9 +1356,32 @@ const FxWrap: React.FC<{e: El; dur: number; children: React.ReactNode}> = ({e, d
   const fx = !nativeAnim(e, S.style) && (fin || fout)
     ? animStyle((fin || 'none') as any, (fout || 'none') as any, f, dur, fps, e.inDur ? e.inDur * fps : undefined, e.outDur ? e.outDur * fps : undefined, {ease: (e as any).ease, mblur: (e as any).mblur})
     : null;
+  // LỚP ÁNH SÁNG cho MỌI khối (chip, thẻ, CTA, bảng giá, logo…): "light": "sweep" | "glow" | "sweep+glow" | "auto".
+  // Chữ (type text) tự vẽ lớp sáng riêng theo nét chữ trong Styled.tsx — ở đây bỏ qua để không chồng 2 lần.
+  const lp = e.type === 'text' ? new Set<string>() : lightParts((e as any).light);
+  const wrapFx = (node: React.ReactNode) => (fx ? <AbsoluteFill style={{...fx, transformOrigin: org}}>{node}</AbsoluteFill> : node);
+  let inner: React.ReactNode = wrapFx(children);
+  if (lp.size) {
+    const t = f / fps, D = dur / fps, col = (e as any).lightColor || S.style.text?.hlColor || '#ffd27a';
+    const sw = (t0: number) => Math.max(0, Math.min(1, (t - t0) / 0.8));
+    const p1 = sw(0.25), p2 = D > 4 ? sw(D / 2) : 0;
+    const ph = p1 > 0 && p1 < 1 ? p1 : p2 > 0 && p2 < 1 ? p2 : -1;
+    const gk = lp.has('glow') ? Math.min(1, t / 0.4) * (0.75 + 0.25 * Math.sin(t * 2.6)) * Math.max(0, Math.min(1, (D - t) / 0.3)) : 0;
+    const mask = `linear-gradient(110deg, transparent 44%, black 50%, transparent 56%)`;
+    inner = (
+      <AbsoluteFill style={{filter: gk > 0 ? `drop-shadow(0 0 ${14 * gk}px ${col}) drop-shadow(0 0 ${34 * gk}px ${col}88)` : undefined}}>
+        {inner}
+        {lp.has('sweep') && ph >= 0 ? (
+          // bản sao khối, sáng gấp đôi, chỉ lộ trong dải chéo đang chạy -> vệt sáng đúng hình khối
+          <AbsoluteFill style={{filter: 'brightness(2.1) saturate(0.7)', WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '300% 100%', maskSize: '300% 100%',
+            WebkitMaskPosition: `${130 - ph * 160}% 0`, maskPosition: `${130 - ph * 160}% 0`} as any}>{wrapFx(children)}</AbsoluteFill>
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill data-el={e._i} style={{transform: tf, transformOrigin: org, pointerEvents: 'none', opacity: v.op < 1 ? Math.max(0, v.op) : undefined}}>
-      {fx ? <AbsoluteFill style={{...fx, transformOrigin: org}}>{children}</AbsoluteFill> : children}
+      {inner}
     </AbsoluteFill>
   );
 };

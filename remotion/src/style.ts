@@ -24,6 +24,8 @@ export type TextStyle = {
   size?: number;
   weight?: number;
   hlColor?: string; // màu từ khóa được tô
+  light?: string | boolean; // LỚP ÁNH SÁNG: sweep | glow | sparkle | burst | auto | max | ghép "sweep+burst" (LopSang.tsx)
+  lightColor?: string; // màu quầng / sao (mặc định = hlColor)
   hlStyle?: 'color' | 'marker' | 'box'; // từ khóa: đổi màu | bôi vàng bút dạ quang (2 thanh + chấm tay cầm) | ô đen chữ trắng
   spacing?: number; // giãn chữ (px)
   ease?: string; // spring | smooth | snappy | bouncy | elastic | linear

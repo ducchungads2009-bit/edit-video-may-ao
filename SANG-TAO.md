@@ -7,6 +7,12 @@ Mục tiêu: KHÔNG chọn sẵn 1 bộ rồi đổ nội dung vào. Đọc ý t
 này (màu, chữ, chuyển động, nhịp, đồ hoạ), được LẤY Ý từ nhiều bộ có sẵn nếu hợp, và được tự viết cảnh đồ hoạ riêng cho chỗ quan trọng.
 Mỗi video một vẻ — nhưng TRONG một video phải nhất quán (cùng 1 bảng màu, ≤ 2–3 font, cùng một kiểu chữ hiện).
 
+⭐ ƯU TIÊN SÁNG TẠO + CHUYÊN NGHIỆP (người dùng chốt 17/12/2026): "không sợ sai, sai thì sửa". Giữa phương án AN TOÀN mà nhạt và
+phương án ĐẸP mà phải thử — chọn phương án đẹp, rồi XEM và SỬA (mục 4g). Chỉ mục 5 (luật cứng) là không được phá. Đồ hoạ không được là
+"hình phẳng dán lên video": mỗi video phải có (1) LỚP ÁNH SÁNG ở hook, con số chính, CTA (mục 4g); (2) ít nhất 1 đồ hoạ TƯƠNG TÁC VỚI
+CẢNH — chữ sau người (`behind`), thẻ đi theo vật (`gan`), hiệu ứng theo lời nói (mục 4e), màu chữ lấy từ màu trong hình; (3) 1 khoảnh
+khắc "chữ ký" (chữ VFX / VFX bám vật / cảnh tự vẽ) đúng câu đắt nhất.
+
 ## 1. Đọc ý tưởng (5 phút đầu, trước dàn ý)
 - Nguồn ý tưởng, ưu tiên: dòng “Ý tưởng / cảm giác / phong cách” trong brief hoặc Đơn edit → ghi chú clip → lời thoại → hình (sheet.jpg).
   Người dùng tả cảm giác (“mộc mạc như tạp chí kiến trúc”, “vui kiểu hoạt hình”, “sang mà ấm”, “như phim Wes Anderson”) → bám sát.
@@ -60,6 +66,11 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
 ## 4c. CHỮ & NHÃN — đừng để "nhìn là biết AI dựng", và ĐỪNG GIỐNG VIDEO TRƯỚC
 ⚠ Lỗi đã gặp (16/12): nhiều video tự sáng tạo liền nhau cùng Noto Serif Display + Hanken Grotesk, cùng kiểu chữ bật từng ký tự
 (chu-tap-chi mặc định) → nhìn như 1 bộ mẫu. "Tự sáng tạo" mà lặp lại là SAI. Luật:
+- ⚠ KHUNG BO TRÒN KIỂU VIÊN THUỐC = dấu hiệu "AI dựng" (người dùng nhắc 17/12): chip kính mờ bo tròn, nút bo tròn, hộp chữ bo tròn
+  đặt khắp video. HẠN CHẾ: đặt `style.goc` = "vuong" (góc vuông) hoặc "nhe" (≤ 6px) cho mọi phong cách tự sáng tạo (trừ phong cách cố ý
+  mềm: trẻ em, dễ thương, mẹ & bé). Ưu tiên nhãn KHÔNG khung: chữ trần có bóng / viền, gạch chân, vạch dọc bên trái, số to + chú thích
+  nhỏ, chữ tạp chí, bút dạ quang (`hlStyle: marker`), dải băng chéo (`look: skew`/`tape`), góc khung chữ L. Chip / CTA chỉ khi thật cần
+  (≤ 2 mỗi video), và dùng góc vuông. Không dùng `look: pill2` / `chat` trừ khi ý tưởng đòi (bong bóng tin nhắn thật).
 - TRƯỚC KHI CHỌN FONT: đọc dòng "GỢI Ý NGẪU NHIÊN" (và "ĐÃ DÙNG GẦN ĐÂY" nếu có) mà `./chay.sh phongcach.py tron` in ra. Máy ảo mỗi
   lần là máy mới nên không nhớ video trước → KHÔNG dùng Noto Serif Display / Hanken Grotesk / Fraunces trừ khi người dùng yêu cầu
   hoặc đề bài thiết kế thật sự cần (ghi lý do vào ghi-chu.md). Gợi ý ngẫu nhiên là điểm xuất phát, đổi được nếu không hợp ý tưởng.
@@ -149,6 +160,56 @@ tối đa 6), cùng `canh_co.py` (đổi cỡ cảnh toàn–trung–cận ở c
 Luật nhịp: đỉnh hiệu ứng đúng chữ khoá (không ở đầu câu); sau khoảnh khắc mạnh 2–4s "thở"; mỗi kỹ thuật mạnh (nổ hạt, 3D bay, zoom giật) ≤ 1–2 lần
 / video; hiệu ứng mạnh nào cũng có tiếng đi kèm (thư viện tiếng thật CC0, mỗi tên có biến thể `~2`, `~3` — render tự xoay vòng; tên mới:
 vo-kinh, bass-drop, reverse, thud, coin).
+
+## 4e. VFX CHỦ ĐỘNG — hiệu ứng bám theo vật + CHỮ VFX, AI tự tìm chỗ và tự nghĩ hiệu ứng (kiểu "AI edit VFX")
+Video có NGƯỜI NÓI → LUÔN chạy `./chay.sh san_vfx.py "<du-an>"` (sau prepare, trước bảng nhịp) và XEM `_work/san-vfx.jpg` +
+`_work/san-vfx.md`: nó tự tìm lúc người nói CẦM VẬT, TUNG VẬT, VIẾT / CHỈ TAY trên không, áo sáng trơn (đổi áo được), cận mặt —
+kèm lời nói lúc đó + lệnh dựng in sẵn. Không ai phải chỉ chỗ; người dùng KHÔNG cần dặn.
+1. HIỆU ỨNG THEO NỘI DUNG — nói gì làm nấy. Đọc mục A "THEO LỜI NÓI" của san-vfx.md TRƯỚC: lời nhắc "quả cầu" thì hiệu ứng ở
+   quả cầu, "cái cốc" thì ở cái cốc, "cái áo" thì đổi áo, "khuôn mặt / cảm xúc" thì lưới mặt, "giá …" thì con số đó thành chữ VFX
+   đi theo món đồ — ĐÚNG vật được nói, ĐÚNG lúc nói (hiệu ứng bắt đầu ~0,3 giây trước chữ đó, đỉnh trùng chữ đó, giữ tới hết câu).
+   Bộ từ của san_vfx chỉ là trợ giúp: TỰ ĐỌC transcript để bắt cả cách nói khác ("cái này", "nó", "món này", "em này", tên riêng của
+   sản phẩm) và xem khung hình lúc đó vật nào đang được cầm / chỉ. Không làm hiệu ứng cho vật KHÔNG được nhắc (trừ khi đó là
+   hành động nổi bật — tung bóng — và câu đang ở cao trào). Hành động mà lời không nhắc → để yên hoặc chỉ hiệu ứng rất nhẹ.
+   Lời nhắc vật mà trong hình KHÔNG có vật: dùng chữ VFX cho cụm từ đó, hoặc gắn hiệu ứng vào bàn tay (`do --tay` + `lua` /
+   `nangluong` = quả cầu năng lượng trong tay) nếu người nói đang giơ tay như cầm, hoặc cảnh AI minh hoạ.
+   Mỗi video 1–3 khoảnh khắc mạnh nhất (đưa vào BẢNG NHỊP, có tiếng đi kèm). Không ép khi không khớp.
+2. Chọn kiểu hiệu ứng theo NGHĨA của vật / câu: đồ nóng → `hoi`; đồ lạnh → `bang`; quả cầu / năng lượng / cao trào → `nangluong`
+   khi cầm, `lua` đúng đoạn bay; công nghệ / AI → `set`, `holo`; giới thiệu món / giá → `ngam` + thẻ hoặc chữ VFX đi theo vật
+   (`chu_vfx.py --bam`, `bam_vat.py gan`); tên / chữ ký → `muc` (chép ra vùng trống, `--lat`) rồi chữ in; cảm xúc / "AI đọc khuôn
+   mặt" → `do --mat` + `luoi-mat`; áo, "thử đồ", Noel, Tết, đổi phong cách → `doi_ao.py` (kiểu áo theo lời: "áo len" → len-noel,
+   "áo đen" → mau:#1e1d1f…). HIEU-UNG-MOI.md mục 5–7.
+3. KHÔNG có hiệu ứng hợp ý? TỰ VIẾT kiểu mới `bam-fx/<kiểu>.py` (bam-fx/HUONG-DAN.md: hàm `ve(c)` vẽ lên 3 lớp sáng theo hộp vật,
+   chuyển động là hàm của thời gian) — ví dụ vật hút hạt vào như nam châm, vòng sóng âm khi gõ, cánh hoa bay quanh bó hoa, đồng
+   xu bắn ra khi nói "tiết kiệm". `bam_vat.py thu …` xem 4 khung → sửa tới đẹp → `ve`. Kiểu hay giữ lại cho video sau.
+4. Kết hợp lớp: hiệu ứng bám vật (blenderFx z 36) + chữ / thẻ tiếng Việt bằng khối thường gắn theo vật (`gan`) + tiếng (whoosh khi
+   tung, pop khi thẻ hiện, sparkle khi quét). Chữ to "đè" đúng từ khoá như phần còn lại của bảng nhịp.
+5. Luôn XEM ảnh soát của bước dò (`_work/bam/<tên>.jpg`) và ảnh thử (`thu-<tên>-<kiểu>.jpg`) trước khi đưa vào plan. Dò lệch → đổi
+   cách dò (ô `--hop` sát vật / `--mau` + `--vung`), không đưa hiệu ứng lệch vào video.
+6. CHỮ VFX (`scripts/chu_vfx.py`, kiểu ở `chu-fx/`) cho 1–3 câu / từ khoá ĐẮT NHẤT trong bảng nhịp (hook 3 giây đầu, con số chính,
+   cao trào, câu kết) — phần chữ còn lại vẫn là khối text thường cho đồng bộ. Chọn kiểu theo nghĩa: hé lộ / mở đầu → `hat-vao`;
+   giá, tên dự án, thương hiệu → `quet`; "hot", sale, bùng nổ → `lua`; công nghệ, AI, sốc → `dien`; sự thật, bất ngờ, tin nóng →
+   `glitch`; đêm, quán, trẻ trung → `neon`; kết, "biến mất", "không còn" → `hat-ra`. Font = font tiêu đề của phong cách (`--font`),
+   màu theo bảng màu phong cách (`--mau`, `--mau2`). Chữ nói về MÓN ĐỒ đang cầm → `--bam <tên vật>` cho chữ đi theo vật.
+   Chưa có kiểu hợp → tự viết `chu-fx/<kiểu>.py` (chu-fx/HUONG-DAN.md). XEM `_work/chu-vfx/<tên>.jpg` (`--nen <giây>`) trước khi dùng.
+   Đỉnh hiệu ứng chữ trùng đúng từ nhấn giọng (dao_dien.py); không đặt 2 chữ VFX liền nhau < 4 giây.
+Ghi vào bao-cao.md: khoảnh khắc nào, hiệu ứng gì, kiểu nào tự viết.
+
+## 4g. LỚP ÁNH SÁNG + VÒNG XEM LẠI — để đồ hoạ thường cũng "xịn"
+LỚP ÁNH SÁNG (`light` trên khối, LopSang.tsx) — không cần cảnh riêng, thêm 1 dòng vào khối là có:
+- Chữ (`text`): `"light": "sweep"` vệt sáng chéo lướt qua đúng nét chữ lúc vừa hiện (+ loé quanh nét) · `"glow"` quầng màu nhấn thở nhẹ ·
+  `"sparkle"` 3–5 ngôi sao lấp lánh quanh chữ · `"burst"` chùm hạt bung ra lúc chữ bật · `"auto"` = sweep + sparkle + glow · `"max"` = tất cả ·
+  ghép `"sweep+burst"`. `"lightColor"` = màu quầng / sao (mặc định hlColor của phong cách). Khối chữ dài > 4 giây: vệt sáng chạy lại lần 2.
+- MỌI khối khác (chip, cta, thẻ, bảng giá, theNha, logo, sticker…): `"light": "sweep" | "glow" | "sweep+glow"` — vệt sáng cắt đúng hình khối.
+- Dùng: hook (`max` hoặc `auto`), con số / giá (`auto`, lightColor vàng), CTA (`sweep+glow`), tên thương hiệu / dự án (`sweep`). Chữ thường
+  ở giữa video: KHÔNG bật (sáng hết = không gì nổi). Phong cách sang / tối giản: chỉ `sweep` hoặc `glow`, màu ánh kim nhạt.
+- Cả phong cách: `style.text.light` (ít dùng — chỉ khi phong cách là neon / lễ hội).
+VÒNG XEM LẠI (bắt buộc ở chế độ sáng tạo, như cách làm VFX):
+1. Dựng xong plan → `render.py --check` tại hook (1–3 s), con số chính, cao trào, CTA (giây đỉnh hiệu ứng, không phải giây đầu khối).
+2. XEM từng ảnh và tự chấm: có chỗ nào "phẳng / nhạt / như template" không? chữ có hoà vào cảnh (màu, bóng, vị trí theo bố cục hình)
+   không? khoảnh khắc chữ ký có đủ mạnh không? có gì lặp video trước không?
+3. Sửa ít nhất 1 lượt (đổi bố cục, thêm lớp sáng / behind / chữ VFX, đổi kiểu hiện, bỏ bớt thứ thừa) rồi check lại. Ghi điều đã sửa vào
+   bao-cao.md. Sai thì sửa — không dừng ở bản đầu tiên "đúng luật".
 
 ## 5. Luật cứng vẫn giữ nguyên (không được “sáng tạo” phá)
 Chữ nổi rõ trên nền (tuong_phan.py) · không đè mặt người nói (tranh_mat.py) · không đè phụ đề / logo / vùng TikTok che (y > 1550) ·
