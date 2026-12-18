@@ -10,6 +10,7 @@ import math
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -192,7 +193,8 @@ def supported(props: dict) -> bool:
 
 
 def word_text(w: dict, upper: bool) -> str:
-    s = w["w"]
+    # chữ Việt gõ kiểu "Unicode tổ hợp" (NFD: dấu tách khỏi chữ) → dạng dựng sẵn (NFC); không thì Pillow thiếu raqm vẽ "Ho`" thay "Hồ"
+    s = unicodedata.normalize("NFC", str(w.get("w", "")))
     if upper:
         return s.upper()
     if w.get("keep") or re.search(r"\d", s):

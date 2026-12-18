@@ -114,6 +114,17 @@ def check(folder: Path, plan: dict = None) -> list:
     out, seen = [], set()
 
     def test(text: str, font: str, weight: int, italic: bool, where: str):
+        try:
+            from font_moi import loai
+            ly = loai(font)
+        except Exception:  # noqa
+            ly = ""
+        if ly:
+            k = ("loai", font)
+            if k not in seen:
+                seen.add(k)
+                out.append(f"FONT “{font}” ({where}) đặt dấu tiếng Việt sai ({ly}) — tool không cài, bộ dựng thay bằng {DEFAULT}; đổi font khác")
+            return
         f = lib.get(str(font).lower())
         if not f:
             k = ("lib", font)
