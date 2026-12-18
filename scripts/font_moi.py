@@ -28,6 +28,27 @@ TTF = ROOT / "assets-chung" / "font-ttf"
 API = "https://api.fontsource.org/v1/fonts"
 OK_LIC = ("OFL-1.1", "Apache-2.0", "Apache License, Version 2.0", "UFL-1.0", "OFL")
 VN_TEST = "ĂÂĐÊÔƠƯăâđêôơư ÁÀẢÃẠẮẰẲẴẶẤẦẨẪẬÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ áàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ ₫"
+# Font có trong kho Google nhưng đặt dấu tiếng Việt SAI khi vẽ trong Chrome (đã soi bằng mắt + đo, 18/12/2026) —
+# KHÔNG cài, KHÔNG gợi ý. Thêm font vào đây khi phát hiện lỗi dấu mới.
+LOAI = {
+    "francois one": "“Đặng” ra “Đạng” (mất dấu trăng), “Ẩm” ra “Ấm”",
+    "tektur": "“Ước” ra “Ươc” (mất dấu sắc trên ơ)",
+    "vina sans": "Ớ ra Ó (mất móc), chữ thường có dấu đổi kiểu chữ",
+    "unica one": "Ớ ra Ó (mất móc), chữ t méo",
+    "ballet": "mất dấu chữ hoa (Ằ Ẩ Ĩ … thành Ă Â I)",
+    "bricolage grotesque": "dấu huyền của “Hồ” bị đẩy sang phải, hỏi thành sắc",
+    "unbounded": "dấu huyền của “Hồ” bị đẩy sang phải",
+    "league spartan": "dấu huyền của “Hồ” bị đẩy sang phải, hỏi thành sắc",
+    "plus jakarta sans": "dấu huyền của “Hồ” bị đẩy sang phải",
+    "pinyon script": "â thành ẩ",
+}
+
+
+def loai(name) -> str:
+    """lý do font bị loại (lỗi dấu tiếng Việt) — '' nếu dùng được"""
+    return LOAI.get(str(name or "").strip().lower(), "")
+
+
 KIND = {"sans-serif": "sans", "serif": "serif", "handwriting": "script", "display": "display", "monospace": "mono"}
 
 
@@ -135,6 +156,13 @@ def _kiem_dau(fid, weights):
     except Exception:
         print("  (không có fontTools — bỏ qua kiểm dấu)")
         return True
+    try:  # file .woff2 cần brotli — thiếu thì TTFont lỗi và trước đây kiểm dấu bị bỏ qua lặng lẽ
+        import brotli  # noqa
+    except Exception:
+        for extra in ([], ["--user", "--break-system-packages"]):
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", *extra, "brotli"], capture_output=True)
+            if subprocess.run([sys.executable, "-c", "import brotli"], capture_output=True).returncode == 0:
+                break
     can = {ord(c) for c in VN_TEST if c.strip()} | {ord(c) for c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"}
     thieu_all = {}
     for w in weights:
@@ -165,6 +193,8 @@ def lay(args):
     name = args[0]
     m = _meta(name)
     fid, fam = m["id"], m["family"]
+    if loai(fam):
+        sys.exit(f"[!] {fam} đặt dấu tiếng Việt sai ({loai(fam)}) — không cài, chọn font khác.")
     if "vietnamese" not in m.get("subsets", []):
         sys.exit(f"[!] {fam} KHÔNG có bộ chữ tiếng Việt — không cài.")
     lic = str(m.get("license", ""))
@@ -311,7 +341,7 @@ KHO = ROOT / "remotion" / "fonts-kho.json"
 def kho() -> dict:
     """519 font Google có tiếng Việt (đã lọc font ký hiệu / mã vạch) — {tên thường: mục}"""
     try:
-        return {f["family"].lower(): f for f in json.loads(KHO.read_text(encoding="utf-8"))}
+        return {f["family"].lower(): f for f in json.loads(KHO.read_text(encoding="utf-8")) if not loai(f["family"])}
     except Exception:  # noqa
         return {}
 
@@ -323,6 +353,9 @@ def dam_bao(names, quiet=True) -> list:
     moi = []
     for n in {str(x).strip() for x in names if x}:
         k = n.lower()
+        if loai(k):
+            print(f"[!] Font \"{n}\" đặt dấu tiếng Việt sai ({loai(k)}) — không cài; bộ dựng dùng Be Vietnam Pro. Đổi font khác.")
+            continue
         if k in co or k not in K:
             continue
         fam = K[k]["family"]

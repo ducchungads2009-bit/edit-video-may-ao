@@ -198,9 +198,10 @@ def source(folder: Path, name: str):
 
 # ---- nhật ký phong cách tự sáng tạo đã dùng (chống lặp font / cách chữ hiện giữa các video) ----
 DA_DUNG = ROOT / "_cache" / "sang-tao-da-dung.json"
+# 18/12/2026: bỏ Francois One, Tektur, Vina Sans, Unica One — đặt dấu tiếng Việt sai (font_moi.LOAI)
 GOI_Y_TIEU_DE = ["Imbue", "Prata", "Fraunces", "Yeseva One", "Gideon Roman", "Viaoda Libre", "Literata", "Newsreader", "Spectral",
-                 "EB Garamond", "Montagu Slab", "Bitter", "Big Shoulders Display", "League Gothic", "Francois One", "Alumni Sans",
-                 "Saira", "Calistoga", "Chonburi", "Rowdies", "Tektur", "Phudu", "Vina Sans", "Unica One", "Space Grotesk",
+                 "EB Garamond", "Montagu Slab", "Bitter", "Big Shoulders Display", "League Gothic", "Alumni Sans",
+                 "Saira", "Calistoga", "Chonburi", "Rowdies", "Phudu", "Space Grotesk",
                  "Geologica", "Archivo", "Lexend Exa", "Mona Sans", "Quicksand", "Comfortaa", "Kanit"]
 GOI_Y_THAN = ["Geologica", "Archivo", "Space Grotesk", "Onest", "Epilogue", "Inter Tight", "Mona Sans", "Geist", "Commissioner",
               "SUSE", "Afacad", "Work Sans", "Public Sans", "Chivo", "Encode Sans", "Barlow Semi Condensed", "Nunito Sans", "Mulish"]
@@ -244,9 +245,15 @@ def in_da_dung(folder: Path, n: int = 5):
             print(f"  · {x.get('luc')} {x.get('du_an')}: “{x.get('ten')}” — tiêu đề {x.get('heading')} / thân {x.get('font')}"
                   f" · chữ hiện {x.get('anim') or '?'} · {x.get('chu') or ''}")
     dung = {x.get("heading") for x in j[-3:]}
+    try:  # font đặt dấu sai (font_moi.LOAI) không bao giờ được gợi ý
+        from font_moi import loai
+    except Exception:  # noqa
+        def loai(_):
+            return ""
+    tds = [f for f in GOI_Y_TIEU_DE if not loai(f)]
     r = random.Random()
-    td = r.choice([f for f in GOI_Y_TIEU_DE if f not in dung] or GOI_Y_TIEU_DE)
-    th = r.choice([f for f in GOI_Y_THAN if f != td])
+    td = r.choice([f for f in tds if f not in dung] or tds)
+    th = r.choice([f for f in GOI_Y_THAN if f != td and not loai(f)])
     print(f"GỢI Ý NGẪU NHIÊN cho video này (đổi được nếu đề bài thiết kế cần chất chữ khác — nhưng ĐỪNG quay về Noto Serif Display +"
           f" Hanken Grotesk theo thói quen): tiêu đề {td} · thân {th} · chữ hiện {r.choice(GOI_Y_HIEN)}")
 

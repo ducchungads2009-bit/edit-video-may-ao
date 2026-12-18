@@ -57,7 +57,9 @@ def text_mask(W, H, lines, fontpath, sizes, x, y, canh, gap=0.18):
     d = ImageDraw.Draw(im)
     cy = y
     box = [W, H, 0, 0]
+    import unicodedata
     for line, size in zip(lines, sizes):
+        line = unicodedata.normalize("NFC", str(line))  # dấu tách rời (Unicode tổ hợp) → chữ dựng sẵn, Pillow vẽ đúng dấu
         f = ImageFont.truetype(str(fontpath), size)
         l, t, r, b = d.textbbox((0, 0), line, font=f)
         w = r - l

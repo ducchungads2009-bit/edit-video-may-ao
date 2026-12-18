@@ -416,5 +416,333 @@
    400
   ],
   "note": "thêm tự động (display)"
+ },
+ {
+  "id": "rowdies",
+  "family": "Rowdies",
+  "kind": "display",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "inter-tight",
+  "family": "Inter Tight",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "work-sans",
+  "family": "Work Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "viaoda-libre",
+  "family": "Viaoda Libre",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "barlow-semi-condensed",
+  "family": "Barlow Semi Condensed",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "eb-garamond",
+  "family": "EB Garamond",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "suse",
+  "family": "SUSE",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "encode-sans",
+  "family": "Encode Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "kanit",
+  "family": "Kanit",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "lexend-exa",
+  "family": "Lexend Exa",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "chonburi",
+  "family": "Chonburi",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "mulish",
+  "family": "Mulish",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "comfortaa",
+  "family": "Comfortaa",
+  "kind": "display",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "chivo",
+  "family": "Chivo",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "spectral",
+  "family": "Spectral",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "alumni-sans",
+  "family": "Alumni Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "phudu",
+  "family": "Phudu",
+  "kind": "display",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "montagu-slab",
+  "family": "Montagu Slab",
+  "kind": "serif",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "afacad",
+  "family": "Afacad",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "bitter",
+  "family": "Bitter",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "saira",
+  "family": "Saira",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "commissioner",
+  "family": "Commissioner",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "literata",
+  "family": "Literata",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "geist",
+  "family": "Geist",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "quicksand",
+  "family": "Quicksand",
+  "kind": "sans",
+  "weights": [
+   400,
+   700
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "mona-sans",
+  "family": "Mona Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "calistoga",
+  "family": "Calistoga",
+  "kind": "display",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (display)"
+ },
+ {
+  "id": "nunito-sans",
+  "family": "Nunito Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "league-gothic",
+  "family": "League Gothic",
+  "kind": "sans",
+  "weights": [
+   400
+  ],
+  "note": "thêm tự động (sans-serif)"
+ },
+ {
+  "id": "newsreader",
+  "family": "Newsreader",
+  "kind": "serif",
+  "weights": [
+   400,
+   700,
+   800
+  ],
+  "note": "thêm tự động (serif)"
+ },
+ {
+  "id": "public-sans",
+  "family": "Public Sans",
+  "kind": "sans",
+  "weights": [
+   400,
+   700,
+   900
+  ],
+  "note": "thêm tự động (sans-serif)"
  }
 ]

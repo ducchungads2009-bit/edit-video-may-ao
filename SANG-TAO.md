@@ -60,8 +60,9 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
 - Không cần mọi thứ đều lạ: một ý tưởng rõ + làm kỹ tốt hơn nhồi nhiều kiểu.
 - FONT KHÔNG BÓ TRONG DANH SÁCH: kho 519 font Google có tiếng Việt (`remotion/fonts-kho.json`). Ghi tên font nào trong kho vào plan /
   phong cách → `render.py` TỰ CÀI lúc xuất (cần mạng tới registry.npmjs.org). Tìm: `./chay.sh font_moi.py tim [từ] --loai serif|sans|display|script`;
-  xem dáng chữ trước: `./chay.sh font_moi.py mau "<Tên>"` → `_cache/font-mau.jpg` (XEM ẢNH: có font đủ dấu nhưng đặt dấu lệch —
-  Bricolage Grotesque, Unbounded, League Spartan, Plus Jakarta Sans). Không dùng font ngoài Google Fonts.
+  xem dáng chữ trước: `./chay.sh font_moi.py mau "<Tên>"` → `_cache/font-mau.jpg` (XEM ẢNH: có font đủ dấu nhưng đặt dấu lệch).
+  CẤM (đặt dấu tiếng Việt sai, tool tự chặn — `font_moi.LOAI`): Francois One, Tektur, Vina Sans, Unica One, Ballet,
+  Bricolage Grotesque, Unbounded, League Spartan, Plus Jakarta Sans, Pinyon Script. Không dùng font ngoài Google Fonts.
 
 ## 4c. CHỮ & NHÃN — đừng để "nhìn là biết AI dựng", và ĐỪNG GIỐNG VIDEO TRƯỚC
 ⚠ Lỗi đã gặp (16/12): nhiều video tự sáng tạo liền nhau cùng Noto Serif Display + Hanken Grotesk, cùng kiểu chữ bật từng ký tự
@@ -82,13 +83,13 @@ nào dùng cảnh tự vẽ, nhạc tâm trạng gì). Rồi chạy lại `pytho
   · serif đọc: Literata, Newsreader, Spectral, EB Garamond, Petrona, Source Serif 4, Alegreya, Montagu Slab, Bitter
   · grotesk / sans: Geologica, Archivo, Space Grotesk, Onest, Epilogue, Inter Tight, Lexend Exa, Mona Sans, Geist, Commissioner,
     SUSE, Afacad, Work Sans, Public Sans, Chivo, Encode Sans, Hanken Grotesk
-  · hẹp / poster: Big Shoulders Display, Barlow Semi Condensed, Roboto Condensed, League Gothic, Francois One, Alumni Sans, Saira, Jaro
-  · display cá tính: Calistoga, Chonburi, Sigmar, Rowdies, Protest Strike, Tektur, Goldman, Grandstander, Phudu, Vina Sans, Unica One
+  · hẹp / poster: Big Shoulders Display, Barlow Semi Condensed, Roboto Condensed, League Gothic, Alumni Sans, Saira, Jaro
+  · display cá tính: Calistoga, Chonburi, Sigmar, Rowdies, Protest Strike, Goldman, Grandstander, Phudu
   · tròn / thân thiện: Quicksand, Comfortaa, Nunito Sans, Mulish, Kanit, Prompt, Mitr
-  · viết tay (1–2 chữ, không số): Moon Dance, Birthstone, Hurricane, Imperial Script, Charm, Allura, Ballet, Corinthia, Playball
+  · viết tay (1–2 chữ, không số): Moon Dance, Birthstone, Hurricane, Imperial Script, Charm, Allura, Corinthia, Playball
   Cặp font có thể là serif + grotesk, NHƯNG cũng có thể là hẹp + mono, display + tròn, một họ nhiều độ đậm… Chênh cỡ chữ lớn / nhỏ
-  ≥ 3 lần. Font mới phải XEM ẢNH dấu tiếng Việt (`./chay.sh font_moi.py mau "<Tên>"`) — Bricolage Grotesque, Unbounded,
-  League Spartan, Plus Jakarta Sans đặt dấu lệch.
+  ≥ 3 lần. Font mới phải XEM ẢNH dấu tiếng Việt (`./chay.sh font_moi.py mau "<Tên>"`) — chữ thử nên có “Đặng Ước Ẩm Hồ tỷ”.
+  KHÔNG dùng các font trong danh sách CẤM ở mục 4 (FONT KHÔNG BÓ TRONG DANH SÁCH).
 - CÁCH CHỮ HIỆN là một phần tính cách phong cách — chọn theo mục 2 (mềm / nảy / sắc / máy) và ghi `style.text.anim`.
   Hệ chữ tạp chí `chu-tap-chi` giờ TỰ THEO phong cách: font = style.heading / style.font, màu nhấn = style.text.hlColor,
   cách hiện suy từ style.text.anim (hoặc `data.hien`): `truot` (cả dòng trượt sau mặt nạ) · `bat` (ký tự bật lên) · `mo` (tan mờ →
