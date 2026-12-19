@@ -273,6 +273,11 @@ def fill_tour(e: dict, log: list):
                     t["lng"], t["lat"] = [round(x, 5) for x in _center(r["geo"])]
                 else:
                     log.append(f"  [!] không tìm được toạ độ cho nhãn “{q}”")
+    try:  # QUY TẮC: bản đồ Việt Nam cả nước PHẢI có Hoàng Sa + Trường Sa (scripts/ban_do_vn.py)
+        import ban_do_vn
+        ban_do_vn.bo_sung_tour(e, log)
+    except Exception as ex:  # noqa
+        log.append(f"  [!] không bổ sung được Hoàng Sa / Trường Sa: {ex}")
 
 
 def read_csv(path: Path):

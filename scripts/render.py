@@ -1143,6 +1143,13 @@ def main():
                 print("[!] Không chuẩn được độ to (giữ nguyên):", e)
         shutil.rmtree(props["_jobDir"], ignore_errors=True)
         print(f"XONG: {out}")
+        try:  # QUY TẮC bản đồ (19/12): báo mốc có bản đồ để người dùng hậu kiểm + cảnh báo vi phạm Hoàng Sa / Trường Sa / quốc huy
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import ban_do_vn
+            for _x in ban_do_vn.bao_cao(folder):
+                print(_x)
+        except Exception as e:  # noqa
+            print("[!] Không soát được bản đồ:", e)
         if "--copy-to" in sys.argv and not THO and not NHAP:  # lưu thêm 1 bản ra thư mục người dùng chọn
             dst = Path(sys.argv[sys.argv.index("--copy-to") + 1])
             if dst.parent.resolve() == folder.resolve():  # để thẳng trong thư mục dự án sẽ bị coi là 1 clip quay

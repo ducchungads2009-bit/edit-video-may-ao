@@ -176,6 +176,14 @@ def main(folder: Path):
         loi.append(f"(không chạy được cổng chất lượng: {e})")
     print("== Lỗi / cần xem ==")
     print("\n".join("- " + x for x in dict.fromkeys(loi)) or "- không thấy lỗi")
+    try:  # mốc bản đồ — báo người dùng khi báo kết quả để họ hậu kiểm (QUY TẮC 19/12)
+        import ban_do_vn
+        _m = [x for x in ban_do_vn.bao_cao(folder, plan) if not x.startswith("[!]")]
+        if _m:
+            print("\n== " + _m[0].rstrip(":") + " ==")
+            print("\n".join(_m[1:]))
+    except Exception as e:  # noqa
+        print("(không soát được bản đồ:", e, ")")
     print("\n== Chữ trên màn hình (soát chính tả, dấu, số liệu so với brief) ==")
     print("\n".join(chu) or "(không có)")
 

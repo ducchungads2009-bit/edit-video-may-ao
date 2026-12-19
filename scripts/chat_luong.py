@@ -161,6 +161,13 @@ def check(folder: Path, plan: dict = None) -> list:
                 continue
             if re.search(r"(filter_complex|concat=|Image\.new|\.paste\(|overlay=|elements\s*=|plan\.json)", s):
                 out.append(f"_work/{py.name}: script tự viết có ghép / dựng hình / sinh plan — chuẩn mục 1 cấm; làm lại bằng công cụ của tool")
+
+    # 9. QUY TẮC BẢN ĐỒ VIỆT NAM (Hoàng Sa, Trường Sa) + KHÔNG tự vẽ quốc huy / quốc hiệu — scripts/ban_do_vn.py
+    try:
+        import ban_do_vn
+        out += ban_do_vn.kiem(folder, plan)
+    except Exception as ex:  # noqa
+        out.append(f"không soát được quy tắc bản đồ ({ex})")
     return out
 
 

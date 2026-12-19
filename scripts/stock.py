@@ -60,6 +60,13 @@ def search(folder: Path, name: str, query: str, video: bool, n: int):
     if not hits:
         print(f"KHÔNG TÌM THẤY: '{query}'. Thử từ khóa tiếng Anh khác, hoặc nhờ người dùng tìm.")
         return
+    import ban_do_vn  # QUY TẮC: bản đồ liên quan Việt Nam / quốc huy tự tìm -> loại (scripts/ban_do_vn.py)
+    n0 = len(hits)
+    hits = [h for h in hits if not ban_do_vn.loai_nguon(h.get("tags"), query)]
+    if n0 and not hits:
+        print(f"ĐÃ LOẠI {n0} kết quả '{query}': bản đồ liên quan Việt Nam / quốc huy tự tìm không đảm bảo Hoàng Sa, Trường Sa — "
+              f"KHÔNG dùng; xin người dùng bản đồ / ảnh, hoặc dùng khối mapTour (tự thêm 2 quần đảo).")
+        return
 
     # ưu tiên ảnh dọc / độ phân giải cao
     def score(h):
@@ -237,6 +244,8 @@ def ov_search(folder: Path, name: str, query: str, n: int):
     """như search() nhưng trên Openverse (ảnh) -> _pick_<ten>.jpg/json"""
     from PIL import Image, ImageDraw
     hits = ov_browse(query, 1, 30)["hits"]
+    import ban_do_vn  # QUY TẮC bản đồ VN / quốc huy (ov_search)
+    hits = [h for h in hits if not ban_do_vn.loai_nguon(h.get("tags"), query)]
     if not hits:
         print(f"KHÔNG TÌM THẤY trên Openverse: '{query}'. Thử tên tiếng Anh / tên riêng khác.")
         return
@@ -275,6 +284,7 @@ def get(folder: Path, name: str, k: int):
     if not 1 <= k <= len(cands):
         sys.exit(f"Chọn số từ 1 đến {len(cands)}")
     c = cands[k - 1]
+    (out / f"_chon_{name}.json").write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")  # ban_do_vn: biết ảnh đã chọn là gì
     for old in out.glob(f"{name}.*"):  # bỏ lựa chọn cũ (có thể khác đuôi)
         old.unlink()
     if c.get("ov"):  # Openverse: tải theo mã + ghi nguồn
